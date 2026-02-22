@@ -1,0 +1,3244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Topik - Bahasa Indonesia</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-dark: #0a0a1f;      /* Hitam kebiruan untuk latar */
+    --secondary-black: #050510;    /* Hitam pekat dengan sedikit biru */
+    --accent-blue: #0066ff;        /* Biru neon */
+    --accent-violet: #8a2be2;      /* Biru violet (ungu kebiruan) */
+    --accent-gradient: linear-gradient(135deg, #0066ff, #8a2be2, #ff00ff);
+    --text-light: #f0f0ff;         /* Putih kebiruan untuk teks */
+    --card-bg: rgba(10, 10, 31, 0.85); /* Hitam kebiruan transparan */
+    --card-border: rgba(0, 102, 255, 0.5); /* Biru neon transparan */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--secondary-black) 0%, var(--primary-dark) 100%);
+    color: var(--text-light);
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Efek Aura pada Background (berupa gradasi melingkar biru-violet) */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(0, 102, 255, 0.2) 0%, transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(138, 43, 226, 0.2) 0%, transparent 40%),
+        radial-gradient(circle at 40% 80%, rgba(0, 102, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 70% 20%, rgba(138, 43, 226, 0.15) 0%, transparent 35%);
+    pointer-events: none;
+    z-index: 0;
+    animation: auraPulse 6s infinite alternate ease-in-out;
+}
+
+/* Animasi untuk efek aura yang berdenyut dan bergeser warna */
+@keyframes auraPulse {
+    0% {
+        opacity: 0.5;
+        filter: blur(3px);
+        background-position: 0% 0%;
+    }
+    50% {
+        opacity: 0.8;
+        filter: blur(5px);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(7px);
+        background-position: 100% 100%;
+    }
+}
+
+/* ===== TYPOGRAPHY DENGAN GLOW GRADIEN ===== */
+h2, h3, label {
+    color: var(--text-light);
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: bold;
+    animation: textGlowPulse 3s infinite alternate;
+    text-shadow: 0 0 10px rgba(0, 102, 255, 0.5);
+}
+
+@keyframes textGlowPulse {
+    0% {
+        filter: drop-shadow(0 0 5px var(--accent-blue)) drop-shadow(0 0 10px var(--accent-violet));
+    }
+    100% {
+        filter: drop-shadow(0 0 15px var(--accent-blue)) drop-shadow(0 0 25px var(--accent-violet)) drop-shadow(0 0 35px #ff00ff);
+    }
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    border-bottom: 2px solid;
+    border-image: var(--accent-gradient) 1;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+h3 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    flex: 1;
+    margin-right: 15px;
+    color: var(--text-light);
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    color: #ffffff;
+    text-shadow: 0 0 5px var(--accent-blue), 0 0 10px var(--accent-violet);
+}
+
+/* ===== FORM PENCARIAN ===== */
+form {
+    background: rgba(5, 5, 20, 0.8);
+    backdrop-filter: blur(5px);
+    border: 2px solid transparent;
+    border-image: var(--accent-gradient) 1;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 0 30px rgba(0, 102, 255, 0.3);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+label {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid var(--accent-blue);
+    border-radius: 8px;
+    color: var(--text-light);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    margin: 10px 0 15px 0;
+}
+
+input[type="text"]:focus {
+    border-color: var(--accent-violet);
+    box-shadow: 0 0 20px var(--accent-blue), 0 0 30px var(--accent-violet);
+}
+
+input[type="submit"] {
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-violet));
+    box-shadow: 0 0 15px rgba(0, 102, 255, 0.5);
+    z-index: 1;
+    overflow: hidden;
+}
+
+input[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, var(--accent-violet), var(--accent-blue));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+input[type="submit"]:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px var(--accent-blue), 0 0 40px var(--accent-violet);
+}
+
+input[type="submit"]:hover::before {
+    opacity: 1;
+}
+
+/* ===== DAFTAR TOPIK (CARD STYLE) ===== */
+div {
+    background: var(--card-bg);
+    backdrop-filter: blur(3px);
+    border: 2px solid transparent;
+    border-image: linear-gradient(135deg, var(--accent-blue), var(--accent-violet)) 1;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 102, 255, 0.3);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+div:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 20px 30px -5px black, 0 0 30px var(--accent-blue), 0 0 40px var(--accent-violet);
+    border-color: transparent;
+}
+
+/* Efek garis berjalan gradasi saat hover */
+div::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 18px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        var(--accent-blue), 
+        var(--accent-violet), 
+        #ff00ff, 
+        var(--accent-violet), 
+        var(--accent-blue), 
+        transparent
+    );
+    background-size: 300% 100%;
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.3s ease;
+}
+
+div:hover::after {
+    opacity: 0.4;
+    animation: borderSlide 3s linear infinite;
+}
+
+@keyframes borderSlide {
+    0% {
+        background-position: 0% 0%;
+    }
+    100% {
+        background-position: 300% 0%;
+    }
+}
+
+/* ===== BUTTON ===== */
+button {
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-violet));
+    box-shadow: 0 0 15px rgba(0, 102, 255, 0.5);
+    white-space: nowrap;
+    z-index: 1;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, var(--accent-violet), var(--accent-blue));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px var(--accent-blue), 0 0 40px var(--accent-violet);
+}
+
+button:hover::before {
+    opacity: 1;
+}
+
+/* ===== SCROLL SMOOTH ===== */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===== CUSTOM SCROLLBAR (Opsional, dengan gradasi) ===== */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--secondary-black);
+    border: 1px solid var(--accent-blue);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-violet));
+    border-radius: 6px;
+    box-shadow: 0 0 10px var(--accent-blue);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, var(--accent-violet), #ff00ff);
+    box-shadow: 0 0 20px #ff00ff;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+/* Untuk layar kecil (handphone portrait) */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        display: block;
+        text-align: center;
+    }
+
+    div {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        padding: 15px;
+    }
+
+    h3 {
+        margin-right: 0;
+        margin-bottom: 15px;
+        font-size: 1rem;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+    }
+
+    input[type="submit"] {
+        width: 100%;
+    }
+}
+
+/* Untuk layar sedang (handphone landscape / tablet kecil) */
+@media (min-width: 601px) and (max-width: 1024px) {
+    div {
+        padding: 18px;
+    }
+
+    h3 {
+        font-size: 1rem;
+        margin-right: 10px;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Untuk layar sangat lebar (TV/Monitor besar), batasi lebar konten */
+@media (min-width: 1600px) {
+    body {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+}
+    </style>
+</head>
+<body>
+
+     <h2>Bahasa Indonesia</h2>
+    <form action="" method="GET">
+        <label for="search">Cari:</label><br><br>
+        <input type="text" id="search" name="q" placeholder="Masukkan kata kunci"><br>
+        <input type="submit" value="Search">
+    </form>
+
+    <div>
+        <h3>1. Adaptasi Novel ke Film</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>2. Afiksasi: Infiks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>3. Afiksasi: Konfiks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>4. Afiksasi: Prefiks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>5. Afiksasi: Sufiks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>6. Akronim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>7. Alur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>8. Analisis Film sebagai Karya Naratif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>9. Analisis Genre Teks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>10. Analisis Hikayat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>11. Analisis Kesalahan Berbahasa - Jenis kesalahan, penyebab, perbaikan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>12. Analisis Majas dalam Teks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>13. Analisis Novel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>14. Analisis Percakapan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>15. Analisis Puisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>16. Analisis Teks Akademik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>17. Analisis Teks Digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>18. Analisis Teks Hukum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>19. Analisis Teks Media</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>20. Analisis Teks Multimodal - Membaca poster, iklan video, komik, film</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>21. Analisis Teks Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>22. Analisis Wacana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>23. Analisis Wacana Kritis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>24. Angkatan 45</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>25. Angkatan 66</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>26. Angkatan 80-an</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>27. Angkatan 2000-an</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>28. Angkatan Balai Pustaka</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>29. Angkatan Pujangga Baru</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>30. Antologi Puisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>31. Antonim - Lawan kata</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>32. Antropologi Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>33. Apresiasi Drama: Menonton dan Menganalisis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>34. Apresiasi dan Ekspresi Sastra - Menikmati, memahami, mengekspresikan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>35. Apresiasi Puisi: Membaca dan Mendeklamasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>36. Apresiasi Sastra Berjenjang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>37. Argumentasi dalam Teks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>38. Autobiografi Sastrawan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>39. Baca Tulis Kelas Awal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>40. Baca Tulis Kelas Lanjut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>41. Baca Tulis Kelas Menengah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>42. Bahasa dan Identitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>43. Bahasa dan Kebhinekaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>44. Bahasa dan Pancasila</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>45. Bahasa dan Sosial Media</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>46. Bahasa dan Teknologi AI</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>47. Bahasa sebagai Alat Pemersatu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>48. Bahasa Bisnis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>49. Bahasa Budaya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>50. Bahasa Digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>51. Bahasa Indonesia di Era Global - Tantangan, peluang, pengembangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>52. Bahasa Indonesia di Dunia Internasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>53. Bahasa Indonesia untuk Penelitian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>54. Bahasa Indonesia untuk Perguruan Tinggi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>55. Bahasa Indonesia untuk Profesi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>56. Bahasa untuk BIPA</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>57. Bahasa untuk Copywriting</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>58. Bahasa untuk Creative Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>59. Bahasa untuk Diplomasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>60. Bahasa untuk Menulis Email Profesional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>61. Bahasa untuk Menulis Konten Web</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>62. Bahasa untuk Menulis Laporan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>63. Bahasa untuk Menulis Proposal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>64. Bahasa untuk Negosiasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>65. Bahasa untuk Pariwisata</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>66. Bahasa untuk Penelitian Sains</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>67. Bahasa untuk Penelitian Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>68. Bahasa untuk Penulisan Ilmiah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>69. Bahasa untuk Presentasi Bisnis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>70. Bahasa untuk Public Speaking</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>71. Bahasa untuk Technical Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>72. Bahasa untuk Wawancara Kerja</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>73. Bahasa Film</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>74. Bahasa Fashion</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>75. Bahasa Game</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>76. Bahasa Global</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>77. Bahasa Hukum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>78. Bahasa Hukum dan Perundang-undangan - Ciri, istilah teknis, kejelasan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>79. Bahasa Iklan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>80. Bahasa Iklan dan Promosi - Strategi kebahasaan, daya tarik, persuasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>81. Bahasa Jurnalistik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>82. Bahasa Jurnalistik - Ciri bahasa di media massa, prinsip, etika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>83. Bahasa Kesehatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>84. Bahasa Keagamaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>85. Bahasa Kemanusiaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>86. Bahasa Kuliner</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>87. Bahasa Lingkungan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>88. Bahasa Lokal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>89. Bahasa Media Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>90. Bahasa Melayu sebagai Akar Bahasa Indonesia - Peran sebagai lingua franca</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>91. Bahasa Modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>92. Bahasa Musik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>93. Bahasa Olahraga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>94. Bahasa Perjalanan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>95. Bahasa Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>96. Bahasa Pendidikan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>97. Bahasa Teknologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>98. Bahasa Teater</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>99. Bahasa Tradisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>100. Bahan Ajar Berjenjang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>101. Berbicara Dasar: Perkenalan Diri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>102. Berbicara dalam Percakapan Sehari-hari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>103. Berbicara untuk Keperluan Sehari-hari - Memperkenalkan diri, bertanya, menyapa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>104. Bercerita Berdasarkan Pengalaman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>105. Bercerita (Bercerita pengalaman, dongeng) - Teknik mendongeng, urutan cerita, ekspresi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>106. Berdebat - Menyusun argumentasi pro dan kontra, menyanggah pendapat lawan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>107. Berdiskusi dan Seminar - Menjadi moderator, penyaji, notulis, peserta aktif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>108. Berkomunikasi dalam Dunia Kerja - Surat lamaran, wawancara kerja, presentasi bisnis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>109. Berkomunikasi dalam Forum Resmi - Rapat, diskusi panel, seminar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>110. Berkomunikasi dengan Kelompok Masyarakat - Bahasa santun, mudah dipahami</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>111. Berkomunikasi di Media Sosial - Etika bermedia sosial, menulis konten</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>112. Berkomunikasi untuk Kepentingan Akademik - Menulis esai, makalah, presentasi ilmiah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>113. Berkomunikasi secara Lisan dan Tertulis - Prinsip komunikasi efektif (7C)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>114. Berpidato - Menyusun naskah pidato, teknik berpidato</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>115. Berpidato Persuasif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>116. Berpidato Sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>117. Bertelepon - Etika bertelepon, menyampaikan pesan singkat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>118. Berwawancara - Menyusun pertanyaan, teknik bertanya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>119. Biografi Sastrawan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>120. Blogging Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>121. Book Club</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>122. Cerita Jenaka</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>123. Cerita Misteri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>124. Cerita Rakyat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>125. Cerita Rakyat - Mitos, legenda, dongeng; nilai budaya dan pesan moral</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>126. Cerita Rakyat Nusantara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>127. Cerita Thriller</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>128. Cerpen Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>129. Chairil Anwar dan Karya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>130. Ciri-ciri Hikayat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>131. Ciri-ciri Karya Ilmiah Populer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>132. Ciri-ciri Teks Argumentasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>133. Ciri-ciri Teks Anekdot</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>134. Ciri-ciri Teks Biografi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>135. Ciri-ciri Teks Cerita Sejarah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>136. Ciri-ciri Teks Deskripsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>137. Ciri-ciri Teks Diskusi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>138. Ciri-ciri Teks Eksplanasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>139. Ciri-ciri Teks Eksposisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>140. Ciri-ciri Teks Fabel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>141. Ciri-ciri Teks Laporan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>142. Ciri-ciri Teks Narasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>143. Ciri-ciri Teks Persuasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>144. Ciri-ciri Teks Prosedur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>145. Ciri-ciri Teks Ulasan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>146. Contoh Hikayat Melayu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>147. Contoh Karya Ilmiah Populer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>148. Contoh Laporan Penelitian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>149. Contoh Pantun</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>150. Contoh Pidato</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>151. Contoh Proposal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>152. Contoh Teks Argumentasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>153. Contoh Teks Anekdot</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>154. Contoh Teks Biografi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>155. Contoh Teks Cerita Sejarah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>156. Contoh Teks Deskripsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>157. Contoh Teks Diskusi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>158. Contoh Teks Eksplanasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>159. Contoh Teks Eksposisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>160. Contoh Teks Fabel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>161. Contoh Teks Laporan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>162. Contoh Teks Narasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>163. Contoh Teks Persuasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>164. Contoh Teks Prosedur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>165. Contoh Teks Ulasan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>166. Creative Writing Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>167. Cultural Studies Sastra Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>168. Debat Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>169. Debat Kompetitif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>170. Deiksis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>171. Dekonstruksi dalam Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>172. Derivasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>173. Desain Penelitian Bahasa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>174. Dialek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>175. Dialektologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>176. Diksi dan Pilihan Kata</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>177. Digital Storytelling</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>178. Digital Storytelling Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>179. Diskusi Cerpen</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>180. Diskusi Kelompok</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>181. Diskusi Panel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>182. Dongeng Binatang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>183. Drama - Pengertian, jenis, unsur intrinsik (tema, tokoh, alur, latar, dialog), pementasan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>184. Drama dan Bermain Peran - Menghayati tokoh, dialog, ekspresi, gerak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>185. Drama Modern Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>186. Drama Tradisional Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>187. E-book Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>188. Ecocriticism Sastra Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>189. Ejaan Bahasa Indonesia - Sejarah ejaan (EYD, EYD Edisi V), pedoman umum ejaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>190. Ejaan Bahasa Indonesia (EBI)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>191. Entailment</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>192. Esai Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>193. Etimologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>194. Etika Produksi dan Penyebaran Konten Digital - Hak cipta, tanggung jawab sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>195. Evaluasi Berjenjang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>196. Evaluasi Kemampuan Berbicara - Penilaian kelancaran, ketepatan tuturan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>197. Evaluasi Kemampuan Membaca - Tes pemahaman bacaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>198. Evaluasi Kemampuan Menulis - Portofolio tulisan, penilaian aspek isi, organisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>199. Evaluasi Kemampuan Menyimak - Tes pemahaman lisan, menjawab pertanyaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>200. Ekspresionisme dalam Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>201. Fabel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>202. Fantasi dalam Sastra Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>203. Feminisme dalam Sastra Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>204. Fenomenologi Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>205. Festival Sastra Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>206. Fiksi Ilmiah Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>207. Filologi: Studi Naskah Kuno</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>208. Fonetik: Artikulator dan Tempat Artikulasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>209. Fonetik: Produksi Bunyi Bahasa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>210. Faktor yang Mempengaruhi Menyimak - Faktor fisik, psikologis, lingkungan, kebahasaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>211. Fonologi: Fonem dan Alofon</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>212. Fonologi dan Fonem - Pengertian bunyi bahasa, huruf vokal dan konsonan, diftong, gugus konsonan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>213. Fonotaktik Bahasa Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>214. Format Surat Resmi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>215. Frasa - Pengertian, jenis (nominal, verbal, adjektival, preposisional)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>216. Frasa dalam Bahasa Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>217. Fungsi Sintaksis: Objek dan Keterangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>218. Fungsi Sintaksis: Subjek-Predikat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>219. Gaya Bahasa (Majas)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>220. Genre Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>221. Gerakan Literasi Sekolah (GLS) - Tujuan, tahapan, kegiatan literasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>222. Giliran Bicara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>223. Graphic Novel Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>224. Gurindam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>225. Hak Cipta Karya Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>226. Hakikat Berbicara - Pengertian, tujuan, peran berbicara dalam komunikasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>227. Hakikat Membaca - Pengertian, tujuan, perbedaan membaca nyaring dan dalam hati</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>228. Hakikat Menulis - Pengertian, tujuan, fungsi, manfaat menulis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>229. Hakikat Menyimak - Pengertian, tujuan, perbedaan menyimak dan mendengar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>230. Hermeneutika Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>231. Hikayat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>232. Hikayat Amir Hamzah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>233. Hikayat Bayan Budiman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>234. Hikayat dan Budaya Melayu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>235. Hikayat Hang Tuah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>236. Hikayat Panji Semirang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>237. Hikayat Raja-Raja Pasai</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>238. Hiponim dan Hipernim - Hubungan kelas dan anggota kelas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>239. Homonim - Sama bunyi beda makna</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>240. Idiom - Pengertian, ciri, contoh</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>241. Implikatur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>242. Implikatur dan Presuposisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>243. Infleksi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>244. Intertekstualitas dalam Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>245. Iklan, Slogan, Poster - Prinsip, unsur, dan kebahasaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>246. Istilah dan Peristilahan - Pengertian istilah, pembentukan istilah baru</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>247. Jenis-jenis Berbicara - Public speaking, diskusi, wawancara, presentasi, bercerita</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>248. Jenis-jenis Kritik Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>249. Jenis-jenis Membaca - Intensif, ekstensif, cepat, literal, kritis, kreatif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>250. Jenis-jenis Pantun</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>251. Jenis-jenis Surat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>252. Jenis-jenis Kata Berdasarkan Makna</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>253. Kalimat Dasar dan Kalimat Turunan - Pola kalimat dasar, perluasan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>254. Kalimat Deklaratif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>255. Kalimat Efektif - Ciri-ciri (kesepadanan, keparalelan, kehematan, kecermatan, kelogisan, kepaduan, ketegasan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>256. Kalimat Imperatif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>257. Kalimat Interogatif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>258. Kalimat Seruan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>259. Kalimat Tunggal dan Kalimat Majemuk - Setara, bertingkat, campuran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>260. Karya Sastra dan Film</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>261. Kata Serapan - Sumber dan proses penyerapan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>262. Kata Serapan dari Bahasa Asing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>263. Kata Serapan dari Bahasa Daerah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>264. Kategori Kata (Kelas Kata)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>265. Kajian Pustaka - Sumber rujukan, teori yang relevan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>266. Kecepatan Efektif Membaca (KEM) - Menghitung kecepatan baca, pemahaman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>267. Kedudukan dan Fungsi Bahasa Indonesia - Sebagai bahasa nasional dan negara, fungsi pemersatu, pemberi kekhasan, pembawa kewibawaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>268. Kelas Kata (1): Nomina dan Verba - Ciri, jenis, fungsi dalam kalimat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>269. Kelas Kata (2): Adjektiva, Adverbia, Pronomina</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>270. Kelas Kata (3): Numeralia, Preposisi, Konjungsi, Interjeksi, Artikel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>271. Kesalahan Berbahasa Umum - Kalimat ambigu, pemborosan kata, ketidaktepatan diksi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>272. Kesantunan Berbahasa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>273. Klausa - Pengertian, unsur, jenis (bebas dan terikat)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>274. Klasifikasi Bunyi Konsonan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>275. Klasifikasi Bunyi Vokal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>276. Kohesi: Elipsis, Konjungsi, Referensi, Substitusi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>277. Koherensi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>278. Komik Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>279. Kompetensi Berbahasa Berjenjang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>280. Kompetensi Inti dan Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>281. Komposisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>282. Komunikasi Lintas Budaya - Memahami perbedaan budaya dalam berkomunikasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>283. Kosakata Berjenjang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>284. Kosakata Baku</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>285. Kritik Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>286. Kritik Sastra Sederhana - Menilai kelebihan dan kekurangan karya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>287. Kurikulum Bahasa Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>288. Leksikologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>289. Linguistik Historis: Perubahan Bahasa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>290. Linguistik Korpus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>291. Literasi Akademik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>292. Literasi Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>293. Literasi Fungsional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>294. Literasi Informasi - Mencari, mengevaluasi, menggunakan informasi secara efektif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>295. Literasi Kritis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>296. Literatur Circle</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>297. Lomba Menulis Kreatif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>298. Majas Campuran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>299. Majas dalam Drama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>300. Majas dalam Pidato</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>301. Majas dalam Prosa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>302. Majas dalam Puisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>303. Majas (Gaya Bahasa) - Perbandingan, pertentangan, sindiran, penegasan, perulangan, pertautan, pengandaian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>304. Majas Penegasan: Antiklimaks, Klimaks, Paralelisme, Repetisi, Retorika, Tautologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>305. Majas Penegasan Lanjut: Anadiplosis, Epizeuxis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>306. Majas Perbandingan: Alegori, Metafora, Metonimia, Parabel, Personifikasi, Simile, Sinekdoke</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>307. Majas Perbandingan Lanjut: Allegory, Fabel, Parable</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>308. Majas Pertautan: Antonomasia, Disfemisme, Eufemisme, Metonimia, Parifrase, Sinekdoke</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>309. Majas Pertautan Lanjut: Litotes, Perifrasis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>310. Majas Pertentangan: Antitesis, Hiperbola, Ironi, Litotes, Oksimoron, Paradoks, Sarkasme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>311. Majas Pertentangan Lanjut: Antiphrasis, Paradox</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>312. Majas Perulangan: Aliterasi, Anaphora, Asonansi, Epanalepsis, Epistrophe, Mesodiplosis, Simploke</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>313. Majas Perulangan Lanjut: Epizeuxis, Polyptoton</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>314. Majas Pengandaian: Apofasis, Hiperbola, Prolepsis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>315. Majas Pengandaian Lanjut: Hypotyposis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>316. Majas Sindiran: Ironi, Sarkasme, Satire, Sinisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>317. Majas Sindiran Lanjut: Innuendo, Satire</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>318. Makna Kalimat: Proposisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>319. Marxisme dalam Sastra Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>320. Media Pembelajaran Berjenjang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>321. Memandu Wawancara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>322. Membaca Artikel Koran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>323. Membaca Cepat: Skimming dan Scanning</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>324. Membaca Cerpen dan Dongeng</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>325. Membaca Dasar: Huruf dan Suku Kata</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>326. Membaca Ekstensif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>327. Membaca Gambar Seri dan Komik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>328. Membaca Grafik, Tabel, Diagram, Denah - Menginterpretasi data visual</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>329. Membaca Iklan dan Surat Pembaca</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>330. Membaca Infografis dan Diagram</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>331. Membaca Intensif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>332. Membaca Kalimat dan Paragraf Pendek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>333. Membaca Konten Digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>334. Membaca Kritis - Menganalisis argumentasi, membedakan fakta dan opini</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>335. Membaca Kritis Teks Argumentasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>336. Membaca Karya Sastra Kompleks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>337. Membaca Laporan Sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>338. Membaca Manual dan Kontrak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>339. Membaca Multimodal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>340. Membaca Novel Remaja</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>341. Membaca Nyaring - Lafal, intonasi, jeda yang tepat, ekspresi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>342. Membaca Nyaring (Teknik Membaca)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>343. Membaca Nyaring dengan Intonasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>344. Membaca Puisi dan Pantun</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>345. Membaca Puisi (Lanjutan) - Rima, irama, diksi, majas, citraan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>346. Membaca Pemahaman Tingkat Tinggi (HOTS) - Inferensi, analisis, sintesis, evaluasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>347. Membaca Tabel dan Jadwal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>348. Membaca Teks Akademik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>349. Membaca Teks Argumentasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>350. Membaca Teks Deskripsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>351. Membaca Teks Eksposisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>352. Membaca Teks Narasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>353. Membaca Teks Non-Sastra (Faktual) - Artikel, berita, laporan, iklan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>354. Membaca Teks Prosedur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>355. Membaca Teks Sastra - Cerpen, novel, puisi, drama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>356. Membaca Teks Sejarah/Naratif - Menemukan nilai-nilai dan keteladanan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>357. Membaca untuk Apresiasi Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>358. Membaca untuk Memahami Instruksi/Prosedur - Melakukan sesuai petunjuk lisan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>359. Membaca untuk Memahami Struktur Teks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>360. Membaca untuk Menemukan Ide Pokok dan Ide Penjelas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>361. Membaca untuk Meningkatkan Kosakata - Menebak makna kata dari konteks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>362. Membaca untuk Penelitian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>363. Membangun Budaya Literasi - Membaca 15 menit, kunjungan perpustakaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>364. Memberikan Tanggapan dan Kritik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>365. Memoir Sastrawan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>366. Menulis Artikel Jurnal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>367. Menulis Berita - Unsur 5W+1H, struktur berita</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>368. Menulis Blog</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>369. Menulis Cerita Bergambar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>370. Menulis Cerpen</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>371. Menulis Cerpen: Karakterisasi, Plot, Setting</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>372. Menulis Daftar dan Catatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>373. Menulis Deskripsi Benda/Tempat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>374. Menulis Drama Sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>375. Menulis Editorial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>376. Menulis Esai Kreatif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>377. Menulis Feature</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>378. Menulis Huruf dan Kata</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>379. Menulis Iklan, Slogan, Poster - Prinsip, unsur, dan kebahasaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>380. Menulis Kalimat Sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>381. Menulis Kartu Ucapan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>382. Menulis Karya Ilmiah Sederhana - Makalah, artikel, laporan penelitian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>383. Menulis Karya Sastra - Cerpen, puisi, pantun, drama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>384. Menulis Kontrak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>385. Menulis Laporan - Laporan kegiatan, laporan pengamatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>386. Menulis Laporan Bisnis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>387. Menulis Makalah Ilmiah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>388. Menulis Manual Teknis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>389. Menulis Narasi Pengalaman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>390. Menulis Naskah Drama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>391. Menulis Novel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>392. Menulis Pantun</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>393. Menulis Parafrase</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>394. Menulis Pengalaman Pribadi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>395. Menulis Pengumuman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>396. Menulis Pidato</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>397. Menulis Proposal Bisnis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>398. Menulis Proposal Penelitian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>399. Menulis Puisi Kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>400. Menulis Puisi Sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>401. Menulis Resensi Buku</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>402. Menulis Resensi Buku/Film - Menilai kelebihan dan kekurangan karya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>403. Menulis Ringkasan - Meringkas bacaan dengan mempertahankan gagasan utama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>404. Menulis Ringkasan dan Ikhtisar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>405. Menulis Skenario Film</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>406. Menulis Surat Keluarga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>407. Menulis Surat Pribadi dan Resmi - Bagian-bagian surat, bahasa surat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>408. Menulis Surat Resmi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>409. Menulis Teks Argumentasi - Menyampaikan pendapat disertai alasan dan bukti</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>410. Menulis Teks Berita</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>411. Menulis Teks Deskripsi - Menggambarkan objek dengan jelas dan terperinci</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>412. Menulis Teks Eksposisi - Memaparkan informasi secara faktual dan logis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>413. Menulis Teks Narasi - Menceritakan peristiwa dengan urutan waktu (alur)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>414. Menulis Teks Persuasi - Membujuk pembaca untuk melakukan sesuatu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>415. Menulis Teks Prosedur - Langkah-langkah melakukan sesuatu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>416. Menulis Berjenjang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>417. Menyampaikan Laporan Lisan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>418. Menyimak Berita - Mengidentifikasi unsur 5W+1H, membedakan fakta dan opini</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>419. Menyimak Berita dan Informasi Media</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>420. Menyimak Ceramah/Khutbah/Pidato - Menemukan ide pokok, menangkap pesan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>421. Menyimak Diskusi dan Debat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>422. Menyimak Dongeng dan Cerita Rakyat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>423. Menyimak Kreatif - Mengembangkan imajinasi dari bahan simakan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>424. Menyimak Kritis - Menganalisis, mengevaluasi, menanggapi dengan alasan logis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>425. Menyimak Kritis dan Analitis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>426. Menyimak Karya Sastra (Drama/Puisi) - Menikmati, mengapresiasi, memahami amanat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>427. Menyimak Laporan - Memahami informasi faktual, mengidentifikasi tujuan laporan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>428. Menyimak Multimodal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>429. Menyimak Pidato dan Ceramah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>430. Menyimak Presentasi Ilmiah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>431. Menyimak Wawancara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>432. Menyimak Wawancara/Dialog - Mengenali topik, sikap pembicara, simpulan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>433. Metodologi Penelitian Sederhana - Jenis penelitian, teknik pengumpulan data</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>434. Mite dan Legenda</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>435. Moderasi Diskusi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>436. Morfem Bebas dan Terikat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>437. Morfologi dan Kata - Pengertian morfem, kata dasar, kata berimbuhan, kata ulang, kata majemuk</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>438. Morfologi: Struktur Kata</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>439. Negosiasi Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>440. Negosiasi Formal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>441. Neologisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>442. Neurolinguistik Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>443. New Historicism</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>444. Nilai-nilai dalam Hikayat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>445. Notasi dan Simbol</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>446. Novelet</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>447. Novel sebagai Bentuk Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>448. Novel Indonesia Klasik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>449. Novel Indonesia Kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>450. Novel Indonesia Modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>451. Ortografi Bahasa Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>452. Pantun</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>453. Pantun, Syair, Gurindam - Ciri-ciri, jenis, fungsi, nilai-nilai</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>454. Pantun Tradisional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>455. Parabel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>456. Paragraf - Pengertian, syarat, jenis, pola pengembangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>457. Paragraf yang Padu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>458. Pasangan Ajukan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>459. Pedoman Umum Ejaan Bahasa Indonesia (PUEBI/EYD V) - Pemakaian huruf kapital, miring, tebal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>460. Pedoman Umum Pembentukan Istilah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>461. Pelestarian Bahasa Daerah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>462. Pemakaian Tanda Baca - Titik, koma, titik dua, titik koma, seru, tanya, petik, kurung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>463. Pemanfaatan Teknologi Informasi dalam Berkomunikasi - Email, video konferensi, media sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>464. Pembakuan Istilah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>465. Pembelajaran Berdiferensiasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>466. Pemerkayaan Kosakata</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>467. Pemrosesan Bahasa Alami (NLP)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>468. Penelitian Bahasa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>469. Penerbitan Digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>470. Penerbitan Tradisional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>471. Penerjemahan - Pengertian, metode penerjemahan, masalah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>472. Pendidikan Karakter melalui Bahasa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>473. Pendekatan Interdisipliner Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>474. Pengayaan Kosakata - Strategi memperkaya kosakata</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>475. Pengertian Apresiasi Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>476. Pengertian Karya Tulis Ilmiah - Ciri-ciri, jenis (makalah, laporan, skripsi)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>477. Pengertian Kosakata - Perbendaharaan kata</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>478. Pengertian Sastra - Hakikat, fungsi (dulce et utile), jenis sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>479. Pengertian Teks Multimodal - Teks yang menggabungkan berbagai moda</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>480. Pengertian Wacana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>481. Pengembangan Bahasa Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>482. Pengembangan Diri melalui Keterampilan Berbahasa - Berpikir kritis, kreatif, komunikatif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>483. Penilaian Berjenjang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>484. Penokohan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>485. Penulisan Huruf Kapital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>486. Penulisan Huruf Miring</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>487. Penulisan Kata - Kata dasar, berimbuhan, ulang, majemuk</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>488. Penulisan Kata Berimbuhan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>489. Penulisan Kata Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>490. Penulisan Kata Majemuk</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>491. Penulisan Kata Ulang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>492. Penulisan Kesimpulan dan Saran - Merumuskan kesimpulan, saran yang relevan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>493. Penulisan Unsur Serapan - Kata dari bahasa daerah dan asing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>494. Penyajian Data dan Pembahasan - Menyajikan data (tabel, grafik), menganalisis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>495. Penyusunan Latar Belakang Masalah - Identifikasi masalah, rumusan masalah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>496. Peran Bahasa dalam Nation Building</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>497. Peran Sastrawan dalam Masyarakat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>498. Peran Tokoh dalam Perkembangan Bahasa Indonesia - Ki Hajar Dewantara, Sutan Takdir Alisjahbana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>499. Perbaikan dalam Percakapan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>500. Perubahan Fonologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>501. Perubahan Makna - Meluas, menyempit, amelioratif, peyoratif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>502. Perubahan Semantik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>503. Perubahan Sintaksis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>504. Peristiwa Penting dalam Perkembangan Bahasa Indonesia - Sumpah Pemuda 1928, Kongres Bahasa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>505. Pidato Persuasif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>506. Puisi - Pengertian, unsur fisik dan batin (diksi, rima, irama, majas), analisis puisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>507. Puisi Kontemporer Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>508. Puisi Lirik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>509. Puisi Modern Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>510. Puisi Naratif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>511. Puisi Tradisional Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>512. Pohon Diagram</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>513. Pola Kalimat Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>514. Polisemi - Satu kata banyak makna</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>515. Poskolonialisme dalam Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>516. Postmodernisme Sastra Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>517. Pragmatik: Bahasa dalam Konteks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>518. Prasuposisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>519. Prinsip Kerja Sama Grice</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>520. Produksi Teks Multimodal - Membuat konten digital (vlog, presentasi, infografis)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>521. Proposal - Pengertian, jenis, sistematika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>522. Prosa Fiksi - Pengertian, jenis (cerpen, novel, roman), unsur intrinsik dan ekstrinsik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>523. Proses Penerbitan Buku Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>524. Proses Pembentukan Kata: Afiksasi Lanjut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>525. Proses Pembentukan Kata: Reduplikasi Lanjut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>526. Psikoanalisis dalam Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>527. Psikolinguistik: Pemerolehan Bahasa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>528. Psikolinguistik: Pemrosesan Bahasa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>529. Public Speaking Lanjut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>530. Queer Theory dalam Sastra Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>531. Ragam Bahasa Indonesia - Ragam baku dan tidak baku, ragam lisan dan tulisan, ragam formal dan nonformal, dialek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>532. Reader-Response Theory</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>533. Realisme dalam Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>534. Reception Theory</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>535. Reduplikasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>536. Referensi dan Deiksis Lanjut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>537. Register</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>538. Remedial dan Pengayaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>539. Resensi Buku Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>540. Retorika dan Persuasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>541. Revitalisasi Bahasa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>542. Roman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>543. Romansa dalam Sastra Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>544. RPP Bahasa Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>545. Sastra Anak Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>546. Sastra Bandingan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>547. Sastra dan Gender</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>548. Sastra dan Musik Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>549. Sastra dan Perjuangan Kemerdekaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>550. Sastra dan Politik Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>551. Sastra dan Reformasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>552. Sastra dan Sejarah Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>553. Sastra dan Sinema Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>554. Sastra Daerah Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>555. Sastra Digital Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>556. Sastra dalam Ekonomi Kreatif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>557. Sastra Indonesia Modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>558. Sastra Kanon Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>559. Sastra Kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>560. Sastra Melayu Klasik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>561. Sastra Non-kanon Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>562. Sastra Perempuan Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>563. Sastra Populer Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>564. Sastra Remaja Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>565. Satire dalam Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>566. Sejarah dan Perkembangan Bahasa Indonesia - Asal-usul dari bahasa Melayu, peran Sumpah Pemuda 1928, perkembangan hingga saat ini</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>567. Sejarah Sastra Indonesia - Ciri dan tokoh tiap angkatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>568. Semantik dan Makna - Pengertian makna, makna leksikal dan gramatikal, makna denotatif dan konotatif, perubahan makna</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>569. Semantik: Makna Kata</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>570. Semiotika Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>571. Silabus Bahasa Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>572. Sinonim - Persamaan kata</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>573. Sintaksis dan Kalimat - Pengertian frasa, klausa, kalimat; unsur-unsur kalimat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>574. Sintaksis: Struktur Kalimat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>575. Sistematika Penulisan Karya Ilmiah - Bagian awal, inti, akhir</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>576. Sosiologi Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>577. Sosiolinguistik: Bahasa dan Masyarakat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>578. Standar Kompetensi Lulusan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>579. Stilistika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>580. Struktur Drama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>581. Struktur Gurindam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>582. Struktur Hikayat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>583. Struktur Kalimat Standar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>584. Struktur Pantun</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>585. Struktur Pidato</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>586. Struktur Proposal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>587. Struktur Syair</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>588. Struktur Teks Argumentasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>589. Struktur Teks Anekdot</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>590. Struktur Teks Biografi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>591. Struktur Teks Cerita Sejarah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>592. Struktur Teks Deskripsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>593. Struktur Teks Diskusi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>594. Struktur Teks Eksplanasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>595. Struktur Teks Eksposisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>596. Struktur Teks Fabel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>597. Struktur Teks Laporan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>598. Struktur Teks Narasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>599. Struktur Teks Persuasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>600. Struktur Teks Prosedur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>601. Struktur Teks Ulasan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>602. Strukturalisme dalam Analisis Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>603. Sumber Belajar Berjenjang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>604. Surealisme dalam Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>605. Syair</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>606. Tahapan Menulis - Pramenulis, menulis draf, merevisi, menyunting, memublikasikan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>607. Tanda Baca: Kurung, Petik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>608. Tanda Baca: Tanya, Seru, Elipsis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>609. Tanda Baca: Titik, Koma, Titik Koma</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>610. Tanda Baca: Titik Dua, Hubung, Pisah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>611. Tata Bahasa Baku - Ciri bahasa baku, contoh penggunaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>612. Tata Bahasa Baku dan Tidak Baku</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>613. Tata Bahasa Berjenjang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>614. Teater Kontemporer Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>615. Teknik "Show Don't Tell"</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>616. Teknik Menulis Naskah Drama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>617. Teknik Menulis Puisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>618. Teknik Membaca Cepat - Skimming, scanning</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>619. Teknik Menyimak Efektif - Konsentrasi, mencatat pokok-pokok informasi, memprediksi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>620. Teknik Pengutipan dan Penulisan Daftar Pustaka - Kutipan langsung dan tidak langsung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>621. Teks Anekdot</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>622. Teks Anekdot - Struktur (abstraksi, orientasi, krisis, reaksi, koda)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>623. Teks Argumentasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>624. Teks Biografi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>625. Teks Cerita Pendek - Struktur dan analisis unsur intrinsik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>626. Teks Cerita Sejarah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>627. Teks Cerpen</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>628. Teks Deskripsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>629. Teks Diskusi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>630. Teks Drama - Struktur (prolog, dialog, epilog), unsur-unsur drama (tema, tokoh, alur, latar, dialog)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>631. Teks Eksplanasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>632. Teks Eksposisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>633. Teks Fabel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>634. Teks Gurindam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>635. Teks Hikayat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>636. Teks Laporan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>637. Teks Laporan Hasil Observasi - Struktur (definisi umum, deskripsi bagian, deskripsi manfaat)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>638. Teks Laporan Penelitian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>639. Teks Narasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>640. Teks Negosiasi - Struktur (orientasi, pengajuan, penawaran, persetujuan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>641. Teks Nonfiksi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>642. Teks Novel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>643. Teks Pantun</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>644. Teks Persuasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>645. Teks Pidato</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>646. Teks Prosedur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>647. Teks Prosedur Kompleks - Struktur (tujuan, alat/bahan, langkah-langkah)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>648. Teks Proposal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>649. Teks Surat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>650. Teks Syair</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>651. Teks Tanggapan Kritis - Struktur (evaluasi, deskripsi teks, penegasan ulang)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>652. Teks Ulasan (Resensi)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>653. Teks Ulasan - Struktur (orientasi, tafsiran, evaluasi, rangkuman)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>654. Teori Medan Makna</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>655. Teori Narasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>656. Teori Tindak Tutur Lanjut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>657. Tema</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>658. Tindak Tutur: Ilokusi, Lokusi, Perlokusi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>659. Tokoh</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>660. Tokoh Sastra Indonesia dan Karyanya - Chairil Anwar, Pramoedya, NH Dini</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>661. Ungkapan dan Peribahasa - Pepatah, perumpamaan, bidal, pameo</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>662. Unsur Cerpen: Alur, Amanat, Latar, Sudut Pandang, Tema, Tokoh dan Penokohan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>663. Unsur Drama: Alur, Dialog, Latar, Tema, Tokoh</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>664. Unsur Puisi: Diksi, Irama, Majas, Rima</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>665. Unsur Serapan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>666. Variasi Sosial Bahasa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>667. Wacana - Pengertian, jenis, kohesi dan koherensi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>668. Wacana sebagai Unit Bahasa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>669. Wawancara Mendalam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    
+    <script>
+        // ==================== BAHASA INDONESIA ====================
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('search');
+    const topicCards = document.querySelectorAll('div');
+    const searchForm = document.querySelector('form');
+    
+    if (searchForm) {
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            performSearch();
+        });
+    }
+    
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            performSearch();
+        });
+    }
+    
+    function performSearch() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        
+        topicCards.forEach(card => {
+            const h3 = card.querySelector('h3');
+            if (!h3) return;
+            
+            const topicText = h3.textContent.toLowerCase();
+            const link = card.querySelector('a');
+            const button = card.querySelector('button');
+            
+            // Cek apakah link tersedia
+            const hasLink = link && link.getAttribute('href') && link.getAttribute('href') !== '';
+            
+            // Terapkan efek gelap jika tidak ada link
+            if (!hasLink) {
+                card.style.opacity = '0.4';
+                card.style.filter = 'grayscale(90%)';
+                card.style.pointerEvents = 'none';
+                if (button) {
+                    button.style.opacity = '0.2';
+                    button.style.cursor = 'not-allowed';
+                    button.style.background = 'transparent';
+                    button.style.boxShadow = 'none';
+                }
+            } else {
+                card.style.opacity = '1';
+                card.style.filter = 'none';
+                card.style.pointerEvents = 'auto';
+                if (button) {
+                    button.style.opacity = '1';
+                    button.style.cursor = 'pointer';
+                    button.style.background = 'linear-gradient(135deg, var(--accent-blue), var(--accent-violet))';
+                }
+            }
+            
+            // Filter berdasarkan pencarian dengan algoritma relevansi
+            if (searchTerm === '') {
+                card.style.display = 'flex';
+                card.style.animation = 'fadeInUp 0.6s ease';
+            } else {
+                // Hitung relevansi
+                let relevance = 0;
+                
+                // Exact match - tertinggi
+                if (topicText.includes(searchTerm)) {
+                    relevance += 100;
+                }
+                
+                // Word match - setiap kata yang cocok
+                const searchWords = searchTerm.split(' ');
+                searchWords.forEach(word => {
+                    if (word.length > 2 && topicText.includes(word)) {
+                        relevance += 50;
+                    }
+                    
+                    // Partial match
+                    if (topicText.includes(word.substring(0, word.length-1))) {
+                        relevance += 25;
+                    }
+                });
+                
+                // Tampilkan jika relevansi cukup
+                if (relevance > 30) {
+                    card.style.display = 'flex';
+                    card.style.animation = 'glowPulse 1s ease';
+                    
+                    // Highlight teks
+                    highlightText(card, searchTerm);
+                    
+                    setTimeout(() => {
+                        card.style.animation = '';
+                    }, 1000);
+                } else {
+                    card.style.display = 'none';
+                }
+            }
+        });
+    }
+    
+    function highlightText(card, term) {
+        const h3 = card.querySelector('h3');
+        if (!h3) return;
+        
+        const originalText = h3.textContent;
+        const regex = new RegExp(`(${term})`, 'gi');
+        const highlightedText = originalText.replace(regex, '<span style="background: linear-gradient(135deg, #0066ff, #8a2be2); color: white; font-weight: bold; padding: 2px 6px; border-radius: 6px; text-shadow: 0 0 10px rgba(255,255,255,0.5); box-shadow: 0 0 15px rgba(138,43,226,0.6);">$1</span>');
+        
+        h3.innerHTML = highlightedText;
+        
+        setTimeout(() => {
+            h3.innerHTML = originalText;
+        }, 3000);
+    }
+    
+    // Animasi HD
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px) scale(0.95);
+                filter: blur(5px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+        
+        @keyframes glowPulse {
+            0% { box-shadow: 0 0 0 0 rgba(0,102,255,0.7), 0 0 0 0 rgba(138,43,226,0.7); }
+            25% { box-shadow: 0 0 30px 10px rgba(0,102,255,0.5), 0 0 60px 20px rgba(138,43,226,0.3); }
+            50% { box-shadow: 0 0 50px 20px rgba(0,102,255,0.6), 0 0 90px 30px rgba(138,43,226,0.4); }
+            75% { box-shadow: 0 0 30px 10px rgba(0,102,255,0.5), 0 0 60px 20px rgba(138,43,226,0.3); }
+            100% { box-shadow: 0 0 0 0 rgba(0,102,255,0), 0 0 0 0 rgba(138,43,226,0); }
+        }
+        
+        div {
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform, opacity, filter;
+        }
+        
+        div[style*="opacity: 0.4"] {
+            transform: scale(0.98);
+        }
+    `;
+    document.head.appendChild(style);
+    
+    // Inisialisasi
+    topicCards.forEach(card => {
+        const link = card.querySelector('a');
+        const button = card.querySelector('button');
+        
+        if (!link || !link.getAttribute('href') || link.getAttribute('href') === '') {
+            card.style.opacity = '0.4';
+            card.style.filter = 'grayscale(90%)';
+            card.style.pointerEvents = 'none';
+            if (button) {
+                button.style.opacity = '0.2';
+                button.style.cursor = 'not-allowed';
+            }
+        }
+    });
+});
+    </script>
+</body>
+</html>

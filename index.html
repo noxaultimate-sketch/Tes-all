@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Mata Pelajaran Premium Aesthetic</title>
+    <style>
+        /* Reset dan Dasar Premium */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 20%, #1a1a2e, #0a0a0f);
+            font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Partikel Latar Belakang Mewah */
+        body::before {
+            content: '';
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 30% 40%, rgba(255,255,255,0.05) 1px, transparent 1px),
+                radial-gradient(circle at 70% 60%, rgba(255,255,255,0.05) 1px, transparent 1px),
+                radial-gradient(circle at 85% 20%, rgba(255,255,255,0.05) 2px, transparent 2px),
+                radial-gradient(circle at 15% 80%, rgba(255,255,255,0.05) 2px, transparent 2px);
+            background-size: 200px 200px, 300px 300px, 400px 400px, 500px 500px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Judul Utama Ekstra Mewah */
+        .judul-utama {
+            color: white;
+            text-align: center;
+            font-size: clamp(2rem, 6vw, 4rem);
+            margin-bottom: 50px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #c0c0ff, #a0a0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 
+                0 0 30px rgba(100,100,255,0.8),
+                0 0 60px rgba(150,150,255,0.5),
+                2px 2px 4px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 2;
+            animation: titleGlow 3s infinite alternate;
+            border: none;
+            padding-bottom: 20px;
+        }
+
+        .judul-utama::before,
+        .judul-utama::after {
+            content: '✦';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: rgba(255,215,0,0.6);
+            text-shadow: 0 0 20px gold;
+            animation: starTwinkle 2s infinite alternate;
+        }
+
+        .judul-utama::before {
+            left: 10%;
+        }
+
+        .judul-utama::after {
+            right: 10%;
+        }
+
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 30px rgba(100,100,255,0.5), 0 0 60px rgba(150,150,255,0.3); }
+            100% { text-shadow: 0 0 50px rgba(100,100,255,1), 0 0 90px rgba(150,150,255,0.8), 0 0 120px rgba(200,200,255,0.5); }
+        }
+
+        @keyframes starTwinkle {
+            0% { opacity: 0.3; transform: translateY(-50%) scale(0.8); }
+            100% { opacity: 1; transform: translateY(-50%) scale(1.2); }
+        }
+
+        /* Grid Utama */
+        .mapel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Desain Kartu Super Mewah */
+        .mapel-card {
+            position: relative;
+            background: rgba(10, 10, 20, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: white;
+            padding: 35px 25px;
+            border-radius: 30px;
+            text-align: center;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.6),
+                inset 0 0 0 1px rgba(255,255,255,0.05);
+            z-index: 1;
+            -webkit-tap-highlight-color: transparent;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        /* Efek Kaca Mewah */
+        .mapel-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: skewX(-25deg);
+            transition: left 0.7s ease;
+            pointer-events: none;
+        }
+
+        .mapel-card:hover::after {
+            left: 150%;
+        }
+
+        /* Efek Neon Glow Super */
+        .mapel-card {
+            animation: premiumPulse 4s infinite alternate;
+        }
+
+        @keyframes premiumPulse {
+            0% {
+                box-shadow: 
+                    0 0 5px 0px currentColor,
+                    0 0 15px 2px currentColor,
+                    0 20px 40px rgba(0,0,0,0.6);
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+            100% {
+                box-shadow: 
+                    0 0 25px 10px currentColor,
+                    0 0 45px 20px currentColor,
+                    0 20px 40px rgba(0,0,0,0.6);
+                transform: translateY(-3px);
+            }
+        }
+
+        /* Floating Animation */
+        .mapel-card {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Variasi delay untuk floating */
+        .mapel-card:nth-child(odd) {
+            animation-delay: 0.5s;
+        }
+        .mapel-card:nth-child(3n) {
+            animation-delay: 1s;
+        }
+        .mapel-card:nth-child(5n) {
+            animation-delay: 1.5s;
+        }
+
+        /* Teks Judul Kartu */
+        .mapel-card h4 {
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 3;
+            font-weight: 700;
+            line-height: 1.4;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 
+                0 0 10px currentColor,
+                0 0 20px currentColor,
+                2px 2px 4px rgba(0,0,0,0.5);
+            transform: translateZ(20px);
+        }
+
+        /* Button Mewah */
+        .mapel-card button {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid currentColor;
+            color: white;
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 
+                0 0 15px currentColor,
+                inset 0 0 10px currentColor;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            position: relative;
+            z-index: 3;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transform: translateZ(15px);
+        }
+
+        .mapel-card button:hover {
+            background: currentColor;
+            color: #000;
+            transform: translateZ(15px) scale(1.1);
+            box-shadow: 
+                0 0 30px currentColor,
+                0 0 60px currentColor,
+                inset 0 0 15px white;
+            border-color: transparent;
+        }
+
+        /* Efek Sparkle */
+        .mapel-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+            z-index: 2;
+            mix-blend-mode: overlay;
+        }
+
+        .mapel-card:hover::before {
+            opacity: 0.3;
+        }
+
+        /* --- DEFINISI WARNA NEON SUPER PREMIUM --- */
+        /* 1. Bahasa Arab dan PAI - Hijau Neon Intense */
+        .arab-pai {
+            color: #39ff14;
+        }
+
+        /* 2. Bahasa Indonesia - Biru Gradasi Violet + Efek Chroma */
+        .bahasa-indonesia {
+            color: #4d4dff;
+        }
+        .bahasa-indonesia h4 {
+            background: linear-gradient(135deg, #4d4dff, #b300ff, #ff00cc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 
+                0 0 15px #4d4dff,
+                0 0 30px #b300ff,
+                0 0 45px #ff00cc;
+        }
+
+        /* 3. Bahasa Inggris - Putih Kristal */
+        .bahasa-inggris {
+            color: #fff;
+        }
+        .bahasa-inggris h4 {
+            text-shadow: 
+                0 0 10px #fff,
+                0 0 20px #fff,
+                0 0 30px #a0a0ff,
+                0 0 40px #a0a0ff;
+        }
+
+        /* 4. Coding - Ungu Neon dengan Efek Matrix */
+        .coding {
+            color: #b300ff;
+        }
+        .coding h4 {
+            text-shadow: 
+                0 0 10px #b300ff,
+                0 0 20px #b300ff,
+                0 0 30px #ff00ff,
+                0 0 40px #ff00ff;
+        }
+
+        /* 5. IPA - Hijau Tua Metalik */
+        .ipa {
+            color: #00a86b;
+        }
+
+        /* 6. IPS - Kuning Emas */
+        .ips {
+            color: #ffd700;
+        }
+        .ips h4 {
+            text-shadow: 
+                0 0 10px #ffd700,
+                0 0 20px #ffaa00,
+                0 0 30px #ff8800;
+        }
+
+        /* 7. IT - Biru Dongker Elektrik */
+        .it {
+            color: #1e3a8a;
+        }
+        .it h4 {
+            color: #4b7bec;
+            text-shadow: 
+                0 0 10px #1e3a8a,
+                0 0 20px #4b7bec,
+                0 0 30px #6b8cff;
+        }
+
+        /* 8. Matematika - Ungu Metalik dengan Efek 3D */
+        .matematika {
+            color: #9d4edd;
+        }
+        .matematika h4 {
+            text-shadow: 
+                0 0 10px #9d4edd,
+                0 0 20px #bf7fff,
+                0 0 30px #d9b3ff,
+                2px 2px 0 #4a1d6d;
+        }
+
+        /* 9. PJOK - Biru Muda Segar */
+        .pjok {
+            color: #5dc9ff;
+        }
+
+        /* 10. PPKN - Merah Putih Dramatis */
+        .ppkn {
+            color: #ff3333;
+        }
+        .ppkn h4 {
+            background: linear-gradient(135deg, #ff3333, #ffb3b3, #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 
+                0 0 15px #ff3333,
+                0 0 30px #ff6666,
+                0 0 45px #ffffff;
+        }
+
+        /* 11. Sejarah - Oranye Kuno Premium */
+        .sejarah {
+            color: #ff5e00;
+        }
+        .sejarah h4 {
+            text-shadow: 
+                0 0 10px #ff5e00,
+                0 0 20px #ff8c00,
+                0 0 30px #ffaa00;
+        }
+
+        /* 12. Seni - Oranye ke Kuning Gradasi Artistik */
+        .seni {
+            color: #ff8c00;
+        }
+        .seni h4 {
+            background: linear-gradient(135deg, #ff8c00, #ffdd00, #ffff00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 
+                0 0 15px #ff8c00,
+                0 0 30px #ffdd00,
+                0 0 45px #ffff00;
+        }
+
+        /* Button Colors */
+        .mapel-card button {
+            border-color: currentColor;
+        }
+
+        /* Efek Hover Khusus untuk Button */
+        .mapel-card button:hover {
+            background: currentColor;
+        }
+
+        /* Gradasi Latar Kartu */
+        .mapel-card {
+            background: linear-gradient(145deg, 
+                rgba(10,10,20,0.9), 
+                rgba(20,20,40,0.8));
+        }
+
+        /* Efek Border Glow */
+        .mapel-card {
+            border-image: linear-gradient(45deg, currentColor, transparent) 1;
+        }
+
+        /* Responsif Ekstra Mewah */
+        @media (max-width: 768px) {
+            .mapel-grid {
+                gap: 20px;
+                padding: 10px;
+            }
+            
+            .mapel-card {
+                padding: 25px 20px;
+            }
+
+            .judul-utama::before,
+            .judul-utama::after {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .mapel-card h4 {
+                font-size: 1.2rem;
+            }
+            
+            .mapel-card button {
+                padding: 10px 25px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Landscape Mode */
+        @media (orientation: landscape) and (max-height: 600px) {
+            body {
+                padding: 10px;
+            }
+            
+            .mapel-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+
+        /* Scrollbar Mewah */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: linear-gradient(180deg, #0a0a1a, #1a1a2e);
+            border-left: 1px solid rgba(255,255,255,0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #4d4dff, #b300ff);
+            border-radius: 6px;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #6b6bff, #c04dff);
+        }
+    </style>
+    <!-- Font Poppins untuk tampilan lebih mewah -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <h3 class="judul-utama">⋆｡°✩ Daftar Mata Pelajaran ✩°｡⋆</h3>
+
+    <div class="mapel-grid">
+        <!-- 1. Bahasa Arab dan PAI -->
+        <div class="mapel-card arab-pai">
+            <h4>Bahasa Arab & PAI</h4>
+            <a href="B.arab.html"><button>Kunjungi</button></a>
+        </div>
+
+        <!-- 2. Bahasa Indonesia -->
+        <div class="mapel-card bahasa-indonesia">
+            <h4>Bahasa Indonesia</h4>
+            <a href="b.indo.html"><button>Kunjungi</button></a>
+        </div>
+
+        <!-- 3. Bahasa Inggris -->
+        <div class="mapel-card bahasa-inggris">
+            <h4>Bahasa Inggris</h4>
+            <a href="b.ing.html"><button>Kunjungi</button></a>
+        </div>
+
+        <!-- 4. Coding dan Programmer -->
+        <div class="mapel-card coding">
+            <h4>Coding & Programmer</h4>
+            <a href="coding.html"><button>Kunjungi</button></a>
+        </div>
+
+        <!-- 5. IPA -->
+        <div class="mapel-card ipa">
+            <h4>IPA<br><small>Ilmu Pengetahuan Alam</small></h4>
+            <a href="ipa.html"><button>Kunjungi</button></a>
+        </div>
+
+        <!-- 6. IPS -->
+        <div class="mapel-card ips">
+            <h4>IPS<br><small>Ilmu Pengetahuan Sosial</small></h4>
+            <a href="ips.html"><button>Kunjungi</button></a>
+        </div>
+
+        <!-- 7. IT dan Informatika -->
+        <div class="mapel-card it">
+            <h4>IT & Informatika</h4>
+            <a href="informatika.html"><button>Kunjungi</button></a>
+        </div>
+
+        <!-- 8. Matematika -->
+        <div class="mapel-card matematika">
+            <h4>Matematika</h4>
+            <a href="mtk.html"><button>Kunjungi</button></a>
+        </div>
+
+        <!-- 9. PJOK -->
+        <div class="mapel-card pjok">
+            <h4>PJOK<br><small>Pendidikan Jasmani</small></h4>
+            <a href="pjok.html"><button>Kunjungi</button></a>
+        </div>
+
+        <!-- 10. PPKN -->
+        <div class="mapel-card ppkn">
+            <h4>PPKN<br><small>Pendidikan Pancasila</small></h4>
+            <a href="pp.html"><button>Kunjungi</button></a>
+        </div>
+
+        <!-- 11. Sejarah -->
+        <div class="mapel-card sejarah">
+            <h4>Sejarah</h4>
+            <a href="sejarah.html"><button>Kunjungi</button></a>
+        </div>
+
+        <!-- 12. Seni -->
+        <div class="mapel-card seni">
+            <h4>Seni-seni</h4>
+            <a href="seni.html"><button>Kunjungi</button></a>
+        </div>
+    </div>
+
+    <script>
+    // Efek Mewah Interaktif - 3D Tilt (hanya untuk device non-touch)
+    if (window.matchMedia("(hover: hover)").matches) {
+        document.querySelectorAll('.mapel-card').forEach(card => {
+            card.addEventListener('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+            });
+
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+            });
+        });
+    }
+
+    // ✅ FIX: tombol bisa pindah halaman + tetap ada efek
+    document.querySelectorAll('.mapel-card button').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const link = this.closest('a').getAttribute('href');
+
+            // efek klik
+            this.style.transform = 'scale(0.95)';
+            
+            // ripple effect
+            const ripple = document.createElement('span');
+            ripple.style.position = 'absolute';
+            ripple.style.width = '100%';
+            ripple.style.height = '100%';
+            ripple.style.background = 'radial-gradient(circle at center, rgba(255,255,255,0.8) 0%, transparent 70%)';
+            ripple.style.top = '0';
+            ripple.style.left = '0';
+            ripple.style.opacity = '0';
+            ripple.style.transition = 'opacity 0.5s';
+            this.parentElement.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.style.opacity = '0.5';
+            }, 10);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 500);
+
+            // ⏳ pindah halaman setelah animasi
+            setTimeout(() => {
+                window.location.href = link;
+            }, 200);
+        });
+    });
+
+    // Efek parallax ringan untuk background
+    window.addEventListener('mousemove', function(e) {
+        const moveX = (e.clientX / window.innerWidth) * 20;
+        const moveY = (e.clientY / window.innerHeight) * 20;
+        
+        document.body.style.backgroundPosition = 
+            `calc(20% + ${moveX}px) calc(20% + ${moveY}px), 
+             calc(70% - ${moveX}px) calc(60% - ${moveY}px)`;
+    });
+</script>
+</body>
+</html>

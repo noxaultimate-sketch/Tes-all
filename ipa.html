@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Topik - IPA</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-blue: #00a8cc;       /* Biru cerah/cyan utama */
+    --primary-blue-dark: #0083a8;   /* Biru lebih gelap */
+    --primary-blue-light: #7fd8e6;  /* Biru muda pastel */
+    --accent-cyan: #4dd0e1;         /* Cyan neon */
+    --accent-white: #ffffff;         /* Putih bersih */
+    --text-dark: #0a2a3a;           /* Biru tua untuk teks */
+    --text-light: #e0f7fa;          /* Biru sangat muda untuk teks */
+    --card-bg: rgba(255, 255, 255, 0.9); /* Putih transparan */
+    --card-border: rgba(0, 168, 204, 0.4); /* Biru transparan */
+}
+
+body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(145deg, #e0f7fa 0%, #b2ebf2 50%, #80deea 100%);
+    color: var(--text-dark);
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Efek Aura Biru Muda pada Background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(0, 168, 204, 0.25) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(77, 208, 225, 0.2) 0%, transparent 45%),
+        radial-gradient(circle at 30% 80%, rgba(127, 216, 230, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 70% 20%, rgba(0, 131, 168, 0.15) 0%, transparent 55%),
+        radial-gradient(circle at 90% 40%, rgba(0, 168, 204, 0.1) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+    animation: auraPulseBlue 7s infinite alternate ease-in-out;
+}
+
+/* Animasi aura biru yang lembut */
+@keyframes auraPulseBlue {
+    0% {
+        opacity: 0.3;
+        filter: blur(2px);
+    }
+    50% {
+        opacity: 0.7;
+        filter: blur(6px);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(10px);
+    }
+}
+
+/* Efek partikel sains (gelembung/partikel) */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.1) 2px, transparent 2px),
+        radial-gradient(circle at 30% 70%, rgba(255, 255, 255, 0.1) 3px, transparent 3px),
+        radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.1) 4px, transparent 4px),
+        radial-gradient(circle at 80% 60%, rgba(255, 255, 255, 0.1) 2px, transparent 2px),
+        radial-gradient(circle at 90% 30%, rgba(255, 255, 255, 0.1) 3px, transparent 3px);
+    background-size: 200px 200px;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatBubbles 20s infinite linear;
+}
+
+@keyframes floatBubbles {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 100px 100px;
+    }
+}
+
+/* ===== TYPOGRAPHY DENGAN NUANSA SAINS ===== */
+h2, h3, label {
+    color: var(--text-dark);
+    font-weight: bold;
+    text-shadow: 0 2px 5px rgba(0, 168, 204, 0.2);
+}
+
+h2 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    border-bottom: 3px solid var(--primary-blue);
+    display: inline-block;
+    padding-bottom: 8px;
+    letter-spacing: 1px;
+    position: relative;
+    color: #01579b;
+}
+
+h2::after {
+    content: '🔬';
+    position: absolute;
+    right: -40px;
+    top: 0;
+    font-size: 2rem;
+    opacity: 0.5;
+    animation: rotate 10s infinite linear;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    flex: 1;
+    margin-right: 15px;
+    color: #0277bd;
+    transition: all 0.3s ease;
+    line-height: 1.5;
+}
+
+div:hover h3 {
+    color: #01579b;
+    text-shadow: 0 2px 10px rgba(0, 168, 204, 0.5);
+}
+
+label {
+    font-size: 1.2rem;
+    color: #01579b;
+}
+
+/* ===== FORM PENCARIAN DENGAN TEMA SAINS ===== */
+form {
+    background: var(--card-bg);
+    backdrop-filter: blur(8px);
+    border: 2px solid var(--primary-blue);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 35px;
+    box-shadow: 0 10px 30px rgba(0, 168, 204, 0.3), 0 0 40px rgba(77, 208, 225, 0.2);
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+form::before {
+    content: '⚗️';
+    position: absolute;
+    bottom: 10px;
+    right: 15px;
+    font-size: 2.5rem;
+    opacity: 0.2;
+    transform: rotate(-10deg);
+}
+
+form:hover {
+    box-shadow: 0 15px 40px rgba(0, 168, 204, 0.5), 0 0 60px rgba(77, 208, 225, 0.3);
+    border-color: var(--primary-blue-dark);
+    transform: translateY(-2px);
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid var(--primary-blue-light);
+    border-radius: 12px;
+    color: var(--text-dark);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    margin: 12px 0 18px 0;
+}
+
+input[type="text"]:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 20px var(--primary-blue-light), 0 0 40px rgba(0, 168, 204, 0.3);
+    background: white;
+}
+
+input[type="submit"] {
+    background: linear-gradient(145deg, var(--primary-blue), var(--primary-blue-dark));
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 5px 15px rgba(0, 168, 204, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+input[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s ease;
+}
+
+input[type="submit"]:hover {
+    background: linear-gradient(145deg, var(--primary-blue-dark), var(--primary-blue));
+    box-shadow: 0 8px 25px rgba(0, 168, 204, 0.6);
+    transform: scale(1.05);
+}
+
+input[type="submit"]:hover::before {
+    left: 100%;
+}
+
+/* ===== DAFTAR TOPIK (CARD STYLE) DENGAN NUANSA SAINS ===== */
+div {
+    background: var(--card-bg);
+    backdrop-filter: blur(5px);
+    border: 2px solid var(--card-border);
+    border-radius: 24px;
+    padding: 18px 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1), 0 0 15px rgba(0, 168, 204, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Efek ikon sains di dalam card */
+div::before {
+    content: '🧪';
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    font-size: 2rem;
+    opacity: 0.15;
+    transform: rotate(5deg);
+    transition: all 0.3s ease;
+    z-index: -1;
+}
+
+div:nth-child(even)::before {
+    content: '🔭';
+}
+
+div:nth-child(3n)::before {
+    content: '🧬';
+}
+
+div:nth-child(5n)::before {
+    content: '⚡';
+}
+
+div:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: var(--primary-blue);
+    box-shadow: 0 15px 30px rgba(0, 168, 204, 0.3), 0 0 30px var(--primary-blue-light);
+    background: white;
+}
+
+div:hover::before {
+    opacity: 0.3;
+    transform: rotate(0deg) scale(1.2);
+}
+
+/* Efek garis biru berkilau saat hover */
+div::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 26px;
+    background: linear-gradient(115deg, 
+        transparent 20%,
+        var(--primary-blue-light) 40%,
+        var(--primary-blue) 50%,
+        var(--primary-blue-light) 60%,
+        transparent 80%
+    );
+    background-size: 250% 100%;
+    opacity: 0;
+    z-index: -2;
+    transition: opacity 0.3s ease;
+}
+
+div:hover::after {
+    opacity: 0.4;
+    animation: blueShimmer 3s linear infinite;
+}
+
+@keyframes blueShimmer {
+    0% {
+        background-position: 100% 0%;
+    }
+    100% {
+        background-position: -150% 0%;
+    }
+}
+
+/* ===== BUTTON DENGAN TEMA SAINS ===== */
+button {
+    background: linear-gradient(145deg, var(--primary-blue-light), white);
+    color: var(--primary-blue-dark);
+    border: 2px solid var(--primary-blue);
+    padding: 10px 26px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    box-shadow: 0 4px 10px rgba(0, 168, 204, 0.2);
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    transition: left 0.5s ease;
+}
+
+button:hover {
+    background: linear-gradient(145deg, var(--primary-blue), white);
+    color: var(--primary-blue-dark);
+    box-shadow: 0 8px 20px var(--primary-blue-light), 0 0 30px var(--primary-blue);
+    transform: scale(1.08);
+    border-color: var(--primary-blue-dark);
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+/* ===== SCROLL SMOOTH ===== */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===== CUSTOM SCROLLBAR BIRU MUDA ===== */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #e0f7fa;
+    border: 1px solid var(--primary-blue-light);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(145deg, var(--primary-blue-light), var(--primary-blue));
+    border-radius: 10px;
+    box-shadow: 0 0 10px var(--primary-blue);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(145deg, var(--primary-blue), var(--primary-blue-dark));
+}
+
+/* ===== RESPONSIVE DESIGN SUPER LENGKAP ===== */
+/* Untuk layar kecil (handphone portrait) */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+        display: block;
+        text-align: center;
+        width: 100%;
+    }
+    
+    h2::after {
+        display: none;
+    }
+
+    div {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        padding: 16px;
+    }
+
+    h3 {
+        margin-right: 0;
+        margin-bottom: 16px;
+        font-size: 0.95rem;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+
+    input[type="submit"] {
+        width: 100%;
+        padding: 12px 20px;
+    }
+    
+    form {
+        padding: 20px;
+    }
+}
+
+/* Untuk layar sedang (handphone landscape) */
+@media (min-width: 601px) and (max-width: 768px) and (orientation: landscape) {
+    body {
+        padding: 15px;
+    }
+    
+    div {
+        padding: 12px 18px;
+    }
+
+    h3 {
+        font-size: 0.9rem;
+        margin-right: 12px;
+    }
+
+    button {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Untuk layar sedang (tablet portrait) */
+@media (min-width: 601px) and (max-width: 900px) and (orientation: portrait) {
+    body {
+        padding: 18px;
+    }
+    
+    h2 {
+        font-size: 2rem;
+    }
+    
+    div {
+        padding: 18px 22px;
+    }
+
+    h3 {
+        font-size: 1rem;
+        margin-right: 15px;
+    }
+
+    button {
+        padding: 10px 22px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Untuk tablet landscape / laptop kecil */
+@media (min-width: 901px) and (max-width: 1200px) {
+    div {
+        padding: 16px 22px;
+    }
+
+    h3 {
+        font-size: 0.98rem;
+    }
+}
+
+/* Untuk layar sangat lebar (desktop besar) */
+@media (min-width: 1600px) {
+    body {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 30px;
+    }
+    
+    h2 {
+        font-size: 2.5rem;
+    }
+    
+    h3 {
+        font-size: 1.1rem;
+    }
+    
+    button {
+        padding: 12px 32px;
+        font-size: 1rem;
+    }
+}
+
+/* Untuk mode landscape di HP dengan tinggi terbatas */
+@media (orientation: landscape) and (max-height: 500px) {
+    body {
+        padding: 10px;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+        margin-bottom: 12px;
+    }
+    
+    div {
+        padding: 8px 15px;
+        margin-bottom: 12px;
+    }
+
+    h3 {
+        font-size: 0.85rem;
+        margin-bottom: 0;
+        line-height: 1.3;
+    }
+
+    button {
+        padding: 5px 12px;
+        font-size: 0.75rem;
+    }
+    
+    form {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    
+    input[type="text"] {
+        padding: 8px 12px;
+        margin: 8px 0 12px 0;
+    }
+    
+    input[type="submit"] {
+        padding: 8px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Untuk perangkat dengan layar sentuh, optimasi hover */
+@media (hover: hover) {
+    div:hover h3 {
+        color: #01579b;
+        text-shadow: 0 2px 10px rgba(0, 168, 204, 0.5);
+    }
+    
+    button:hover {
+        transform: scale(1.08);
+    }
+}
+
+/* Untuk perangkat touch (mobile) tanpa hover */
+@media (hover: none) {
+    div:active {
+        transform: translateY(-3px) scale(1.01);
+        border-color: var(--primary-blue);
+        box-shadow: 0 10px 20px rgba(0, 168, 204, 0.3);
+    }
+    
+    button:active {
+        transform: scale(1.05);
+        background: var(--primary-blue-light);
+        box-shadow: 0 5px 15px var(--primary-blue);
+    }
+    
+    div:active h3 {
+        color: #01579b;
+        text-shadow: 0 2px 8px rgba(0, 168, 204, 0.4);
+    }
+}
+
+/* Untuk perangkat dengan layar kecil dan resolusi tinggi */
+@media (-webkit-min-device-pixel-ratio: 2) and (max-width: 600px), 
+       (min-resolution: 192dpi) and (max-width: 600px) {
+    body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    
+    h3 {
+        font-weight: 400;
+    }
+}
+
+/* Untuk preferensi dark mode - tetap pertahankan tema terang */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(145deg, #b2ebf2 0%, #80deea 100%);
+    }
+}
+
+/* Untuk preferensi reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ===== UTILITY CLASSES UNTUK AKSESIBILITAS ===== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+    </style>
+</head>
+<body>
+     <h2>IPA - Ilmu Pengetahuan Alam</h2>
+     <form action="" method="GET">
+        <label for="search">Cari:</label><br><br>
+        <input type="text" id="search" name="q" placeholder="Masukkan kata kunci"><br>
+        <input type="submit" value="Search">
+    </form>
+
+    <div>
+        <h3>1. Adaptasi Makhluk Hidup</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>2. AI dan Machine Learning dalam Penelitian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>3. Air Sumber Kehidupan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>4. Alat Optik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>5. Alergi dan Autoimun</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>6. Aliran Energi dalam Ekosistem</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>7. AMDAL</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>8. Anggota Tubuh Manusia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>9. Animalia Invertebrata</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>10. Animalia Vertebrata</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>11. Asam dan Basa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>12. Asam Nukleat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>13. Astrobiologi (Kehidupan di Luar Bumi)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>14. Atmosfer Bumi dan Cuaca</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>15. Bencana Alam Geologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>16. Bencana Alam Meteorologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>17. Berat dan Massa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>18. Big Data Sains</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>19. Biodiversitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>20. Bioetika dalam Biologi Modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>21. Bioinformatika dan Biologi Sistem</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>22. Biologi Evolusi Molekuler</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>23. Biologi Kanker</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>24. Biologi Penuaan (Gerontologi)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>25. Biologi Sintetis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>26. Biologi Sintetis dan Keamanan Hayati</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>27. Biomolekul</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>28. Bioteknologi Konvensional dan Modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>29. Bioteknologi Pertanian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>30. Bioma</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>31. Bintang, Galaksi, dan Alam Semesta</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>32. Bunyi sebagai Gelombang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>33. CAD/CAM dan Manufaktur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>34. Cahaya dan Optika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>35. Cermin dan Lensa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>36. Ciri-ciri Makhluk Hidup</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>37. Cloud Computing untuk Penelitian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>38. Dampak Lingkungan Penggunaan Energi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>39. Dampak Sosial Teknologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>40. Database Sains</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>41. Daya dan Energi Listrik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>42. Ekologi Perairan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>43. Ekosistem dan Komponennya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>44. Eksplorasi Antariksa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>45. Ekspresi Gen: DNA → Protein</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>46. Elastisitas dan Getaran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>47. Embriologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>48. Energi dan Bentuk-Bentuknya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>49. Energi Tak Terbarukan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>50. Energi Terbarukan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>51. Enzim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>52. Epigenetika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>53. Etika Eksperimen Sains</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>54. Etika Lingkungan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>55. Evolusi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>56. Fenomena Alam dan Peringatan Ilahi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>57. Fisika Kuantum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>58. Flora dan Fauna</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>59. Fluida Dinamis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>60. Fluida Statis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>61. Fotosintesis</h3>
+        <a href="http://lynk.id/noxagura/59xgly7pxyld/checkout"><button>Open</button></a>
+    </div>
+    <div>
+        <h3>62. Fotosintesis pada Tumbuhan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>63. Fungi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>64. Gaya Antarmolekul</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>65. Gaya Gesek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>66. Gaya Hidup Sehat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>67. Gelombang Elektromagnetik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>68. Gelombang Mekanik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>69. Gempa Bumi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>70. Generator dan Dinamo</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>71. Genetika Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>72. Genomika dan Proteomika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>73. Geometri Molekul</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>74. Gerak Jatuh Bebas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>75. Gerak Lurus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>76. Gerak pada Tumbuhan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>77. Gerak Parabola</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>78. Gerhana dan Pasang Surut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>79. Gizi dan Kesehatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>80. GLB</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>81. GLBB</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>82. Gugus Fungsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>83. Gunung Api</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>84. Habitat dan Ekologi Hewan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>85. Hambatan Jenis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>86. Hereditas pada Manusia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>87. Hidrokarbon</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>88. Hidrolisis Garam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>89. Hidrologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>90. Hidrologi Air Tanah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>91. Hukum Dasar Kimia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>92. Hukum Mendel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>93. Hukum Newton</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>94. Ikatan Kimia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>95. Iklim dan Perubahannya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>96. Ilmuwan Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>97. Ilmuwan Muslim Klasik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>98. Ilmuwan Perempuan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>99. Ilmuwan Yunani Kuno</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>100. Imunologi Molekuler</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>101. Induksi Elektromagnetik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>102. Inovasi Berbasis Sains</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>103. Instrumentasi Kimia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>104. Integrasi Iman, Ilmu, Amal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>105. Interaksi Ekosistem</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>106. Interaksi Makhluk Hidup</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>107. IoT dalam Sains</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>108. Isotop, Isobar, Isoton</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>109. Jaringan Tumbuhan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>110. Kalor Jenis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>111. Kalorimetri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>112. Kanker</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>113. Karya Ilmiah Remaja</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>114. Keajaiban Penciptaan Manusia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>115. Keamanan Pangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>116. Keanekaragaman Hayati</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>117. Keanekaragaman Hayati (Religi)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>118. Keanekaragaman Hewan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>119. Keanekaragaman Tumbuhan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>120. Kebijakan Sains</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>121. Kesehatan Global</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>122. Kesehatan Mental</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>123. Kesehatan Organ</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>124. Kehamilan dan Embrio</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>125. Kelarutan dan Ksp</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>126. Keseimbangan Rotasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>127. Kesetimbangan Kimia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>128. Keteraturan Alam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>129. Kimia Analitik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>130. Kimia Hijau</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>131. Kimia Komputasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>132. Kimia Lingkungan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>133. Kimia Organik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>134. Kimia Unsur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>135. Klasifikasi Makhluk Hidup</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>136. Klimatologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>137. Komunikasi Sains</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>138. Konfigurasi Elektron</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>139. Konservasi Energi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>140. Konservasi SDA</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>141. Kosmologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>142. Kultur Jaringan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>143. Kualitas Udara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>144. Laju Reaksi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>145. Larutan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>146. Larutan Elektrolit</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>147. Larutan Penyangga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>148. Laut dan Samudera</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>149. Listrik Dinamis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>150. Listrik Statis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>151. Makanan Sehat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>152. Manajemen Bencana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>153. Manajemen Data</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>154. Masa Depan Pangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>155. Materi dan Klasifikasinya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>156. Material Maju</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>157. Meiosis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>158. Meneladani Sifat Tuhan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>159. Metabolisme Sel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>160. Metabolomika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>161. Meteorologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>162. Mikrobiologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>163. Mineral dan Batuan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>164. Minyak Bumi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>165. Mitigasi Bencana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>166. Momentum dan Impuls</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>167. Monera</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>168. Mutasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>169. Mutasi Genetik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>170. Nanoteknologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>171. Narkotika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>172. Neurobiologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>173. One Health</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>174. Organel Sel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>175. Oseanografi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>176. Panca Indera</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>177. Pandemi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>178. Parasitologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>179. Partikel Subatom</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>180. Pelestarian Makhluk Hidup</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>181. Pemuaian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>182. Pencemaran Air</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>183. Pencemaran Laut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>184. Pencemaran Lingkungan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>185. Pencemaran Tanah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>186. Pencemaran Udara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>187. Pengantar Kimia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>188. Pengelolaan Air</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>189. Pengelolaan Hutan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>190. Pengelolaan Sampah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>191. Penginderaan Jauh</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>192. Pengolahan Air</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>193. Pengolahan Limbah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>194. Penemuan DNA</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>195. Penjelajahan Antariksa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>196. Penyakit Menular Seksual</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>197. Penyimpanan Energi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>198. Penyimpangan Mendel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>199. Perawatan Tubuh</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>200. Pereaksi Pembatas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>201. Perikanan Berkelanjutan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>202. Perkembangbiakan Tumbuhan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>203. Perkotaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>204. Perpindahan Kalor</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>205. Persamaan Reaksi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>206. Pertanian Berkelanjutan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>207. Pertanian Presisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>208. Pertumbuhan Manusia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>209. Pertumbuhan Tumbuhan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>210. Perubahan Fisika & Kimia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>211. Perubahan Iklim Laut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>212. Perubahan Lingkungan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>213. Pesisir</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>214. Peternakan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>215. pH dan pOH</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>216. P3K</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>217. Plantae</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>218. Polimer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>219. Polusi Plastik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>220. Potensial Listrik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>221. Proses Geologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>222. Protista</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>223. Proyek Energi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>224. Proyek Mitigasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>225. Proyek Sampah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>226. Radioaktivitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>227. Radiokimia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>228. Rangkaian Listrik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>229. Reaksi Inti</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>230. Reaksi Redoks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>231. Rehabilitasi Bencana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>232. Rekayasa Genetika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>233. Rekayasa Jaringan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>234. Regulasi Gen</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>235. Relativitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>236. Replikasi DNA</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>237. Reproduktibilitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>238. Resistensi Antimikroba</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>239. Resonansi Bunyi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>240. Respirasi Sel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>241. Respirasi Tumbuhan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>242. Revolusi Ilmiah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>243. Robotika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>244. Rumus Empiris</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>245. Sains Data</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>246. Sains untuk Umat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>247. Sampah jadi Energi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>248. SDGs</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>249. Sejarah Klasifikasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>250. Sejarah Listrik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>251. Sel sebagai Unit Dasar Kehidupan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>252. Sel Elektrokimia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>253. Sel Punca</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>254. Semikonduktor</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>255. Sendi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>256. Sifat Benda</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>257. Sifat Koligatif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>258. Sifat Periodik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>259. Siklus Batuan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>260. Siklus Biogeokimia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>261. Siklus Sel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>262. Sinar-X</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>263. Sistem Ekskresi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>264. Sistem Gerak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>265. Sistem Hormon</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>266. Sistem Imun</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>267. Sistem Indera</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>268. Sistem Limfatik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>269. Sistem Otot</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>270. Sistem Pencernaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>271. Sistem Peredaran Darah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>272. Sistem Peringatan Dini</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>273. Sistem Periodik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>274. Sistem Pernapasan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>275. Sistem Rangka</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>276. Sistem Reproduksi Pria</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>277. Sistem Reproduksi Wanita</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>278. Sistem Saraf</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>279. Sport Science</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>280. Stoikiometri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>281. Struktur Atom</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>282. Struktur Atom & Teori</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>283. Struktur Bumi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>284. Struktur Tumbuhan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>285. Suhu dan Kalor</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>286. Suksesi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>287. Sumber Arus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>288. Sumber Daya Alam Geologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>289. Sumber Energi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>290. Tanggap Darurat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>291. Tanggung Jawab Manusia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>292. Tanah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>293. Tata Nama Senyawa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>294. Tata Surya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>295. Teknik Biologi Molekuler</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>296. Teknik Genetika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>297. Teknologi Antariksa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>298. Teknologi Biomedis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>299. Teknologi Digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>300. Teknologi Disabilitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>301. Teknologi Energi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>302. Teknologi Farmasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>303. Teknologi Forensik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>304. Teknologi Hijau</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>305. Teknologi Kesehatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>306. Teknologi Komunikasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>307. Teknologi Konstruksi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>308. Teknologi Pangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>309. Teknologi Pendidikan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>310. Teknologi Perikanan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>311. Teknologi Ramah Lingkungan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>312. Tektonik Lempeng</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>313. Teori Atom</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>314. Termokimia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>315. Titrasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>316. Tokoh Biologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>317. Tokoh Fisika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>318. Tokoh Kedokteran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>319. Tokoh Kimia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>320. Toksikologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>321. Transformator</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>322. Transisi Energi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>323. Transportasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>324. Transport Membran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>325. Transport Tumbuhan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>326. Usaha dan Energi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>327. Virus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>328. Waktu Paruh</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>329. Wujud Zat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>330. Zat Makanan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+
+    <script>
+        // ==================== IPA ====================
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('search');
+    const topicCards = document.querySelectorAll('div');
+    const searchForm = document.querySelector('form');
+    
+    if (searchForm) {
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            performSearch();
+        });
+    }
+    
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            performSearch();
+        });
+    }
+    
+    function performSearch() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        
+        topicCards.forEach(card => {
+            const h3 = card.querySelector('h3');
+            if (!h3) return;
+            
+            const topicText = h3.textContent.toLowerCase();
+            const link = card.querySelector('a');
+            const button = card.querySelector('button');
+            
+            // Cek apakah link tersedia
+            const hasLink = link && link.getAttribute('href') && link.getAttribute('href') !== '';
+            
+            // Terapkan efek gelap jika tidak ada link
+            if (!hasLink) {
+                card.style.opacity = '0.45';
+                card.style.filter = 'grayscale(70%) brightness(0.7)';
+                card.style.pointerEvents = 'none';
+                if (button) {
+                    button.style.opacity = '0.25';
+                    button.style.cursor = 'not-allowed';
+                    button.style.background = '#ccc';
+                    button.style.color = '#666';
+                }
+            } else {
+                card.style.opacity = '1';
+                card.style.filter = 'none';
+                card.style.pointerEvents = 'auto';
+                if (button) {
+                    button.style.opacity = '1';
+                    button.style.cursor = 'pointer';
+                    button.style.background = 'linear-gradient(145deg, var(--primary-blue), var(--primary-blue-dark))';
+                    button.style.color = 'white';
+                }
+            }
+            
+            // Filter dengan pencarian ilmiah
+            if (searchTerm === '') {
+                card.style.display = 'flex';
+                card.style.animation = 'floatIn 0.7s ease';
+            } else {
+                // Pencarian dengan prioritas
+                let relevanceScore = 0;
+                
+                // Exact phrase match
+                if (topicText.includes(searchTerm)) {
+                    relevanceScore += 100;
+                }
+                
+                // Prefix matching (istilah ilmiah sering berawalan sama)
+                if (topicText.startsWith(searchTerm) && searchTerm.length > 2) {
+                    relevanceScore += 60;
+                }
+                
+                // Scientific term matching (misal: bio, fis, kim)
+                const scientificPrefixes = ['bio', 'fis', 'kim', 'eko', 'sel', 'gen', 'atom', 'molekul', 'energi'];
+                scientificPrefixes.forEach(prefix => {
+                    if (searchTerm.startsWith(prefix) && topicText.includes(prefix)) {
+                        relevanceScore += 40;
+                    }
+                });
+                
+                // Partial word matching
+                const words = searchTerm.split(' ');
+                words.forEach(word => {
+                    if (word.length > 2 && topicText.includes(word)) {
+                        relevanceScore += 25;
+                    }
+                });
+                
+                // Tampilkan jika relevan
+                if (relevanceScore > 30) {
+                    card.style.display = 'flex';
+                    card.style.animation = 'sciGlow 1s ease';
+                    
+                    highlightText(card, searchTerm);
+                    
+                    setTimeout(() => {
+                        card.style.animation = '';
+                    }, 1000);
+                } else {
+                    card.style.display = 'none';
+                }
+            }
+        });
+    }
+    
+    function highlightText(card, term) {
+        const h3 = card.querySelector('h3');
+        if (!h3) return;
+        
+        const originalText = h3.textContent;
+        const regex = new RegExp(`(${term})`, 'gi');
+        const highlightedText = originalText.replace(regex, '<span style="background: linear-gradient(145deg, #00a8cc, #0083a8); color: white; font-weight: bold; padding: 2px 6px; border-radius: 8px; text-shadow: 0 0 10px rgba(0,168,204,0.8); box-shadow: 0 0 15px #00a8cc, 0 0 30px rgba(0,168,204,0.3);">$1</span>');
+        
+        h3.innerHTML = highlightedText;
+        
+        setTimeout(() => {
+            h3.innerHTML = originalText;
+        }, 3000);
+    }
+    
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes floatIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(40px) scale(0.9);
+                filter: blur(8px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+        
+        @keyframes sciGlow {
+            0% { box-shadow: 0 0 0 0 #00a8cc; }
+            25% { box-shadow: 0 0 30px 10px #00a8cc, 0 0 60px 20px #7fd8e6; }
+            50% { box-shadow: 0 0 50px 20px #00a8cc, 0 0 90px 30px #4dd0e1; }
+            75% { box-shadow: 0 0 30px 10px #00a8cc, 0 0 60px 20px #7fd8e6; }
+            100% { box-shadow: 0 0 0 0 #00a8cc; }
+        }
+        
+        div {
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            will-change: transform, opacity, filter;
+        }
+    `;
+    document.head.appendChild(style);
+    
+    // Inisialisasi
+    topicCards.forEach(card => {
+        const link = card.querySelector('a');
+        const button = card.querySelector('button');
+        
+        if (!link || !link.getAttribute('href') || link.getAttribute('href') === '') {
+            card.style.opacity = '0.45';
+            card.style.filter = 'grayscale(70%) brightness(0.7)';
+            card.style.pointerEvents = 'none';
+            if (button) {
+                button.style.opacity = '0.25';
+                button.style.cursor = 'not-allowed';
+            }
+        }
+    });
+});
+    </script>
+</body>
+</html>

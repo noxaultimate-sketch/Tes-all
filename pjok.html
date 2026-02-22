@@ -1,0 +1,3891 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Topik - PJOK</title>
+    <!-- tanpa CSS dan JS, hanya HTML struktural -->
+     <style>
+        /* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-black: #0f172a;      /* Hitam kebiruan gelap */
+    --secondary-black: #1e293b;     /* Hitam kebiruan lebih terang */
+    --accent-blue-light: #38bdf8;   /* Biru muda neon */
+    --accent-blue-cyan: #22d3ee;    /* Biru cyan */
+    --accent-blue-bright: #7dd3fc;  /* Biru sangat terang */
+    --accent-glow: rgba(56, 189, 248, 0.7); /* Biru muda glow */
+    --text-light: #f0f9ff;          /* Putih kebiruan */
+    --text-dim: #bae6fd;            /* Biru muda untuk teks */
+    --card-bg: rgba(15, 23, 42, 0.9); /* Hitam kebiruan transparan */
+    --card-border: rgba(56, 189, 248, 0.4); /* Biru muda transparan */
+    --sport-font: 'Segoe UI', 'Poppins', 'Helvetica Neue', sans-serif;
+}
+
+body {
+    font-family: var(--sport-font);
+    background: linear-gradient(145deg, var(--primary-black) 0%, var(--secondary-black) 100%);
+    color: var(--text-light);
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Efek Aura Biru Muda Neon pada Background - Nuansa energik dan segar */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.25) 0%, transparent 35%),
+        radial-gradient(circle at 80% 65%, rgba(34, 211, 238, 0.2) 0%, transparent 40%),
+        radial-gradient(circle at 35% 75%, rgba(125, 211, 252, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 65% 20%, rgba(56, 189, 248, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 90% 40%, rgba(34, 211, 238, 0.12) 0%, transparent 55%);
+    pointer-events: none;
+    z-index: 0;
+    animation: auraPulseBlueLight 8s infinite alternate ease-in-out;
+}
+
+/* Animasi aura biru muda yang energik */
+@keyframes auraPulseBlueLight {
+    0% {
+        opacity: 0.3;
+        filter: blur(3px);
+        background-size: 100% 100%;
+    }
+    50% {
+        opacity: 0.7;
+        filter: blur(6px);
+        background-size: 130% 130%;
+    }
+    100% {
+        opacity: 1;
+        filter: blur(9px);
+        background-size: 160% 160%;
+        background-position: 10% 10%;
+    }
+}
+
+/* Efek garis start/garis lintasan untuk nuansa olahraga */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        repeating-linear-gradient(90deg, 
+            rgba(56, 189, 248, 0.03) 0px, 
+            rgba(56, 189, 248, 0.03) 2px,
+            transparent 2px,
+            transparent 20px),
+        repeating-linear-gradient(180deg, 
+            rgba(34, 211, 238, 0.02) 0px, 
+            rgba(34, 211, 238, 0.02) 1px,
+            transparent 1px,
+            transparent 30px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Partikel semangat olahraga */
+@keyframes sportParticles {
+    0% {
+        transform: translateY(-100%) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.2;
+    }
+    90% {
+        opacity: 0.2;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ===== TYPOGRAPHY DENGAN GLOW BIRU MUDA ===== */
+h2, h3, label {
+    color: var(--text-light);
+    font-weight: bold;
+    text-shadow: 0 0 5px var(--accent-blue-light), 0 0 10px var(--accent-blue-cyan);
+    animation: textGlowBlueLight 5s infinite alternate ease-in-out;
+}
+
+h2 {
+    font-size: 2.3rem;
+    margin-bottom: 20px;
+    border-bottom: 3px solid var(--accent-blue-light);
+    display: inline-block;
+    padding-bottom: 8px;
+    letter-spacing: 2px;
+    position: relative;
+    text-transform: uppercase;
+}
+
+h2::after {
+    content: '⚽🏀🏈⚾';
+    position: absolute;
+    right: -120px;
+    top: 5px;
+    font-size: 1.8rem;
+    opacity: 0.6;
+    color: var(--accent-blue-light);
+    animation: sportIcons 4s infinite alternate;
+}
+
+@keyframes sportIcons {
+    0% { opacity: 0.3; transform: translateX(0); }
+    100% { opacity: 0.8; transform: translateX(10px); }
+}
+
+h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    flex: 1;
+    margin-right: 15px;
+    color: var(--text-dim);
+    text-shadow: 0 0 3px rgba(34, 211, 238, 0.3);
+    transition: all 0.4s ease;
+    line-height: 1.5;
+}
+
+div:hover h3 {
+    color: var(--text-light);
+    text-shadow: 0 0 10px var(--accent-blue-light), 0 0 20px var(--accent-blue-cyan);
+}
+
+label {
+    font-size: 1.2rem;
+}
+
+@keyframes textGlowBlueLight {
+    0% {
+        text-shadow: 0 0 5px var(--accent-blue-light), 0 0 10px var(--accent-blue-cyan);
+    }
+    50% {
+        text-shadow: 0 0 15px var(--accent-blue-bright), 0 0 30px var(--accent-blue-light), 0 0 45px var(--accent-blue-cyan);
+    }
+    100% {
+        text-shadow: 0 0 20px #a5f3fc, 0 0 40px var(--accent-blue-light), 0 0 60px var(--accent-blue-cyan);
+    }
+}
+
+/* ===== FORM PENCARIAN DENGAN TEMA OLAHRAGA ===== */
+form {
+    background: rgba(10, 20, 35, 0.95);
+    backdrop-filter: blur(8px);
+    border: 2px solid var(--accent-blue-light);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 35px;
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.3), 0 0 60px rgba(34, 211, 238, 0.2);
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+form::before {
+    content: '🏃‍♂️💨';
+    position: absolute;
+    bottom: 5px;
+    right: 15px;
+    font-size: 2rem;
+    opacity: 0.15;
+    filter: drop-shadow(0 0 5px var(--accent-blue-light));
+}
+
+form:hover {
+    box-shadow: 0 0 50px rgba(56, 189, 248, 0.5), 0 0 90px rgba(34, 211, 238, 0.3);
+    border-color: var(--accent-blue-bright);
+    transform: translateY(-2px);
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--accent-blue-cyan);
+    border-radius: 12px;
+    color: var(--text-light);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    margin: 12px 0 18px 0;
+}
+
+input[type="text"]:focus {
+    border-color: var(--accent-blue-light);
+    box-shadow: 0 0 20px var(--accent-blue-light), 0 0 40px rgba(34, 211, 238, 0.4);
+    background: rgba(15, 25, 40, 0.8);
+}
+
+input[type="submit"] {
+    background: transparent;
+    color: white;
+    border: 2px solid var(--accent-blue-light);
+    padding: 12px 35px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+input[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.5), transparent);
+    transition: left 0.6s ease;
+    z-index: -1;
+}
+
+input[type="submit"]:hover {
+    background: rgba(56, 189, 248, 0.15);
+    box-shadow: 0 0 40px var(--accent-blue-light), 0 0 80px rgba(34, 211, 238, 0.4);
+    transform: scale(1.05);
+    border-color: var(--accent-blue-bright);
+}
+
+input[type="submit"]:hover::before {
+    left: 100%;
+}
+
+/* ===== DAFTAR TOPIK (CARD STYLE) DENGAN NUANSA OLAHRAGA ===== */
+div {
+    background: var(--card-bg);
+    backdrop-filter: blur(5px);
+    border: 2px solid var(--card-border);
+    border-radius: 24px;
+    padding: 18px 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 15px rgba(56, 189, 248, 0.15);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Ikon-ikon olahraga di setiap card */
+div::before {
+    content: '⚽';
+    position: absolute;
+    bottom: 5px;
+    right: 15px;
+    font-size: 2.2rem;
+    opacity: 0.12;
+    color: var(--accent-blue-light);
+    transition: all 0.3s ease;
+    z-index: -1;
+    filter: drop-shadow(0 0 3px var(--accent-blue-light));
+}
+
+div:nth-child(even)::before {
+    content: '🏀';
+}
+
+div:nth-child(3n)::before {
+    content: '🏈';
+}
+
+div:nth-child(5n)::before {
+    content: '⚾';
+}
+
+div:nth-child(7n)::before {
+    content: '🎾';
+}
+
+div:nth-child(11n)::before {
+    content: '🏊‍♂️';
+}
+
+div:nth-child(13n)::before {
+    content: '🚴‍♂️';
+}
+
+div:nth-child(17n)::before {
+    content: '🏃‍♂️';
+}
+
+div:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: var(--accent-blue-light);
+    box-shadow: 0 20px 30px -8px black, 0 0 40px var(--accent-blue-light), 0 0 80px rgba(34, 211, 238, 0.3);
+    background: rgba(18, 28, 45, 0.95);
+}
+
+div:hover::before {
+    opacity: 0.3;
+    transform: scale(1.2) rotate(5deg);
+    color: var(--accent-blue-bright);
+}
+
+/* Efek garis biru muda berkilau saat hover */
+div::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 26px;
+    background: linear-gradient(115deg, 
+        transparent 20%,
+        var(--accent-blue-bright) 40%,
+        var(--accent-blue-light) 50%,
+        var(--accent-blue-bright) 60%,
+        transparent 80%
+    );
+    background-size: 250% 100%;
+    opacity: 0;
+    z-index: -2;
+    transition: opacity 0.3s ease;
+}
+
+div:hover::after {
+    opacity: 0.5;
+    animation: blueLightShimmer 3.5s linear infinite;
+}
+
+@keyframes blueLightShimmer {
+    0% {
+        background-position: 100% 0%;
+    }
+    100% {
+        background-position: -150% 0%;
+    }
+}
+
+/* ===== BUTTON DENGAN TEMA BIRU MUDA ===== */
+button {
+    background: transparent;
+    color: white;
+    border: 2px solid var(--accent-blue-light);
+    padding: 10px 26px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.5), transparent);
+    transition: left 0.5s ease;
+    z-index: -1;
+}
+
+button:hover {
+    background: rgba(56, 189, 248, 0.15);
+    box-shadow: 0 0 35px var(--accent-blue-light), 0 0 70px rgba(34, 211, 238, 0.4);
+    transform: scale(1.08);
+    border-color: var(--accent-blue-bright);
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+/* ===== SCROLL SMOOTH ===== */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===== CUSTOM SCROLLBAR BIRU MUDA ===== */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--primary-black);
+    border: 1px solid var(--accent-blue-cyan);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(145deg, var(--accent-blue-cyan), var(--accent-blue-light));
+    border-radius: 10px;
+    box-shadow: 0 0 15px var(--accent-blue-light);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(145deg, var(--accent-blue-light), var(--accent-blue-bright));
+    box-shadow: 0 0 25px var(--accent-blue-light);
+}
+
+/* ===== RESPONSIVE DESIGN SUPER LENGKAP ===== */
+/* Untuk layar kecil (handphone portrait) */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    h2 {
+        font-size: 1.9rem;
+        display: block;
+        text-align: center;
+        width: 100%;
+    }
+    
+    h2::after {
+        display: none;
+    }
+
+    div {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        padding: 16px;
+    }
+
+    h3 {
+        margin-right: 0;
+        margin-bottom: 16px;
+        font-size: 0.95rem;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+
+    input[type="submit"] {
+        width: 100%;
+        padding: 12px 20px;
+    }
+    
+    form {
+        padding: 20px;
+    }
+    
+    div::before {
+        font-size: 1.8rem;
+    }
+}
+
+/* Untuk layar sedang (handphone landscape) */
+@media (min-width: 601px) and (max-width: 768px) and (orientation: landscape) {
+    body {
+        padding: 15px;
+    }
+    
+    div {
+        padding: 12px 18px;
+    }
+
+    h3 {
+        font-size: 0.9rem;
+        margin-right: 12px;
+    }
+
+    button {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Untuk layar sedang (tablet portrait) */
+@media (min-width: 601px) and (max-width: 900px) and (orientation: portrait) {
+    body {
+        padding: 18px;
+    }
+    
+    h2 {
+        font-size: 2rem;
+    }
+    
+    div {
+        padding: 18px 22px;
+    }
+
+    h3 {
+        font-size: 1rem;
+        margin-right: 15px;
+    }
+
+    button {
+        padding: 10px 22px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Untuk tablet landscape / laptop kecil */
+@media (min-width: 901px) and (max-width: 1200px) {
+    div {
+        padding: 16px 22px;
+    }
+
+    h3 {
+        font-size: 0.98rem;
+    }
+}
+
+/* Untuk layar sangat lebar (desktop besar) */
+@media (min-width: 1600px) {
+    body {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 30px;
+    }
+    
+    h2 {
+        font-size: 2.5rem;
+    }
+    
+    h3 {
+        font-size: 1.1rem;
+    }
+    
+    button {
+        padding: 12px 32px;
+        font-size: 1rem;
+    }
+}
+
+/* Untuk mode landscape di HP dengan tinggi terbatas */
+@media (orientation: landscape) and (max-height: 500px) {
+    body {
+        padding: 10px;
+    }
+    
+    h2 {
+        font-size: 1.6rem;
+        margin-bottom: 12px;
+    }
+    
+    div {
+        padding: 8px 15px;
+        margin-bottom: 12px;
+    }
+
+    h3 {
+        font-size: 0.85rem;
+        margin-bottom: 0;
+        line-height: 1.3;
+    }
+
+    button {
+        padding: 5px 12px;
+        font-size: 0.75rem;
+    }
+    
+    form {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    
+    input[type="text"] {
+        padding: 8px 12px;
+        margin: 8px 0 12px 0;
+    }
+    
+    input[type="submit"] {
+        padding: 8px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Untuk perangkat dengan layar sentuh, optimasi hover */
+@media (hover: hover) {
+    div:hover h3 {
+        color: var(--text-light);
+        text-shadow: 0 0 10px var(--accent-blue-light), 0 0 20px var(--accent-blue-cyan);
+    }
+    
+    button:hover {
+        transform: scale(1.08);
+    }
+}
+
+/* Untuk perangkat touch (mobile) tanpa hover */
+@media (hover: none) {
+    div:active {
+        transform: translateY(-3px) scale(1.01);
+        border-color: var(--accent-blue-light);
+        box-shadow: 0 15px 25px -8px black, 0 0 30px var(--accent-blue-light);
+    }
+    
+    button:active {
+        transform: scale(1.05);
+        background: rgba(56, 189, 248, 0.1);
+        box-shadow: 0 0 25px var(--accent-blue-light);
+    }
+    
+    div:active h3 {
+        color: var(--text-light);
+        text-shadow: 0 0 8px var(--accent-blue-light);
+    }
+}
+
+/* Untuk perangkat dengan layar kecil dan resolusi tinggi */
+@media (-webkit-min-device-pixel-ratio: 2) and (max-width: 600px), 
+       (min-resolution: 192dpi) and (max-width: 600px) {
+    body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    
+    h3 {
+        font-weight: 400;
+    }
+}
+
+/* Untuk preferensi dark mode - memastikan konsistensi */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary-black: #0b1a2a;
+        --secondary-black: #132b3c;
+    }
+}
+
+/* Untuk preferensi reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ===== UTILITY CLASSES UNTUK AKSESIBILITAS ===== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+     </style>
+</head>
+<body>
+     <h2>Pendidikan Jasmani, Olahraga dan Kesehatan</h2>
+    <form action="" method="GET">
+        <label for="search">Cari:</label><br><br>
+        <input type="text" id="search" name="q" placeholder="Masukkan kata kunci"><br>
+        <input type="submit" value="Search">
+    </form>
+
+    <!-- 1 - Adaptive Sports - Olahraga difabel -->
+    <div>
+        <h3>1. Adaptive Sports - Olahraga difabel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 2 - Adapted Physical Activity -->
+    <div>
+        <h3>2. Adapted Physical Activity</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 3 - Aerobik dan Senam Kebugaran - Gerakan-gerakan aerobik dasar, senam poco-poco, SKJ -->
+    <div>
+        <h3>3. Aerobik dan Senam Kebugaran - Gerakan-gerakan aerobik dasar, senam poco-poco, SKJ</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 4 - Aging and Exercise -->
+    <div>
+        <h3>4. Aging and Exercise</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 5 - Aktivitas Air dan Renang -->
+    <div>
+        <h3>5. Aktivitas Air dan Renang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 6 - Aktivitas Alam Terbuka dan Survival -->
+    <div>
+        <h3>6. Aktivitas Alam Terbuka dan Survival</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 7 - Aktivitas Atletik -->
+    <div>
+        <h3>7. Aktivitas Atletik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 8 - Aktivitas Bela Diri -->
+    <div>
+        <h3>8. Aktivitas Bela Diri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 9 - Aktivitas Fitness dan Olahraga Modern -->
+    <div>
+        <h3>9. Aktivitas Fitness dan Olahraga Modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 10 - Aktivitas Fisik Melawan Perilaku Sedenter - Bahaya malas gerak, pentingnya aktif bergerak -->
+    <div>
+        <h3>10. Aktivitas Fisik Melawan Perilaku Sedenter - Bahaya malas gerak, pentingnya aktif bergerak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 11 - Aktivitas Gerak Berirama -->
+    <div>
+        <h3>11. Aktivitas Gerak Berirama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 12 - Aktivitas Kebugaran Jasmani -->
+    <div>
+        <h3>12. Aktivitas Kebugaran Jasmani</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 13 - Aktivitas Permainan Bola Besar -->
+    <div>
+        <h3>13. Aktivitas Permainan Bola Besar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 14 - Aktivitas Permainan Bola Kecil -->
+    <div>
+        <h3>14. Aktivitas Permainan Bola Kecil</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 15 - Aktivitas Senam dan Gerak Berirama -->
+    <div>
+        <h3>15. Aktivitas Senam dan Gerak Berirama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 16 - Aktivitas Senam Lanjutan dan Modern -->
+    <div>
+        <h3>16. Aktivitas Senam Lanjutan dan Modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 17 - Alergi Makanan -->
+    <div>
+        <h3>17. Alergi Makanan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 18 - Algoritma dalam Olahraga -->
+    <div>
+        <h3>18. Algoritma dalam Olahraga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 19 - Anatomi dan Fisiologi Olahraga -->
+    <div>
+        <h3>19. Anatomi dan Fisiologi Olahraga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 20 - Anggar Dasar -->
+    <div>
+        <h3>20. Anggar Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 21 - Anemia dan Malnutrisi -->
+    <div>
+        <h3>21. Anemia dan Malnutrisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 22 - Anti-Doping Education -->
+    <div>
+        <h3>22. Anti-Doping Education</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 23 - Apresiasi Lingkungan -->
+    <div>
+        <h3>23. Apresiasi Lingkungan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 24 - Arung Jeram Mini - River tubing -->
+    <div>
+        <h3>24. Arung Jeram Mini - River tubing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 25 - Artificial Intelligence in Sports -->
+    <div>
+        <h3>25. Artificial Intelligence in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 26 - Atletik Dasar - Lari, lompat, lempar sederhana -->
+    <div>
+        <h3>26. Atletik Dasar - Lari, lompat, lempar sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 27 - Athletic Training Career -->
+    <div>
+        <h3>27. Athletic Training Career</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 28 - Augmented Reality in Sports -->
+    <div>
+        <h3>28. Augmented Reality in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 29 - Badminton Kompetisi Mini -->
+    <div>
+        <h3>29. Badminton Kompetisi Mini</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 30 - Balance and Stability Training - Latihan keseimbangan -->
+    <div>
+        <h3>30. Balance and Stability Training - Latihan keseimbangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 31 - Baseball/Softball -->
+    <div>
+        <h3>31. Baseball/Softball</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 32 - Basket 3x3 -->
+    <div>
+        <h3>32. Basket 3x3</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 33 - Berenang di Alam Terbuka -->
+    <div>
+        <h3>33. Berenang di Alam Terbuka</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 34 - Berenang dengan Pelampung -->
+    <div>
+        <h3>34. Berenang dengan Pelampung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 35 - Berkemah (Camping) - Memilih lokasi, mendirikan tenda, membuat api unggun, memasak di alam -->
+    <div>
+        <h3>35. Berkemah (Camping) - Memilih lokasi, mendirikan tenda, membuat api unggun, memasak di alam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 36 - Berkemah Sederhana -->
+    <div>
+        <h3>36. Berkemah Sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 37 - Berkebun Sederhana -->
+    <div>
+        <h3>37. Berkebun Sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 38 - Bermain di Lapangan -->
+    <div>
+        <h3>38. Bermain di Lapangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 39 - Bermain di Taman -->
+    <div>
+        <h3>39. Bermain di Taman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 40 - Bermain dengan Bola Besar - Pengenalan -->
+    <div>
+        <h3>40. Bermain dengan Bola Besar - Pengenalan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 41 - Bermain dengan Bola Kecil -->
+    <div>
+        <h3>41. Bermain dengan Bola Kecil</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 42 - Biliar/Snooker Dasar -->
+    <div>
+        <h3>42. Biliar/Snooker Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 43 - Biohacking and Sports -->
+    <div>
+        <h3>43. Biohacking and Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 44 - Biomechanics in Sports -->
+    <div>
+        <h3>44. Biomechanics in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 45 - Biomekanika Dasar - Prinsip gerak dalam olahraga -->
+    <div>
+        <h3>45. Biomekanika Dasar - Prinsip gerak dalam olahraga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 46 - Biometric Monitoring -->
+    <div>
+        <h3>46. Biometric Monitoring</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 47 - Blockchain in Sports -->
+    <div>
+        <h3>47. Blockchain in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 48 - BMX Freestyle Dasar -->
+    <div>
+        <h3>48. BMX Freestyle Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 49 - Body Awareness - Kesadaran tubuh -->
+    <div>
+        <h3>49. Body Awareness - Kesadaran tubuh</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 50 - Body Composition Analysis -->
+    <div>
+        <h3>50. Body Composition Analysis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 51 - Bodyboarding -->
+    <div>
+        <h3>51. Bodyboarding</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 52 - Bola Basket Mini - Teknik dasar menggiring -->
+    <div>
+        <h3>52. Bola Basket Mini - Teknik dasar menggiring</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 53 - Bola Basket Teknik Dasar - Dribble, pass, shoot -->
+    <div>
+        <h3>53. Bola Basket Teknik Dasar - Dribble, pass, shoot</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 54 - Bola Basket Teknik Lanjut - Lay-up, jump shot, defense -->
+    <div>
+        <h3>54. Bola Basket Teknik Lanjut - Lay-up, jump shot, defense</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 55 - Bola Basket: Peraturan Permainan dan Pelanggaran - Walking, double dribble, foul -->
+    <div>
+        <h3>55. Bola Basket: Peraturan Permainan dan Pelanggaran - Walking, double dribble, foul</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 56 - Bola Basket: Teknik Dasar Melempar dan Menangkap Bola - Chest pass, bounce pass, overhead pass -->
+    <div>
+        <h3>56. Bola Basket: Teknik Dasar Melempar dan Menangkap Bola - Chest pass, bounce pass, overhead pass</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 57 - Bola Basket: Teknik Dasar Menggiring (Dribbling) dan Menembak (Shooting) - Kontrol bola, lay-up -->
+    <div>
+        <h3>57. Bola Basket: Teknik Dasar Menggiring (Dribbling) dan Menembak (Shooting) - Kontrol bola, lay-up</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 58 - Bola Basket: Teknik Dasar Pivot dan Rebound - Gerakan poros, merebut bola pantul -->
+    <div>
+        <h3>58. Bola Basket: Teknik Dasar Pivot dan Rebound - Gerakan poros, merebut bola pantul</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 59 - Bola Bowling -->
+    <div>
+        <h3>59. Bola Bowling</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 60 - Bola Tangan Teknik -->
+    <div>
+        <h3>60. Bola Tangan Teknik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 61 - Bola Voli Mini - Teknik dasar passing bawah -->
+    <div>
+        <h3>61. Bola Voli Mini - Teknik dasar passing bawah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 62 - Bola Voli Teknik Dasar - Pass, set, spike -->
+    <div>
+        <h3>62. Bola Voli Teknik Dasar - Pass, set, spike</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 63 - Bola Voli Teknik Lanjut - Block, dig, roll -->
+    <div>
+        <h3>63. Bola Voli Teknik Lanjut - Block, dig, roll</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 64 - Bola Voli: Peraturan Permainan dan Sistem Rotasi - Skor, pergantian pemain, posisi -->
+    <div>
+        <h3>64. Bola Voli: Peraturan Permainan dan Sistem Rotasi - Skor, pergantian pemain, posisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 65 - Bola Voli: Teknik Dasar Passing Bawah dan Passing Atas - Posisi tangan, perkenaan bola -->
+    <div>
+        <h3>65. Bola Voli: Teknik Dasar Passing Bawah dan Passing Atas - Posisi tangan, perkenaan bola</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 66 - Bola Voli: Teknik Dasar Servis Bawah dan Atas - Sikap awal, gerakan, koordinasi -->
+    <div>
+        <h3>66. Bola Voli: Teknik Dasar Servis Bawah dan Atas - Sikap awal, gerakan, koordinasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 67 - Bola Voli: Teknik Dasar Smash dan Bendungan (Block) - Awalan, tolakan, pukulan -->
+    <div>
+        <h3>67. Bola Voli: Teknik Dasar Smash dan Bendungan (Block) - Awalan, tolakan, pukulan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 68 - Bouldering Basics -->
+    <div>
+        <h3>68. Bouldering Basics</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 69 - Boxing Dasar - Jab, cross, hook -->
+    <div>
+        <h3>69. Boxing Dasar - Jab, cross, hook</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 70 - Brain Gym - Olahraga otak -->
+    <div>
+        <h3>70. Brain Gym - Olahraga otak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 71 - Brazilian Jiu-Jitsu Dasar -->
+    <div>
+        <h3>71. Brazilian Jiu-Jitsu Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 72 - Breakdance Dasar -->
+    <div>
+        <h3>72. Breakdance Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 73 - Bulu Tangkis Teknik Dasar - Serve, clear, drop -->
+    <div>
+        <h3>73. Bulu Tangkis Teknik Dasar - Serve, clear, drop</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 74 - Bulu Tangkis Teknik Lanjut - Smash, net play -->
+    <div>
+        <h3>74. Bulu Tangkis Teknik Lanjut - Smash, net play</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 75 - Bulu Tangkis: Peraturan Permainan dan Sistem Poin - Lapangan, sistem reli poin -->
+    <div>
+        <h3>75. Bulu Tangkis: Peraturan Permainan dan Sistem Poin - Lapangan, sistem reli poin</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 76 - Bulu Tangkis: Teknik Dasar Memegang Raket - Forehand grip, backhand grip -->
+    <div>
+        <h3>76. Bulu Tangkis: Teknik Dasar Memegang Raket - Forehand grip, backhand grip</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 77 - Bulu Tangkis: Teknik Dasar Servis dan Pukulan - Servis pendek/panjang, lob, smash, dropshot, netting -->
+    <div>
+        <h3>77. Bulu Tangkis: Teknik Dasar Servis dan Pukulan - Servis pendek/panjang, lob, smash, dropshot, netting</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 78 - Bungee Jumping Theory -->
+    <div>
+        <h3>78. Bungee Jumping Theory</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 79 - Bushcraft Basics -->
+    <div>
+        <h3>79. Bushcraft Basics</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 80 - Calisthenics Dasar -->
+    <div>
+        <h3>80. Calisthenics Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 81 - Canoeing Techniques -->
+    <div>
+        <h3>81. Canoeing Techniques</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 82 - Cardiovascular Training Program - Program latihan kardio -->
+    <div>
+        <h3>82. Cardiovascular Training Program - Program latihan kardio</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 83 - Career Pathways in Sports -->
+    <div>
+        <h3>83. Career Pathways in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 84 - Caving/Spelunking Dasar -->
+    <div>
+        <h3>84. Caving/Spelunking Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 85 - Cedera dan Rehabilitasi Olahraga -->
+    <div>
+        <h3>85. Cedera dan Rehabilitasi Olahraga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 86 - Cheerleading Dasar -->
+    <div>
+        <h3>86. Cheerleading Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 87 - Chronic Disease Prevention -->
+    <div>
+        <h3>87. Chronic Disease Prevention</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 88 - Circadian Rhythms and Performance -->
+    <div>
+        <h3>88. Circadian Rhythms and Performance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 89 - Circuit Training - Program latihan -->
+    <div>
+        <h3>89. Circuit Training - Program latihan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 90 - Climate Change and Sports -->
+    <div>
+        <h3>90. Climate Change and Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 91 - Coaching Careers -->
+    <div>
+        <h3>91. Coaching Careers</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 92 - Coaching Science -->
+    <div>
+        <h3>92. Coaching Science</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 93 - Common Sports Injuries -->
+    <div>
+        <h3>93. Common Sports Injuries</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 94 - Community Health Promotion -->
+    <div>
+        <h3>94. Community Health Promotion</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 95 - Concussion Management -->
+    <div>
+        <h3>95. Concussion Management</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 96 - Content Creation for Sports -->
+    <div>
+        <h3>96. Content Creation for Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 97 - Core Strength Training - Latihan kekuatan inti -->
+    <div>
+        <h3>97. Core Strength Training - Latihan kekuatan inti</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 98 - CPR and AED Training -->
+    <div>
+        <h3>98. CPR and AED Training</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 99 - Cricket Dasar -->
+    <div>
+        <h3>99. Cricket Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 100 - CrossFit Dasar -->
+    <div>
+        <h3>100. CrossFit Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 101 - Cryotherapy and Thermotherapy -->
+    <div>
+        <h3>101. Cryotherapy and Thermotherapy</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 102 - Cybersecurity in Sports -->
+    <div>
+        <h3>102. Cybersecurity in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 103 - Data Analytics in Sports -->
+    <div>
+        <h3>103. Data Analytics in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 104 - Daya Tahan Dasar - Jogging ringan -->
+    <div>
+        <h3>104. Daya Tahan Dasar - Jogging ringan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 105 - Daya Tahan Kardio - Lari jarak menengah -->
+    <div>
+        <h3>105. Daya Tahan Kardio - Lari jarak menengah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 106 - Dayung Perahu -->
+    <div>
+        <h3>106. Dayung Perahu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 107 - Decathlon/Heptathlon Dasar -->
+    <div>
+        <h3>107. Decathlon/Heptathlon Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 108 - Depression and Sports -->
+    <div>
+        <h3>108. Depression and Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 109 - Digital Fitness Platforms -->
+    <div>
+        <h3>109. Digital Fitness Platforms</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 110 - Disability Sports Classification -->
+    <div>
+        <h3>110. Disability Sports Classification</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 111 - Diversity and Inclusion in Sports -->
+    <div>
+        <h3>111. Diversity and Inclusion in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 112 - Doping Control and WADA Regulations -->
+    <div>
+        <h3>112. Doping Control and WADA Regulations</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 113 - Doping dan Bahayanya -->
+    <div>
+        <h3>113. Doping dan Bahayanya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 114 - Drone Sports -->
+    <div>
+        <h3>114. Drone Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 115 - Drumband dan Color Guard -->
+    <div>
+        <h3>115. Drumband dan Color Guard</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 116 - E-Sports Ecosystem -->
+    <div>
+        <h3>116. E-Sports Ecosystem</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 117 - E-Sports sebagai Olahraga -->
+    <div>
+        <h3>117. E-Sports sebagai Olahraga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 118 - Eating Disorders in Athletes -->
+    <div>
+        <h3>118. Eating Disorders in Athletes</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 119 - Eco-Tourism Principles -->
+    <div>
+        <h3>119. Eco-Tourism Principles</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 120 - Emergency Action Plan -->
+    <div>
+        <h3>120. Emergency Action Plan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 121 - Environmental Conservation -->
+    <div>
+        <h3>121. Environmental Conservation</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 122 - Environmental Health and Sports -->
+    <div>
+        <h3>122. Environmental Health and Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 123 - Epidemiology of Sports Injuries -->
+    <div>
+        <h3>123. Epidemiology of Sports Injuries</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 124 - Ergonomi dan Kesehatan Kerja -->
+    <div>
+        <h3>124. Ergonomi dan Kesehatan Kerja</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 125 - Etika Bertanding -->
+    <div>
+        <h3>125. Etika Bertanding</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 126 - Etika dan Sportivitas dalam Olahraga - Fair play, menghormati lawan, wasit, dan aturan permainan -->
+    <div>
+        <h3>126. Etika dan Sportivitas dalam Olahraga - Fair play, menghormati lawan, wasit, dan aturan permainan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 127 - Etika dalam Olahraga - Perilaku sportif, integritas -->
+    <div>
+        <h3>127. Etika dalam Olahraga - Perilaku sportif, integritas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 128 - Evaluasi Kebugaran Diri Sendiri - Melakukan tes kebugaran sederhana, membandingkan dengan standar -->
+    <div>
+        <h3>128. Evaluasi Kebugaran Diri Sendiri - Melakukan tes kebugaran sederhana, membandingkan dengan standar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 129 - Evaluasi Kinerja Tim -->
+    <div>
+        <h3>129. Evaluasi Kinerja Tim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 130 - Evakuasi Darurat -->
+    <div>
+        <h3>130. Evakuasi Darurat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 131 - Event Management Careers -->
+    <div>
+        <h3>131. Event Management Careers</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 132 - Event Management in Sports -->
+    <div>
+        <h3>132. Event Management in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 133 - Exercise for Special Populations -->
+    <div>
+        <h3>133. Exercise for Special Populations</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 134 - Exercise Physiology Advanced -->
+    <div>
+        <h3>134. Exercise Physiology Advanced</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 135 - Exercise Prescription - Prinsip latihan -->
+    <div>
+        <h3>135. Exercise Prescription - Prinsip latihan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 136 - Facility Management -->
+    <div>
+        <h3>136. Facility Management</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 137 - Facility Management Careers -->
+    <div>
+        <h3>137. Facility Management Careers</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 138 - Fair Play and Sportsmanship -->
+    <div>
+        <h3>138. Fair Play and Sportsmanship</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 139 - Fantasy Sports Management -->
+    <div>
+        <h3>139. Fantasy Sports Management</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 140 - Festival Olahraga Tradisional - Penyelenggaraan lomba, pelestarian budaya -->
+    <div>
+        <h3>140. Festival Olahraga Tradisional - Penyelenggaraan lomba, pelestarian budaya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 141 - Filosofi Olahraga - Nilai-nilai dalam olahraga -->
+    <div>
+        <h3>141. Filosofi Olahraga - Nilai-nilai dalam olahraga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 142 - First Aid Kit dan Penggunaannya -->
+    <div>
+        <h3>142. First Aid Kit dan Penggunaannya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 143 - Fitness Assessment - VO2 max, flexibility test -->
+    <div>
+        <h3>143. Fitness Assessment - VO2 max, flexibility test</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 144 - Fitness Instructor Career -->
+    <div>
+        <h3>144. Fitness Instructor Career</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 145 - Fleksibilitas - Peregangan sederhana -->
+    <div>
+        <h3>145. Fleksibilitas - Peregangan sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 146 - Fleksibilitas Lanjut - Peregangan statis, dinamis -->
+    <div>
+        <h3>146. Fleksibilitas Lanjut - Peregangan statis, dinamis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 147 - Formasi dan Posisi -->
+    <div>
+        <h3>147. Formasi dan Posisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 148 - Free Diving Techniques -->
+    <div>
+        <h3>148. Free Diving Techniques</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 149 - Functional Training - Latihan fungsional -->
+    <div>
+        <h3>149. Functional Training - Latihan fungsional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 150 - Fungsi Organ Tubuh Sederhana -->
+    <div>
+        <h3>150. Fungsi Organ Tubuh Sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 151 - Futsal Dasar -->
+    <div>
+        <h3>151. Futsal Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 152 - Futsal Kompetisi Sekolah -->
+    <div>
+        <h3>152. Futsal Kompetisi Sekolah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 153 - Futsal Kompetitif - Teknik dan strategi -->
+    <div>
+        <h3>153. Futsal Kompetitif - Teknik dan strategi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 154 - Gamification of Fitness -->
+    <div>
+        <h3>154. Gamification of Fitness</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 155 - Gangguan Gizi pada Remaja - Obesitas, anoreksia, bulimia; penyebab, dampak, pencegahan -->
+    <div>
+        <h3>155. Gangguan Gizi pada Remaja - Obesitas, anoreksia, bulimia; penyebab, dampak, pencegahan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 156 - Gaya Hidup Sedenter dan Dampaknya pada Generasi Muda - Pengaruh gadget, media sosial, game online -->
+    <div>
+        <h3>156. Gaya Hidup Sedenter dan Dampaknya pada Generasi Muda - Pengaruh gadget, media sosial, game online</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 157 - Gender Equality in Sports -->
+    <div>
+        <h3>157. Gender Equality in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 158 - Genetic Testing in Sports -->
+    <div>
+        <h3>158. Genetic Testing in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 159 - Geocaching Adventure -->
+    <div>
+        <h3>159. Geocaching Adventure</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 160 - Gerak Ayunan Lengan Dasar - Ayunan satu lengan depan/belakang, samping, melingkar -->
+    <div>
+        <h3>160. Gerak Ayunan Lengan Dasar - Ayunan satu lengan depan/belakang, samping, melingkar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 161 - Gerak Dasar dan Pengembangan Motorik -->
+    <div>
+        <h3>161. Gerak Dasar dan Pengembangan Motorik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 162 - Gerak Langkah Kaki Dasar - Langkah biasa, rapat, keseimbangan, depan, silang -->
+    <div>
+        <h3>162. Gerak Langkah Kaki Dasar - Langkah biasa, rapat, keseimbangan, depan, silang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 163 - Gerak Lokomotor Dasar - Jalan, lari, lompat, loncat -->
+    <div>
+        <h3>163. Gerak Lokomotor Dasar - Jalan, lari, lompat, loncat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 164 - Gerak Manipulatif - Melempar, menangkap, menendang -->
+    <div>
+        <h3>164. Gerak Manipulatif - Melempar, menangkap, menendang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 165 - Gerak Non-Lokomotor - Membungkuk, memutar, mengayun -->
+    <div>
+        <h3>165. Gerak Non-Lokomotor - Membungkuk, memutar, mengayun</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 166 - Gerak Ritmik - Senam irama dasar -->
+    <div>
+        <h3>166. Gerak Ritmik - Senam irama dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 167 - Gerak Ritmik Sederhana - Bergerak mengikuti irama -->
+    <div>
+        <h3>167. Gerak Ritmik Sederhana - Bergerak mengikuti irama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 168 - Gerakan Masyarakat Hidup Sehat (GERMAS) - Program pemerintah, peran serta masyarakat -->
+    <div>
+        <h3>168. Gerakan Masyarakat Hidup Sehat (GERMAS) - Program pemerintah, peran serta masyarakat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 169 - Gerakan Renang Dasar - Kaki, tangan, pernafasan -->
+    <div>
+        <h3>169. Gerakan Renang Dasar - Kaki, tangan, pernafasan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 170 - Gizi dan Nutrisi -->
+    <div>
+        <h3>170. Gizi dan Nutrisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 171 - Gizi Seimbang - Piramida makanan -->
+    <div>
+        <h3>171. Gizi Seimbang - Piramida makanan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 172 - Gizi Seimbang dan Isi Piringku - Pedoman gizi seimbang Kemenkes, menu sehat -->
+    <div>
+        <h3>172. Gizi Seimbang dan Isi Piringku - Pedoman gizi seimbang Kemenkes, menu sehat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 173 - Global Health Issues in Sports -->
+    <div>
+        <h3>173. Global Health Issues in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 174 - Goal Setting in Sports -->
+    <div>
+        <h3>174. Goal Setting in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 175 - Golf Dasar -->
+    <div>
+        <h3>175. Golf Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 176 - Green Sports Initiatives -->
+    <div>
+        <h3>176. Green Sports Initiatives</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 177 - Gut Health and Performance -->
+    <div>
+        <h3>177. Gut Health and Performance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 178 - Hakikat Pendidikan Jasmani, Olahraga, dan Kesehatan - Pengertian, tujuan, ruang lingkup, manfaat PJOK dalam pembentukan manusia seutuhnya -->
+    <div>
+        <h3>178. Hakikat Pendidikan Jasmani, Olahraga, dan Kesehatan - Pengertian, tujuan, ruang lingkup, manfaat PJOK dalam pembentukan manusia seutuhnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 179 - Hang Gliding Basics -->
+    <div>
+        <h3>179. Hang Gliding Basics</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 180 - High Intensity Interval Training (HIIT) -->
+    <div>
+        <h3>180. High Intensity Interval Training (HIIT)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 181 - HIV/AIDS dan Stigma - Pemahaman tentang HIV/AIDS, menghilangkan diskriminasi terhadap ODHA -->
+    <div>
+        <h3>181. HIV/AIDS dan Stigma - Pemahaman tentang HIV/AIDS, menghilangkan diskriminasi terhadap ODHA</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 182 - Hockey Lapangan -->
+    <div>
+        <h3>182. Hockey Lapangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 183 - Hockey Teknik Lanjut -->
+    <div>
+        <h3>183. Hockey Teknik Lanjut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 184 - Hormonal Responses to Exercise -->
+    <div>
+        <h3>184. Hormonal Responses to Exercise</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 185 - Hydration for Performance -->
+    <div>
+        <h3>185. Hydration for Performance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 186 - Imunisasi dan Kekebalan Tubuh - Jenis imunisasi, pentingnya vaksinasi, program pemerintah -->
+    <div>
+        <h3>186. Imunisasi dan Kekebalan Tubuh - Jenis imunisasi, pentingnya vaksinasi, program pemerintah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 187 - Imunisasi dan Vaksinasi -->
+    <div>
+        <h3>187. Imunisasi dan Vaksinasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 188 - Immune System and Exercise -->
+    <div>
+        <h3>188. Immune System and Exercise</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 189 - Inclusive Sports Programs -->
+    <div>
+        <h3>189. Inclusive Sports Programs</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 190 - Influencer Marketing in Sports -->
+    <div>
+        <h3>190. Influencer Marketing in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 191 - International Sports Careers -->
+    <div>
+        <h3>191. International Sports Careers</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 192 - International Sports Federations -->
+    <div>
+        <h3>192. International Sports Federations</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 193 - IoT dalam Olahraga -->
+    <div>
+        <h3>193. IoT dalam Olahraga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 194 - Isu-Isu Kontemporer dalam PJOK -->
+    <div>
+        <h3>194. Isu-Isu Kontemporer dalam PJOK</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 195 - Istirahat dan Pemulihan (Recovery) - Pentingnya istirahat, tidur, nutrisi -->
+    <div>
+        <h3>195. Istirahat dan Pemulihan (Recovery) - Pentingnya istirahat, tidur, nutrisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 196 - Istirahat yang Cukup -->
+    <div>
+        <h3>196. Istirahat yang Cukup</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 197 - Jalan Cepat - Teknik dasar (start, langkah, ayunan lengan, finish), peraturan -->
+    <div>
+        <h3>197. Jalan Cepat - Teknik dasar (start, langkah, ayunan lengan, finish), peraturan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 198 - Jalan-jalan Alam - Hiking dasar -->
+    <div>
+        <h3>198. Jalan-jalan Alam - Hiking dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 199 - Jalan-jalan di Lingkungan Sekolah -->
+    <div>
+        <h3>199. Jalan-jalan di Lingkungan Sekolah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 200 - Jet Lag Management -->
+    <div>
+        <h3>200. Jet Lag Management</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 201 - Jurnal Aktivitas Fisik dan Makanan - Mencatat aktivitas harian, asupan makanan, evaluasi pola hidup -->
+    <div>
+        <h3>201. Jurnal Aktivitas Fisik dan Makanan - Mencatat aktivitas harian, asupan makanan, evaluasi pola hidup</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 202 - Kalori dan Energi -->
+    <div>
+        <h3>202. Kalori dan Energi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 203 - Kano dan Kayak Dasar -->
+    <div>
+        <h3>203. Kano dan Kayak Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 204 - Karate Dasar - Kihon, kata, kumite -->
+    <div>
+        <h3>204. Karate Dasar - Kihon, kata, kumite</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 205 - Karir di Bidang Olahraga dan Kesehatan - Profesi guru/instruktur, pelatih, fisioterapis, atlet -->
+    <div>
+        <h3>205. Karir di Bidang Olahraga dan Kesehatan - Profesi guru/instruktur, pelatih, fisioterapis, atlet</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 206 - Kasti/Rounders: Peraturan Permainan dan Tugas Regu - Regu pemukul, penjaga -->
+    <div>
+        <h3>206. Kasti/Rounders: Peraturan Permainan dan Tugas Regu - Regu pemukul, penjaga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 207 - Kasti/Rounders: Teknik Dasar Melempar dan Menangkap Bola - Lemparan lambung, mendatar -->
+    <div>
+        <h3>207. Kasti/Rounders: Teknik Dasar Melempar dan Menangkap Bola - Lemparan lambung, mendatar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 208 - Kasti/Rounders: Teknik Dasar Memukul Bola dan Berlari ke Tiang - Ayunan pukulan, lari antar tiang -->
+    <div>
+        <h3>208. Kasti/Rounders: Teknik Dasar Memukul Bola dan Berlari ke Tiang - Ayunan pukulan, lari antar tiang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 209 - Kayaking Techniques -->
+    <div>
+        <h3>209. Kayaking Techniques</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 210 - Keamanan Pangan -->
+    <div>
+        <h3>210. Keamanan Pangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 211 - Kebersihan Diri - Mandi, gosok gigi, cuci tangan -->
+    <div>
+        <h3>211. Kebersihan Diri - Mandi, gosok gigi, cuci tangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 212 - Kebersihan Lingkungan -->
+    <div>
+        <h3>212. Kebersihan Lingkungan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 213 - Kebersihan Makanan dan Minuman -->
+    <div>
+        <h3>213. Kebersihan Makanan dan Minuman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 214 - Kebersihan Personal Lanjut -->
+    <div>
+        <h3>214. Kebersihan Personal Lanjut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 215 - Kebugaran Jasmani -->
+    <div>
+        <h3>215. Kebugaran Jasmani</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 216 - Kecerdasan Buatan dalam Olahraga -->
+    <div>
+        <h3>216. Kecerdasan Buatan dalam Olahraga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 217 - Kecepatan Dasar - Lari sprint pendek -->
+    <div>
+        <h3>217. Kecepatan Dasar - Lari sprint pendek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 218 - Kecepatan Lanjut - Sprint 50 meter -->
+    <div>
+        <h3>218. Kecepatan Lanjut - Sprint 50 meter</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 219 - Kegiatan Fisik di Luar Ruangan -->
+    <div>
+        <h3>219. Kegiatan Fisik di Luar Ruangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 220 - Kebugaran Jasmani - Komponen dan latihan -->
+    <div>
+        <h3>220. Kebugaran Jasmani - Komponen dan latihan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 221 - Kebugaran Jasmani -->
+    <div>
+        <h3>221. Kebugaran Jasmani</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 222 - Kebutuhan Gizi Remaja - Zat gizi makro dan mikro, pentingnya gizi seimbang -->
+    <div>
+        <h3>222. Kebutuhan Gizi Remaja - Zat gizi makro dan mikro, pentingnya gizi seimbang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 223 - Kekuatan Dasar - Push-up sederhana, sit-up anak -->
+    <div>
+        <h3>223. Kekuatan Dasar - Push-up sederhana, sit-up anak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 224 - Kekuatan Tubuh - Push-up, sit-up, pull-up -->
+    <div>
+        <h3>224. Kekuatan Tubuh - Push-up, sit-up, pull-up</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 225 - Kelenturan Sendi - Latihan fleksibilitas sendi -->
+    <div>
+        <h3>225. Kelenturan Sendi - Latihan fleksibilitas sendi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 226 - Kelincahan Dasar - Lari zig-zag, lari bolak-balik -->
+    <div>
+        <h3>226. Kelincahan Dasar - Lari zig-zag, lari bolak-balik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 227 - Kelincahan Lanjut - Lari rintangan sederhana -->
+    <div>
+        <h3>227. Kelincahan Lanjut - Lari rintangan sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 228 - Keseimbangan Dinamis - Berjalan di papan titian -->
+    <div>
+        <h3>228. Keseimbangan Dinamis - Berjalan di papan titian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 229 - Keseimbangan Tubuh - Berdiri satu kaki, berjalan garis lurus -->
+    <div>
+        <h3>229. Keseimbangan Tubuh - Berdiri satu kaki, berjalan garis lurus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 230 - Keselamatan di Air -->
+    <div>
+        <h3>230. Keselamatan di Air</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 231 - Keselamatan di Air dan Pertolongan Tenggelam - Prosedur keselamatan, cara menolong, resusitasi dasar -->
+    <div>
+        <h3>231. Keselamatan di Air dan Pertolongan Tenggelam - Prosedur keselamatan, cara menolong, resusitasi dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 232 - Keselamatan di Jalan -->
+    <div>
+        <h3>232. Keselamatan di Jalan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 233 - Keselamatan di Rumah -->
+    <div>
+        <h3>233. Keselamatan di Rumah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 234 - Keselamatan di Sekolah -->
+    <div>
+        <h3>234. Keselamatan di Sekolah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 235 - Keselamatan dalam Aktivitas Fisik - Prosedur keselamatan, pemanasan, pendinginan, pengenalan cedera dan risikonya -->
+    <div>
+        <h3>235. Keselamatan dalam Aktivitas Fisik - Prosedur keselamatan, pemanasan, pendinginan, pengenalan cedera dan risikonya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 236 - Keselamatan Olahraga - Pencegahan cedera, prosedur darurat -->
+    <div>
+        <h3>236. Keselamatan Olahraga - Pencegahan cedera, prosedur darurat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 237 - Kesehatan Gigi dan Mulut -->
+    <div>
+        <h3>237. Kesehatan Gigi dan Mulut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 238 - Kesehatan Lingkungan - Pengertian, ruang lingkup, pentingnya lingkungan sehat -->
+    <div>
+        <h3>238. Kesehatan Lingkungan - Pengertian, ruang lingkup, pentingnya lingkungan sehat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 239 - Kesehatan Mata dan Telinga -->
+    <div>
+        <h3>239. Kesehatan Mata dan Telinga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 240 - Kesehatan Mental Dasar - Stres, emosi -->
+    <div>
+        <h3>240. Kesehatan Mental Dasar - Stres, emosi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 241 - Kesehatan Mental Remaja - Stres, depresi, kecemasan; penyebab, gejala, cara mengatasi -->
+    <div>
+        <h3>241. Kesehatan Mental Remaja - Stres, depresi, kecemasan; penyebab, gejala, cara mengatasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 242 - Kesehatan Mental dan Sosial -->
+    <div>
+        <h3>242. Kesehatan Mental dan Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 243 - Kesehatan Pribadi dan Reproduksi -->
+    <div>
+        <h3>243. Kesehatan Pribadi dan Reproduksi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 244 - Keterampilan Sosial dalam Olahraga - Kerja sama, komunikasi, kepemimpinan, menyelesaikan konflik -->
+    <div>
+        <h3>244. Keterampilan Sosial dalam Olahraga - Kerja sama, komunikasi, kepemimpinan, menyelesaikan konflik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 245 - Ketepatan Gerak - Melempar ke target -->
+    <div>
+        <h3>245. Ketepatan Gerak - Melempar ke target</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 246 - Kinerja dan Motivasi -->
+    <div>
+        <h3>246. Kinerja dan Motivasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 247 - Kitesurfing Dasar -->
+    <div>
+        <h3>247. Kitesurfing Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 248 - Klasifikasi Penyakit - Penyakit menular dan tidak menular, penyebab, cara penularan -->
+    <div>
+        <h3>248. Klasifikasi Penyakit - Penyakit menular dan tidak menular, penyebab, cara penularan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 249 - Koordinasi Bilateral - Gerakan menyilang -->
+    <div>
+        <h3>249. Koordinasi Bilateral - Gerakan menyilang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 250 - Koordinasi Gerak Sederhana -->
+    <div>
+        <h3>250. Koordinasi Gerak Sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 251 - Koordinasi Mata-Kaki - Menendang dengan tepat -->
+    <div>
+        <h3>251. Koordinasi Mata-Kaki - Menendang dengan tepat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 252 - Koordinasi Mata-Tangan - Menangkap, melempar akurat -->
+    <div>
+        <h3>252. Koordinasi Mata-Tangan - Menangkap, melempar akurat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 253 - Kombinasi Gerak Senam Irama - Sinkronisasi gerak dengan musik -->
+    <div>
+        <h3>253. Kombinasi Gerak Senam Irama - Sinkronisasi gerak dengan musik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 254 - Kombinasi Gerak Langkah dan Ayunan Lengan - Sinkronisasi gerak kaki dan tangan -->
+    <div>
+        <h3>254. Kombinasi Gerak Langkah dan Ayunan Lengan - Sinkronisasi gerak kaki dan tangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 255 - Komponen Kebugaran Jasmani (1): Kekuatan dan Daya Tahan Otot - Definisi, latihan (push-up, sit-up, back-up, squat jump) -->
+    <div>
+        <h3>255. Komponen Kebugaran Jasmani (1): Kekuatan dan Daya Tahan Otot - Definisi, latihan (push-up, sit-up, back-up, squat jump)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 256 - Komponen Kebugaran Jasmani (2): Daya Tahan Jantung-Paru (Kardiovaskular) - Definisi, latihan (lari jarak jauh, interval training, circuit training) -->
+    <div>
+        <h3>256. Komponen Kebugaran Jasmani (2): Daya Tahan Jantung-Paru (Kardiovaskular) - Definisi, latihan (lari jarak jauh, interval training, circuit training)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 257 - Komponen Kebugaran Jasmani (3): Kelenturan (Fleksibilitas) - Definisi, latihan (static stretching, dynamic stretching) -->
+    <div>
+        <h3>257. Komponen Kebugaran Jasmani (3): Kelenturan (Fleksibilitas) - Definisi, latihan (static stretching, dynamic stretching)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 258 - Komponen Kebugaran Jasmani (4): Kecepatan, Kelincahan, Keseimbangan, Koordinasi, Power - Definisi, latihan -->
+    <div>
+        <h3>258. Komponen Kebugaran Jasmani (4): Kecepatan, Kelincahan, Keseimbangan, Koordinasi, Power - Definisi, latihan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 259 - Konservasi Alam -->
+    <div>
+        <h3>259. Konservasi Alam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 260 - Koreografi Sederhana - Menyusun rangkaian gerak sesuai hitungan/ketukan musik -->
+    <div>
+        <h3>260. Koreografi Sederhana - Menyusun rangkaian gerak sesuai hitungan/ketukan musik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 261 - Kualitas Tidur -->
+    <div>
+        <h3>261. Kualitas Tidur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 262 - Lari Estafet (Sambung) - Teknik memberi dan menerima tongkat, zona pergantian -->
+    <div>
+        <h3>262. Lari Estafet (Sambung) - Teknik memberi dan menerima tongkat, zona pergantian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 263 - Lari Estafet - 4x100m, 4x400m -->
+    <div>
+        <h3>263. Lari Estafet - 4x100m, 4x400m</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 264 - Lari Gawang (Pengenalan) - Teknik melewati gawang, ancang-ancang -->
+    <div>
+        <h3>264. Lari Gawang (Pengenalan) - Teknik melewati gawang, ancang-ancang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 265 - Lari Gawang - 110m, 400m hurdles -->
+    <div>
+        <h3>265. Lari Gawang - 110m, 400m hurdles</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 266 - Lari Jarak Jauh - 1500m, 3000m -->
+    <div>
+        <h3>266. Lari Jarak Jauh - 1500m, 3000m</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 267 - Lari Jarak Menengah - 400m, 800m -->
+    <div>
+        <h3>267. Lari Jarak Menengah - 400m, 800m</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 268 - Lari Jarak Menengah dan Jauh - Teknik start berdiri, mengatur napas, ritme lari -->
+    <div>
+        <h3>268. Lari Jarak Menengah dan Jauh - Teknik start berdiri, mengatur napas, ritme lari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 269 - Lari Jarak Pendek (Sprint) - Teknik start jongkok (bunch, medium, long), percepatan, finish -->
+    <div>
+        <h3>269. Lari Jarak Pendek (Sprint) - Teknik start jongkok (bunch, medium, long), percepatan, finish</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 270 - Lari Jarak Pendek - 100m, 200m teknik -->
+    <div>
+        <h3>270. Lari Jarak Pendek - 100m, 200m teknik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 271 - Leadership in Sports -->
+    <div>
+        <h3>271. Leadership in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 272 - Lempar Cakram - Discus throw -->
+    <div>
+        <h3>272. Lempar Cakram - Discus throw</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 273 - Lempar Cakram dan Lempar Lembing (Pengenalan) - Cara memegang, awalan memutar -->
+    <div>
+        <h3>273. Lempar Cakram dan Lempar Lembing (Pengenalan) - Cara memegang, awalan memutar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 274 - Lempar Lembing - Javelin throw -->
+    <div>
+        <h3>274. Lempar Lembing - Javelin throw</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 275 - Lempar Martil - Hammer throw -->
+    <div>
+        <h3>275. Lempar Martil - Hammer throw</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 276 - LGBTQ+ Health in Sports -->
+    <div>
+        <h3>276. LGBTQ+ Health in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 277 - Lingkungan Sehat di Rumah dan Sekolah - Ventilasi, pencahayaan, kebersihan ruangan -->
+    <div>
+        <h3>277. Lingkungan Sehat di Rumah dan Sekolah - Ventilasi, pencahayaan, kebersihan ruangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 278 - Lompat Galah - Pole vault dasar -->
+    <div>
+        <h3>278. Lompat Galah - Pole vault dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 279 - Lompat Jauh - Teknik awalan, tolakan, melayang (gaya jongkok, menggantung, berjalan di udara), mendarat -->
+    <div>
+        <h3>279. Lompat Jauh - Teknik awalan, tolakan, melayang (gaya jongkok, menggantung, berjalan di udara), mendarat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 280 - Lompat Jauh - Teknik hang style, hitch kick -->
+    <div>
+        <h3>280. Lompat Jauh - Teknik hang style, hitch kick</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 281 - Lompat Jangkit (Triple Jump) - Teknik urutan (hop, step, jump), koordinasi -->
+    <div>
+        <h3>281. Lompat Jangkit (Triple Jump) - Teknik urutan (hop, step, jump), koordinasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 282 - Lompat Jangkit - Triple jump -->
+    <div>
+        <h3>282. Lompat Jangkit - Triple jump</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 283 - Lompat Tinggi - Teknik awalan, tolakan, melewati mistar (gaya gunting, straddle, fosbury flop) -->
+    <div>
+        <h3>283. Lompat Tinggi - Teknik awalan, tolakan, melewati mistar (gaya gunting, straddle, fosbury flop)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 284 - Lompat Tinggi - Teknik flop, straddle -->
+    <div>
+        <h3>284. Lompat Tinggi - Teknik flop, straddle</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 285 - Long-Term Athlete Development -->
+    <div>
+        <h3>285. Long-Term Athlete Development</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 286 - Longboarding Dasar -->
+    <div>
+        <h3>286. Longboarding Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 287 - Makanan Sehat - 4 sehat 5 sempurna -->
+    <div>
+        <h3>287. Makanan Sehat - 4 sehat 5 sempurna</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 288 - Makanan Sehat vs Junk Food -->
+    <div>
+        <h3>288. Makanan Sehat vs Junk Food</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 289 - Manajemen dan Bisnis Olahraga -->
+    <div>
+        <h3>289. Manajemen dan Bisnis Olahraga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 290 - Marching Band Dasar -->
+    <div>
+        <h3>290. Marching Band Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 291 - Membangun Citra Tubuh (Body Image) Positif - Menerima perubahan fisik, melawan standar kecantikan tidak realistis -->
+    <div>
+        <h3>291. Membangun Citra Tubuh (Body Image) Positif - Menerima perubahan fisik, melawan standar kecantikan tidak realistis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 292 - Membangun Ketahanan Diri (Resiliensi) - Kemampuan bangkit dari kegagalan, mengatasi tekanan -->
+    <div>
+        <h3>292. Membangun Ketahanan Diri (Resiliensi) - Kemampuan bangkit dari kegagalan, mengatasi tekanan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 293 - Membuat Api Sederhana -->
+    <div>
+        <h3>293. Membuat Api Sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 294 - Memancing sebagai Olahraga -->
+    <div>
+        <h3>294. Memancing sebagai Olahraga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 295 - Memelihara Hewan -->
+    <div>
+        <h3>295. Memelihara Hewan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 296 - Memelihara Tanaman -->
+    <div>
+        <h3>296. Memelihara Tanaman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 297 - Men's Health in Sports -->
+    <div>
+        <h3>297. Men's Health in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 298 - Menangani Cedera Olahraga -->
+    <div>
+        <h3>298. Menangani Cedera Olahraga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 299 - Mendirikan Tenda -->
+    <div>
+        <h3>299. Mendirikan Tenda</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 300 - Menembak Dasar - Shooting sports -->
+    <div>
+        <h3>300. Menembak Dasar - Shooting sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 301 - Menghitung Tingkat Kebugaran dan Denyut Nadi - Denyut nadi istirahat, maksimal, latihan -->
+    <div>
+        <h3>301. Menghitung Tingkat Kebugaran dan Denyut Nadi - Denyut nadi istirahat, maksimal, latihan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 302 - Menjaga Kelestarian Alam Saat Beraktivitas - Prinsip Leave No Trace -->
+    <div>
+        <h3>302. Menjaga Kelestarian Alam Saat Beraktivitas - Prinsip Leave No Trace</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 303 - Mental Health Awareness -->
+    <div>
+        <h3>303. Mental Health Awareness</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 304 - Mental Health in Sports -->
+    <div>
+        <h3>304. Mental Health in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 305 - Mentoring dalam Olahraga -->
+    <div>
+        <h3>305. Mentoring dalam Olahraga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 306 - Metaverse and Sports -->
+    <div>
+        <h3>306. Metaverse and Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 307 - Minuman Beralkohol dan Dampaknya - Pengaruh terhadap kesehatan fisik dan mental, bahaya sosial -->
+    <div>
+        <h3>307. Minuman Beralkohol dan Dampaknya - Pengaruh terhadap kesehatan fisik dan mental, bahaya sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 308 - Minuman Sehat - Air putih, susu -->
+    <div>
+        <h3>308. Minuman Sehat - Air putih, susu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 309 - Motivasi dalam Olahraga -->
+    <div>
+        <h3>309. Motivasi dalam Olahraga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 310 - Motor Planning - Perencanaan gerak -->
+    <div>
+        <h3>310. Motor Planning - Perencanaan gerak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 311 - Mountain Biking Dasar -->
+    <div>
+        <h3>311. Mountain Biking Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 312 - Muay Thai Dasar -->
+    <div>
+        <h3>312. Muay Thai Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 313 - NAPZA (Narkotika, Psikotropika, dan Zat Adiktif) - Jenis, efek, bahaya penyalahgunaan, rehabilitasi -->
+    <div>
+        <h3>313. NAPZA (Narkotika, Psikotropika, dan Zat Adiktif) - Jenis, efek, bahaya penyalahgunaan, rehabilitasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 314 - National Sports System -->
+    <div>
+        <h3>314. National Sports System</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 315 - Navigasi Dasar - Peta dan kompas -->
+    <div>
+        <h3>315. Navigasi Dasar - Peta dan kompas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 316 - NFTs and Sports -->
+    <div>
+        <h3>316. NFTs and Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 317 - Nutrition for Athletes - Nutrisi untuk atlet -->
+    <div>
+        <h3>317. Nutrition for Athletes - Nutrisi untuk atlet</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 318 - Nutritionist in Sports -->
+    <div>
+        <h3>318. Nutritionist in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 319 - Obesitas dan Underweight -->
+    <div>
+        <h3>319. Obesitas dan Underweight</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 320 - Olahraga Air dan Ekstrem -->
+    <div>
+        <h3>320. Olahraga Air dan Ekstrem</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 321 - Olahraga Alam dan Lingkungan -->
+    <div>
+        <h3>321. Olahraga Alam dan Lingkungan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 322 - Olahraga Alam Lainnya (Pengenalan) - Arung jeram, panjat tebing, paralayang, selancar -->
+    <div>
+        <h3>322. Olahraga Alam Lainnya (Pengenalan) - Arung jeram, panjat tebing, paralayang, selancar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 323 - Olahraga Ekstrem Dasar - Skateboard, BMX -->
+    <div>
+        <h3>323. Olahraga Ekstrem Dasar - Skateboard, BMX</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 324 - Olahraga Ekstrem dan Petualangan -->
+    <div>
+        <h3>324. Olahraga Ekstrem dan Petualangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 325 - Olahraga Inovatif dan Teknologi -->
+    <div>
+        <h3>325. Olahraga Inovatif dan Teknologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 326 - Olahraga Prestasi dan Doping - Pengertian doping, dampak negatif, bahaya -->
+    <div>
+        <h3>326. Olahraga Prestasi dan Doping - Pengertian doping, dampak negatif, bahaya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 327 - Olahraga Prestasi dan Kompetisi -->
+    <div>
+        <h3>327. Olahraga Prestasi dan Kompetisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 328 - Olahraga Teratur - Manfaat bagi kesehatan -->
+    <div>
+        <h3>328. Olahraga Teratur - Manfaat bagi kesehatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 329 - Olahraga Tradisional - Egrang, bakiak -->
+    <div>
+        <h3>329. Olahraga Tradisional - Egrang, bakiak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 330 - Olahraga Tradisional dan Budaya -->
+    <div>
+        <h3>330. Olahraga Tradisional dan Budaya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 331 - Olahraga untuk Semua (Sport for All) dan Inklusivitas - Partisipasi difabel dalam olahraga, kesetaraan gender -->
+    <div>
+        <h3>331. Olahraga untuk Semua (Sport for All) dan Inklusivitas - Partisipasi difabel dalam olahraga, kesetaraan gender</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 332 - Olympic Movement and Values -->
+    <div>
+        <h3>332. Olympic Movement and Values</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 333 - On-Demand Fitness Services -->
+    <div>
+        <h3>333. On-Demand Fitness Services</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 334 - Orienteering Competition -->
+    <div>
+        <h3>334. Orienteering Competition</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 335 - Outdoor Ethics - Leave no trace -->
+    <div>
+        <h3>335. Outdoor Ethics - Leave no trace</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 336 - Outdoor Games - Petak umpet, engklek -->
+    <div>
+        <h3>336. Outdoor Games - Petak umpet, engklek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 337 - Overtraining and Recovery - Kelelahan berlebih -->
+    <div>
+        <h3>337. Overtraining and Recovery - Kelelahan berlebih</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 338 - Panahan Dasar - Archery -->
+    <div>
+        <h3>338. Panahan Dasar - Archery</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 339 - Paragliding Theory -->
+    <div>
+        <h3>339. Paragliding Theory</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 340 - Parkour Dasar -->
+    <div>
+        <h3>340. Parkour Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 341 - Peak Performance Training -->
+    <div>
+        <h3>341. Peak Performance Training</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 342 - Pencak Silat sebagai Olahraga -->
+    <div>
+        <h3>342. Pencak Silat sebagai Olahraga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 343 - Pencak Silat: Sejarah dan Filosofi - Sebagai warisan budaya bangsa, nilai-nilai luhur -->
+    <div>
+        <h3>343. Pencak Silat: Sejarah dan Filosofi - Sebagai warisan budaya bangsa, nilai-nilai luhur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 344 - Pencak Silat: Sikap Dasar dan Kuda-kuda - Sikap tegak, kuda-kuda depan, belakang, tengah, samping -->
+    <div>
+        <h3>344. Pencak Silat: Sikap Dasar dan Kuda-kuda - Sikap tegak, kuda-kuda depan, belakang, tengah, samping</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 345 - Pencak Silat: Teknik Arah dan Pola Langkah - Delapan penjuru mata angin, langkah lurus, serong -->
+    <div>
+        <h3>345. Pencak Silat: Teknik Arah dan Pola Langkah - Delapan penjuru mata angin, langkah lurus, serong</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 346 - Pencak Silat: Teknik Kuncian dan Jatuhan (Pengenalan) - Kuncian dasar, sapuan, guntingan -->
+    <div>
+        <h3>346. Pencak Silat: Teknik Kuncian dan Jatuhan (Pengenalan) - Kuncian dasar, sapuan, guntingan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 347 - Pencak Silat: Teknik Pukulan dan Tendangan - Pukulan depan, bandul, melingkar; tendangan lurus, T, sabit -->
+    <div>
+        <h3>347. Pencak Silat: Teknik Pukulan dan Tendangan - Pukulan depan, bandul, melingkar; tendangan lurus, T, sabit</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 348 - Pencak Silat: Teknik Tangkisan dan Elakan - Tangkisan dalam/luar, elak hadap/samping/belakang -->
+    <div>
+        <h3>348. Pencak Silat: Teknik Tangkisan dan Elakan - Tangkisan dalam/luar, elak hadap/samping/belakang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 349 - Pencegahan Cedera Olahraga -->
+    <div>
+        <h3>349. Pencegahan Cedera Olahraga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 350 - Pencegahan Penyakit Menular -->
+    <div>
+        <h3>350. Pencegahan Penyakit Menular</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 351 - Pencegahan Penyakit Tidak Menular -->
+    <div>
+        <h3>351. Pencegahan Penyakit Tidak Menular</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 352 - Pengaruh Gadget terhadap Aktivitas Fisik -->
+    <div>
+        <h3>352. Pengaruh Gadget terhadap Aktivitas Fisik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 353 - Pengembangan Motorik Halus -->
+    <div>
+        <h3>353. Pengembangan Motorik Halus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 354 - Pengertian Aktivitas Air - Manfaat, risiko, keselamatan di air, pengenalan sifat air -->
+    <div>
+        <h3>354. Pengertian Aktivitas Air - Manfaat, risiko, keselamatan di air, pengenalan sifat air</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 355 - Pengertian Aktivitas Gerak Berirama - Konsep, sejarah, dan manfaat -->
+    <div>
+        <h3>355. Pengertian Aktivitas Gerak Berirama - Konsep, sejarah, dan manfaat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 356 - Pengertian dan Jenis Senam - Senam lantai, senam alat, senam irama, senam aerobik -->
+    <div>
+        <h3>356. Pengertian dan Jenis Senam - Senam lantai, senam alat, senam irama, senam aerobik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 357 - Pengertian dan Klasifikasi Permainan Bola Besar - Karakteristik, jenis-jenis (sepak bola, bola voli, bola basket) -->
+    <div>
+        <h3>357. Pengertian dan Klasifikasi Permainan Bola Besar - Karakteristik, jenis-jenis (sepak bola, bola voli, bola basket)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 358 - Pengertian dan Klasifikasi Permainan Bola Kecil - Karakteristik, jenis-jenis -->
+    <div>
+        <h3>358. Pengertian dan Klasifikasi Permainan Bola Kecil - Karakteristik, jenis-jenis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 359 - Pengertian dan Manfaat Aktivitas di Alam Terbuka - Rekreasi, tantangan, kebugaran, penghargaan terhadap alam -->
+    <div>
+        <h3>359. Pengertian dan Manfaat Aktivitas di Alam Terbuka - Rekreasi, tantangan, kebugaran, penghargaan terhadap alam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 360 - Pengertian dan Nilai Olahraga Tradisional - Warisan budaya, kearifan lokal, gotong royong -->
+    <div>
+        <h3>360. Pengertian dan Nilai Olahraga Tradisional - Warisan budaya, kearifan lokal, gotong royong</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 361 - Pengertian dan Ruang Lingkup Atletik - Sejarah, nomor-nomor (jalan, lari, lompat, lempar) -->
+    <div>
+        <h3>361. Pengertian dan Ruang Lingkup Atletik - Sejarah, nomor-nomor (jalan, lari, lompat, lempar)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 362 - Pengertian dan Sejarah Bela Diri - Fungsi bela diri, nilai-nilai (disiplin, hormat, sportivitas) -->
+    <div>
+        <h3>362. Pengertian dan Sejarah Bela Diri - Fungsi bela diri, nilai-nilai (disiplin, hormat, sportivitas)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 363 - Pengertian dan Tujuan P3K - Prinsip dasar, kewenangan penolong, perlengkapan P3K -->
+    <div>
+        <h3>363. Pengertian dan Tujuan P3K - Prinsip dasar, kewenangan penolong, perlengkapan P3K</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 364 - Pengertian PJOK -->
+    <div>
+        <h3>364. Pengertian PJOK</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 365 - Pengenalan Air (Water Orientation) - Berjalan di air, menyelam, membuka mata, latihan pernapasan -->
+    <div>
+        <h3>365. Pengenalan Air (Water Orientation) - Berjalan di air, menyelam, membuka mata, latihan pernapasan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 366 - Pengenalan Alam Sekitar -->
+    <div>
+        <h3>366. Pengenalan Alam Sekitar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 367 - Pengenalan Anggota Tubuh -->
+    <div>
+        <h3>367. Pengenalan Anggota Tubuh</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 368 - Pengenalan Lingkungan Air - Kolam renang, pantai -->
+    <div>
+        <h3>368. Pengenalan Lingkungan Air - Kolam renang, pantai</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 369 - Pengelolaan Sampah dan Limbah - Sampah organik/anorganik, reduce-reuse-recycle, bank sampah -->
+    <div>
+        <h3>369. Pengelolaan Sampah dan Limbah - Sampah organik/anorganik, reduce-reuse-recycle, bank sampah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 370 - Pengukuran dan Pencatatan Prestasi Atletik - Mengukur jarak lompatan/lemparan, mencatat waktu -->
+    <div>
+        <h3>370. Pengukuran dan Pencatatan Prestasi Atletik - Mengukur jarak lompatan/lemparan, mencatat waktu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 371 - Pengetahuan tentang Satwa Liar -->
+    <div>
+        <h3>371. Pengetahuan tentang Satwa Liar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 372 - Pengetahuan tentang Tumbuhan -->
+    <div>
+        <h3>372. Pengetahuan tentang Tumbuhan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 373 - Penjelajahan (Hiking/Cross-country) - Persiapan, perlengkapan, navigasi sederhana (kompas, tanda alam) -->
+    <div>
+        <h3>373. Penjelajahan (Hiking/Cross-country) - Persiapan, perlengkapan, navigasi sederhana (kompas, tanda alam)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 374 - Penampilan Gerak Berirama - Ekspresi, kekompakan, kostum, dan musik -->
+    <div>
+        <h3>374. Penampilan Gerak Berirama - Ekspresi, kekompakan, kostum, dan musik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 375 - Penanganan Cedera Olahraga (Keseleo, Terkilir, Kram) - Metode RICE (Rest, Ice, Compression, Elevation) -->
+    <div>
+        <h3>375. Penanganan Cedera Olahraga (Keseleo, Terkilir, Kram) - Metode RICE (Rest, Ice, Compression, Elevation)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 376 - Penanganan Luka Bakar, Tersedak, dan Sengatan Hewan - Langkah-langkah pertolongan -->
+    <div>
+        <h3>376. Penanganan Luka Bakar, Tersedak, dan Sengatan Hewan - Langkah-langkah pertolongan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 377 - Penanganan Luka dan Pendarahan - Luka lecet, iris, tusuk; cara membersihkan, membalut -->
+    <div>
+        <h3>377. Penanganan Luka dan Pendarahan - Luka lecet, iris, tusuk; cara membersihkan, membalut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 378 - Penanganan Patah Tulang (Fraktur) - Gejala, pertolongan pertama, imobilisasi, bidai darurat -->
+    <div>
+        <h3>378. Penanganan Patah Tulang (Fraktur) - Gejala, pertolongan pertama, imobilisasi, bidai darurat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 379 - Penyakit Berbasis Lingkungan - Demam berdarah, malaria, diare, ISPA; penyebab dan pencegahan -->
+    <div>
+        <h3>379. Penyakit Berbasis Lingkungan - Demam berdarah, malaria, diare, ISPA; penyebab dan pencegahan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 380 - Penyakit Menular Seksual (PMS) - HIV/AIDS, sifilis, gonore; cara penularan, pencegahan -->
+    <div>
+        <h3>380. Penyakit Menular Seksual (PMS) - HIV/AIDS, sifilis, gonore; cara penularan, pencegahan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 381 - Penyakit Tidak Menular (PTM) - Hipertensi, diabetes, jantung, stroke, asma; faktor risiko dan pencegahan -->
+    <div>
+        <h3>381. Penyakit Tidak Menular (PTM) - Hipertensi, diabetes, jantung, stroke, asma; faktor risiko dan pencegahan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 382 - Penyakit dan Pencegahannya -->
+    <div>
+        <h3>382. Penyakit dan Pencegahannya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 383 - Peraturan Pertandingan Pencak Silat Sederhana - Kategori tanding, nilai, pelanggaran -->
+    <div>
+        <h3>383. Peraturan Pertandingan Pencak Silat Sederhana - Kategori tanding, nilai, pelanggaran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 384 - Perawatan Perlengkapan Olahraga -->
+    <div>
+        <h3>384. Perawatan Perlengkapan Olahraga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 385 - Perencanaan dan Evaluasi Aktivitas Jasmani -->
+    <div>
+        <h3>385. Perencanaan dan Evaluasi Aktivitas Jasmani</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 386 - Perkembangan Kurikulum PJOK - Dari Kurikulum 2013 ke Kurikulum Merdeka, Capaian Pembelajaran (CP) dan fase-fase (Fase A-F) -->
+    <div>
+        <h3>386. Perkembangan Kurikulum PJOK - Dari Kurikulum 2013 ke Kurikulum Merdeka, Capaian Pembelajaran (CP) dan fase-fase (Fase A-F)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 387 - Periodization Training - Perencanaan latihan periodik -->
+    <div>
+        <h3>387. Periodization Training - Perencanaan latihan periodik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 388 - Perlengkapan dan Fasilitas Olahraga - Pengenalan alat-alat olahraga, perawatan, dan penggunaan yang aman -->
+    <div>
+        <h3>388. Perlengkapan dan Fasilitas Olahraga - Pengenalan alat-alat olahraga, perawatan, dan penggunaan yang aman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 389 - Permainan Air Sederhana -->
+    <div>
+        <h3>389. Permainan Air Sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 390 - Permainan Bola Tangan -->
+    <div>
+        <h3>390. Permainan Bola Tangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 391 - Permainan Hockey Mini -->
+    <div>
+        <h3>391. Permainan Hockey Mini</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 392 - Permainan Kooperatif -->
+    <div>
+        <h3>392. Permainan Kooperatif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 393 - Permainan Lainnya -->
+    <div>
+        <h3>393. Permainan Lainnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 394 - Permainan Tim Sederhana -->
+    <div>
+        <h3>394. Permainan Tim Sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 395 - Permainan Tradisional - Gobak sodor, engklek -->
+    <div>
+        <h3>395. Permainan Tradisional - Gobak sodor, engklek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 396 - Personal Hygiene dan Kesehatan Reproduksi - Menjaga kebersihan diri, kesehatan organ reproduksi -->
+    <div>
+        <h3>396. Personal Hygiene dan Kesehatan Reproduksi - Menjaga kebersihan diri, kesehatan organ reproduksi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 397 - Personal Training Career -->
+    <div>
+        <h3>397. Personal Training Career</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 398 - Pertolongan Pertama Dasar - Luka kecil, memar -->
+    <div>
+        <h3>398. Pertolongan Pertama Dasar - Luka kecil, memar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 399 - Pertolongan Pertama di Alam -->
+    <div>
+        <h3>399. Pertolongan Pertama di Alam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 400 - Pertolongan Pertama Pada Kecelakaan (P3K) -->
+    <div>
+        <h3>400. Pertolongan Pertama Pada Kecelakaan (P3K)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 401 - Pertumbuhan dan Perkembangan Fisik Remaja - Perubahan fisik pada masa pubertas -->
+    <div>
+        <h3>401. Pertumbuhan dan Perkembangan Fisik Remaja - Perubahan fisik pada masa pubertas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 402 - Pertumbuhan dan Perkembangan -->
+    <div>
+        <h3>402. Pertumbuhan dan Perkembangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 403 - Pertunjukan Senam Sederhana - Menyusun rangkaian gerak, penampilan kelompok -->
+    <div>
+        <h3>403. Pertunjukan Senam Sederhana - Menyusun rangkaian gerak, penampilan kelompok</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 404 - Physical Therapy Career -->
+    <div>
+        <h3>404. Physical Therapy Career</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 405 - Physical Therapy in Sports -->
+    <div>
+        <h3>405. Physical Therapy in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 406 - Pilates Dasar untuk Anak -->
+    <div>
+        <h3>406. Pilates Dasar untuk Anak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 407 - Pilates untuk Remaja -->
+    <div>
+        <h3>407. Pilates untuk Remaja</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 408 - PJOK dan Profil Pelajar Pancasila -->
+    <div>
+        <h3>408. PJOK dan Profil Pelajar Pancasila</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 409 - Podcasting in Sports -->
+    <div>
+        <h3>409. Podcasting in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 410 - Pola Hidup Sehat dan Manajemen Stres - Olahraga teratur, istirahat cukup, mengelola stres -->
+    <div>
+        <h3>410. Pola Hidup Sehat dan Manajemen Stres - Olahraga teratur, istirahat cukup, mengelola stres</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 411 - Pola Makan yang Sehat -->
+    <div>
+        <h3>411. Pola Makan yang Sehat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 412 - Polo Air Dasar -->
+    <div>
+        <h3>412. Polo Air Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 413 - Postur Tubuh yang Benar -->
+    <div>
+        <h3>413. Postur Tubuh yang Benar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 414 - Power dan Explosiveness - Lompat vertikal, horizontal -->
+    <div>
+        <h3>414. Power dan Explosiveness - Lompat vertikal, horizontal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 415 - Pramuka dan Olahraga Alam -->
+    <div>
+        <h3>415. Pramuka dan Olahraga Alam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 416 - Preventive Healthcare -->
+    <div>
+        <h3>416. Preventive Healthcare</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 417 - Profil Pelajar Pancasila dalam PJOK - Gotong royong, mandiri, bernalar kritis, kreatif melalui aktivitas jasmani -->
+    <div>
+        <h3>417. Profil Pelajar Pancasila dalam PJOK - Gotong royong, mandiri, bernalar kritis, kreatif melalui aktivitas jasmani</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 418 - Program Latihan Kebugaran Pribadi - Menyusun program sederhana (frekuensi, intensitas, waktu, tipe - FITT) -->
+    <div>
+        <h3>418. Program Latihan Kebugaran Pribadi - Menyusun program sederhana (frekuensi, intensitas, waktu, tipe - FITT)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 419 - Protein, Karbohidrat, Lemak -->
+    <div>
+        <h3>419. Protein, Karbohidrat, Lemak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 420 - Psikologi Olahraga Dasar -->
+    <div>
+        <h3>420. Psikologi Olahraga Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 421 - Psikologi Olahraga Lanjut -->
+    <div>
+        <h3>421. Psikologi Olahraga Lanjut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 422 - Public Health in Sports -->
+    <div>
+        <h3>422. Public Health in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 423 - Rafting Grade I-II -->
+    <div>
+        <h3>423. Rafting Grade I-II</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 424 - Rappelling and Abseiling -->
+    <div>
+        <h3>424. Rappelling and Abseiling</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 425 - Reaksi Cepat - Latihan reaksi terhadap stimulus -->
+    <div>
+        <h3>425. Reaksi Cepat - Latihan reaksi terhadap stimulus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 426 - Rehabilitasi Cedera Sederhana -->
+    <div>
+        <h3>426. Rehabilitasi Cedera Sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 427 - Rehabilitation Exercise -->
+    <div>
+        <h3>427. Rehabilitation Exercise</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 428 - Remote Coaching -->
+    <div>
+        <h3>428. Remote Coaching</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 429 - Renang Dasar - Pengenalan air, gerakan kaki -->
+    <div>
+        <h3>429. Renang Dasar - Pengenalan air, gerakan kaki</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 430 - Renang Estafet -->
+    <div>
+        <h3>430. Renang Estafet</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 431 - Renang untuk Penyelamatan -->
+    <div>
+        <h3>431. Renang untuk Penyelamatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 432 - Resusitasi Jantung Paru (RJP) Dasar - Teknik kompresi dada dan bantuan napas -->
+    <div>
+        <h3>432. Resusitasi Jantung Paru (RJP) Dasar - Teknik kompresi dada dan bantuan napas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 433 - Return to Play Protocols -->
+    <div>
+        <h3>433. Return to Play Protocols</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 434 - Revitalisasi Permainan Tradisional di Era Digital - Mengenalkan kembali, memodifikasi -->
+    <div>
+        <h3>434. Revitalisasi Permainan Tradisional di Era Digital - Mengenalkan kembali, memodifikasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 435 - Rock Climbing Dasar - Indoor climbing -->
+    <div>
+        <h3>435. Rock Climbing Dasar - Indoor climbing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 436 - Robotics in Sports -->
+    <div>
+        <h3>436. Robotics in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 437 - Rollerblading/Inline Skating -->
+    <div>
+        <h3>437. Rollerblading/Inline Skating</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 438 - Rounders/Kasti - Teknik dasar memukul -->
+    <div>
+        <h3>438. Rounders/Kasti - Teknik dasar memukul</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 439 - Rounders/Kasti Lanjut - Teknik memukul, melempar -->
+    <div>
+        <h3>439. Rounders/Kasti Lanjut - Teknik memukul, melempar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 440 - Rugby Mini -->
+    <div>
+        <h3>440. Rugby Mini</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 441 - Rugby Teknik Dasar -->
+    <div>
+        <h3>441. Rugby Teknik Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 442 - Safety di Perairan Terbuka -->
+    <div>
+        <h3>442. Safety di Perairan Terbuka</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 443 - Sailing Dasar -->
+    <div>
+        <h3>443. Sailing Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 444 - Sanitasi dan Air Bersih - Sumber air bersih, syarat air sehat, penyakit akibat air tercemar -->
+    <div>
+        <h3>444. Sanitasi dan Air Bersih - Sumber air bersih, syarat air sehat, penyakit akibat air tercemar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 445 - Scuba Diving Theory -->
+    <div>
+        <h3>445. Scuba Diving Theory</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 446 - Search and Rescue Basics -->
+    <div>
+        <h3>446. Search and Rescue Basics</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 447 - Sejarah Perkembangan Olahraga -->
+    <div>
+        <h3>447. Sejarah Perkembangan Olahraga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 448 - Selam Dasar - Snorkeling -->
+    <div>
+        <h3>448. Selam Dasar - Snorkeling</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 449 - Senam Aerobik - Low impact, high impact -->
+    <div>
+        <h3>449. Senam Aerobik - Low impact, high impact</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 450 - Senam Aerobik Dasar -->
+    <div>
+        <h3>450. Senam Aerobik Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 451 - Senam Alat (Pengenalan) - Lompat kangkang, lompat jongkok di atas peti lompat -->
+    <div>
+        <h3>451. Senam Alat (Pengenalan) - Lompat kangkang, lompat jongkok di atas peti lompat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 452 - Senam Dasar - Guling depan, guling belakang sederhana -->
+    <div>
+        <h3>452. Senam Dasar - Guling depan, guling belakang sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 453 - Senam Irama (Ritmik) - Unsur-unsur (kelenturan, kontinuitas, ketepatan irama) -->
+    <div>
+        <h3>453. Senam Irama (Ritmik) - Unsur-unsur (kelenturan, kontinuitas, ketepatan irama)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 454 - Senam Irama - Dengan alat (bola, pita, tali) -->
+    <div>
+        <h3>454. Senam Irama - Dengan alat (bola, pita, tali)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 455 - Senam Ketangkasan - Kuda-kuda pelana, palang sejajar -->
+    <div>
+        <h3>455. Senam Ketangkasan - Kuda-kuda pelana, palang sejajar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 456 - Senam Kreasi dan Senam Modern - Mengembangkan gerak kreasi sendiri, poco-poco, maumere -->
+    <div>
+        <h3>456. Senam Kreasi dan Senam Modern - Mengembangkan gerak kreasi sendiri, poco-poco, maumere</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 457 - Senam Lantai - Handstand, cartwheel, round off -->
+    <div>
+        <h3>457. Senam Lantai - Handstand, cartwheel, round off</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 458 - Senam Lantai: Guling Belakang (Backward Roll) - Sikap awal, dorongan tangan -->
+    <div>
+        <h3>458. Senam Lantai: Guling Belakang (Backward Roll) - Sikap awal, dorongan tangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 459 - Senam Lantai: Guling Depan (Forward Roll) - Sikap awal, gerakan, sikap akhir -->
+    <div>
+        <h3>459. Senam Lantai: Guling Depan (Forward Roll) - Sikap awal, gerakan, sikap akhir</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 460 - Senam Lantai: Handstand dan Headstand - Teknik, bantuan, keamanan -->
+    <div>
+        <h3>460. Senam Lantai: Handstand dan Headstand - Teknik, bantuan, keamanan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 461 - Senam Lantai: Kayang dan Sikap Lilin - Posisi tubuh, manfaat -->
+    <div>
+        <h3>461. Senam Lantai: Kayang dan Sikap Lilin - Posisi tubuh, manfaat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 462 - Senam Lantai: Meroda (Cartwheel) dan Guling Lenting (Neck Spring) - Gerakan dasar -->
+    <div>
+        <h3>462. Senam Lantai: Meroda (Cartwheel) dan Guling Lenting (Neck Spring) - Gerakan dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 463 - Senam Pagi - Variasi gerakan -->
+    <div>
+        <h3>463. Senam Pagi - Variasi gerakan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 464 - Senam Pagi Indonesia -->
+    <div>
+        <h3>464. Senam Pagi Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 465 - Senam Pembentukan - Body shaping -->
+    <div>
+        <h3>465. Senam Pembentukan - Body shaping</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 466 - Senam Ritmik Dasar -->
+    <div>
+        <h3>466. Senam Ritmik Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 467 - Senam Kesegaran Jasmani -->
+    <div>
+        <h3>467. Senam Kesegaran Jasmani</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 468 - Sepak Bola: Peraturan Permainan dan Ukuran Lapangan - Offside, pelanggaran, wasit -->
+    <div>
+        <h3>468. Sepak Bola: Peraturan Permainan dan Ukuran Lapangan - Offside, pelanggaran, wasit</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 469 - Sepak Bola: Taktik dan Strategi Sederhana - Pola penyerangan, pertahanan, formasi dasar -->
+    <div>
+        <h3>469. Sepak Bola: Taktik dan Strategi Sederhana - Pola penyerangan, pertahanan, formasi dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 470 - Sepak Bola: Teknik Dasar Menendang Bola - Kaki bagian dalam, luar, punggung kaki; analisis gerak -->
+    <div>
+        <h3>470. Sepak Bola: Teknik Dasar Menendang Bola - Kaki bagian dalam, luar, punggung kaki; analisis gerak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 471 - Sepak Bola: Teknik Dasar Menghentikan dan Menggiring Bola - Kontrol bola, dribbling -->
+    <div>
+        <h3>471. Sepak Bola: Teknik Dasar Menghentikan dan Menggiring Bola - Kontrol bola, dribbling</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 472 - Sepak Bola: Teknik Dasar Menyundul Bola (Heading) - Sikap badan, timing, keselamatan -->
+    <div>
+        <h3>472. Sepak Bola: Teknik Dasar Menyundul Bola (Heading) - Sikap badan, timing, keselamatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 473 - Sepak Bola Mini - Teknik dasar menendang -->
+    <div>
+        <h3>473. Sepak Bola Mini - Teknik dasar menendang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 474 - Sepak Bola Teknik Dasar - Passing, dribbling, shooting -->
+    <div>
+        <h3>474. Sepak Bola Teknik Dasar - Passing, dribbling, shooting</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 475 - Sepak Bola Teknik Lanjut - Control, heading, tackling -->
+    <div>
+        <h3>475. Sepak Bola Teknik Lanjut - Control, heading, tackling</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 476 - Siklus Hidup dan Kebugaran -->
+    <div>
+        <h3>476. Siklus Hidup dan Kebugaran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 477 - Sistem Otot dan Tulang - Fungsi dan perawatan -->
+    <div>
+        <h3>477. Sistem Otot dan Tulang - Fungsi dan perawatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 478 - Sistem Pencernaan - Proses pencernaan makanan -->
+    <div>
+        <h3>478. Sistem Pencernaan - Proses pencernaan makanan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 479 - Sistem Peredaran Darah - Jantung, pembuluh darah -->
+    <div>
+        <h3>479. Sistem Peredaran Darah - Jantung, pembuluh darah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 480 - Sistem Pernafasan - Paru-paru, proses pernafasan -->
+    <div>
+        <h3>480. Sistem Pernafasan - Paru-paru, proses pernafasan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 481 - Skateboarding Basics -->
+    <div>
+        <h3>481. Skateboarding Basics</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 482 - Skipping/Rope Skipping -->
+    <div>
+        <h3>482. Skipping/Rope Skipping</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 483 - Skydiving Theory -->
+    <div>
+        <h3>483. Skydiving Theory</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 484 - Sleep Science and Recovery -->
+    <div>
+        <h3>484. Sleep Science and Recovery</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 485 - Smart Sports Equipment -->
+    <div>
+        <h3>485. Smart Sports Equipment</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 486 - Snorkeling Advanced -->
+    <div>
+        <h3>486. Snorkeling Advanced</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 487 - Social Media in Sports -->
+    <div>
+        <h3>487. Social Media in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 488 - Softball/Baseball (Pengenalan) - Teknik dasar melempar, menangkap, memukul -->
+    <div>
+        <h3>488. Softball/Baseball (Pengenalan) - Teknik dasar melempar, menangkap, memukul</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 489 - Softball/Baseball Lanjut - Pitching, catching, batting -->
+    <div>
+        <h3>489. Softball/Baseball Lanjut - Pitching, catching, batting</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 490 - Softball/Tee-ball Teknik -->
+    <div>
+        <h3>490. Softball/Tee-ball Teknik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 491 - Sosiologi Olahraga - Olahraga dalam masyarakat -->
+    <div>
+        <h3>491. Sosiologi Olahraga - Olahraga dalam masyarakat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 492 - Spatial Awareness - Kesadaran ruang -->
+    <div>
+        <h3>492. Spatial Awareness - Kesadaran ruang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 493 - Sport Science -->
+    <div>
+        <h3>493. Sport Science</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 494 - Sports Administration Careers -->
+    <div>
+        <h3>494. Sports Administration Careers</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 495 - Sports Agent Career -->
+    <div>
+        <h3>495. Sports Agent Career</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 496 - Sports Analytics Revolution -->
+    <div>
+        <h3>496. Sports Analytics Revolution</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 497 - Sports Betting and Integrity -->
+    <div>
+        <h3>497. Sports Betting and Integrity</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 498 - Sports Broadcasting -->
+    <div>
+        <h3>498. Sports Broadcasting</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 499 - Sports Entrepreneurship -->
+    <div>
+        <h3>499. Sports Entrepreneurship</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 500 - Sports Franchise Management -->
+    <div>
+        <h3>500. Sports Franchise Management</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 501 - Sports Injury Prevention -->
+    <div>
+        <h3>501. Sports Injury Prevention</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 502 - Sports Journalism -->
+    <div>
+        <h3>502. Sports Journalism</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 503 - Sports Law and Regulations -->
+    <div>
+        <h3>503. Sports Law and Regulations</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 504 - Sports Law Career -->
+    <div>
+        <h3>504. Sports Law Career</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 505 - Sports Marketing and Sponsorship -->
+    <div>
+        <h3>505. Sports Marketing and Sponsorship</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 506 - Sports Marketing Careers -->
+    <div>
+        <h3>506. Sports Marketing Careers</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 507 - Sports Massage Dasar -->
+    <div>
+        <h3>507. Sports Massage Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 508 - Sports Media Careers -->
+    <div>
+        <h3>508. Sports Media Careers</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 509 - Sports Medicine Basics -->
+    <div>
+        <h3>509. Sports Medicine Basics</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 510 - Sports Medicine Careers -->
+    <div>
+        <h3>510. Sports Medicine Careers</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 511 - Sports Nutrition Advanced -->
+    <div>
+        <h3>511. Sports Nutrition Advanced</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 512 - Sports Photography -->
+    <div>
+        <h3>512. Sports Photography</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 513 - Sports Psychology Advanced -->
+    <div>
+        <h3>513. Sports Psychology Advanced</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 514 - Sports Psychology Career -->
+    <div>
+        <h3>514. Sports Psychology Career</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 515 - Sports Rehabilitation -->
+    <div>
+        <h3>515. Sports Rehabilitation</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 516 - Sports Retail Management -->
+    <div>
+        <h3>516. Sports Retail Management</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 517 - Sports Science Careers -->
+    <div>
+        <h3>517. Sports Science Careers</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 518 - Sports Supplementation - Suplemen olahraga -->
+    <div>
+        <h3>518. Sports Supplementation - Suplemen olahraga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 519 - Sports Technology - Wearables, analytics -->
+    <div>
+        <h3>519. Sports Technology - Wearables, analytics</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 520 - Sports Technology Careers -->
+    <div>
+        <h3>520. Sports Technology Careers</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 521 - Sports Tourism Management -->
+    <div>
+        <h3>521. Sports Tourism Management</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 522 - Sportivitas dalam Bermain -->
+    <div>
+        <h3>522. Sportivitas dalam Bermain</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 523 - Stand Up Paddleboarding -->
+    <div>
+        <h3>523. Stand Up Paddleboarding</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 524 - Start dan Pembalikan Renang - Start balok start, pembalikan sederhana -->
+    <div>
+        <h3>524. Start dan Pembalikan Renang - Start balok start, pembalikan sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 525 - Start dan Pembalikan Renang -->
+    <div>
+        <h3>525. Start dan Pembalikan Renang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 526 - Starting a Sports Business -->
+    <div>
+        <h3>526. Starting a Sports Business</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 527 - Strength and Conditioning Coach -->
+    <div>
+        <h3>527. Strength and Conditioning Coach</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 528 - Strength Training Program - Program latihan kekuatan -->
+    <div>
+        <h3>528. Strength Training Program - Program latihan kekuatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 529 - Strategi Bola Voli - Rotation, attack combination -->
+    <div>
+        <h3>529. Strategi Bola Voli - Rotation, attack combination</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 530 - Strategi Bulu Tangkis - Singles, doubles strategy -->
+    <div>
+        <h3>530. Strategi Bulu Tangkis - Singles, doubles strategy</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 531 - Strategi Permainan Sederhana -->
+    <div>
+        <h3>531. Strategi Permainan Sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 532 - Strategi Sepak Bola - Formasi, taktik -->
+    <div>
+        <h3>532. Strategi Sepak Bola - Formasi, taktik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 533 - Strategi Tenis Meja - Service variation, placement -->
+    <div>
+        <h3>533. Strategi Tenis Meja - Service variation, placement</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 534 - Streaming Sports Content -->
+    <div>
+        <h3>534. Streaming Sports Content</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 535 - Stress and Anxiety Management -->
+    <div>
+        <h3>535. Stress and Anxiety Management</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 536 - Stress Management for Athletes -->
+    <div>
+        <h3>536. Stress Management for Athletes</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 537 - Substance Abuse Prevention -->
+    <div>
+        <h3>537. Substance Abuse Prevention</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 538 - Sumber Daya Alam untuk Aktivitas Jasmani - Pemanfaatan potensi alam sekitar -->
+    <div>
+        <h3>538. Sumber Daya Alam untuk Aktivitas Jasmani - Pemanfaatan potensi alam sekitar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 539 - Surfing Dasar -->
+    <div>
+        <h3>539. Surfing Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 540 - Survival Skill Dasar -->
+    <div>
+        <h3>540. Survival Skill Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 541 - Survival Skills Intermediate -->
+    <div>
+        <h3>541. Survival Skills Intermediate</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 542 - Sustainable Sports Development -->
+    <div>
+        <h3>542. Sustainable Sports Development</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 543 - Sustainable Sports Practices -->
+    <div>
+        <h3>543. Sustainable Sports Practices</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 544 - Synchronized Swimming Dasar -->
+    <div>
+        <h3>544. Synchronized Swimming Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 545 - Taekwondo Dasar - Poomsae, kyorugi -->
+    <div>
+        <h3>545. Taekwondo Dasar - Poomsae, kyorugi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 546 - Takraw Dasar -->
+    <div>
+        <h3>546. Takraw Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 547 - Takraw Teknik - Sepak sila, sepak kuda -->
+    <div>
+        <h3>547. Takraw Teknik - Sepak sila, sepak kuda</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 548 - Talent Identification -->
+    <div>
+        <h3>548. Talent Identification</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 549 - Tari Olahraga - Sport dance -->
+    <div>
+        <h3>549. Tari Olahraga - Sport dance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 550 - Tari Tradisional sebagai Olahraga -->
+    <div>
+        <h3>550. Tari Tradisional sebagai Olahraga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 551 - Team Building in Sports -->
+    <div>
+        <h3>551. Team Building in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 552 - Teknik Dasar Renang Gaya Bebas (Crawl) - Posisi tubuh, gerakan kaki, gerakan lengan, mengambil napas -->
+    <div>
+        <h3>552. Teknik Dasar Renang Gaya Bebas (Crawl) - Posisi tubuh, gerakan kaki, gerakan lengan, mengambil napas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 553 - Teknik Dasar Renang Gaya Dada (Breaststroke) - Gerakan kaki katak, gerakan lengan, sinkronisasi -->
+    <div>
+        <h3>553. Teknik Dasar Renang Gaya Dada (Breaststroke) - Gerakan kaki katak, gerakan lengan, sinkronisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 554 - Teknik Dasar Renang Gaya Kupu-Kupu (Butterfly) - Gerakan kaki dolphin, ayunan lengan (pengenalan) -->
+    <div>
+        <h3>554. Teknik Dasar Renang Gaya Kupu-Kupu (Butterfly) - Gerakan kaki dolphin, ayunan lengan (pengenalan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 555 - Teknik Dasar Renang Gaya Punggung (Back Crawl) - Posisi tubuh telentang, gerakan kaki, ayunan lengan -->
+    <div>
+        <h3>555. Teknik Dasar Renang Gaya Punggung (Back Crawl) - Posisi tubuh telentang, gerakan kaki, ayunan lengan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 556 - Teknik Jatuh yang Aman -->
+    <div>
+        <h3>556. Teknik Jatuh yang Aman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 557 - Teknik Lari yang Benar - Start, sprint, lari jarak pendek -->
+    <div>
+        <h3>557. Teknik Lari yang Benar - Start, sprint, lari jarak pendek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 558 - Teknik Lempar - Lempar bola, lempar lembing mini -->
+    <div>
+        <h3>558. Teknik Lempar - Lempar bola, lempar lembing mini</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 559 - Teknik Lompat - Lompat jauh, lompat tinggi dasar -->
+    <div>
+        <h3>559. Teknik Lompat - Lompat jauh, lompat tinggi dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 560 - Teknik Mendarat yang Aman -->
+    <div>
+        <h3>560. Teknik Mendarat yang Aman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 561 - Teknik Renang Gaya Bebas - Crawl stroke -->
+    <div>
+        <h3>561. Teknik Renang Gaya Bebas - Crawl stroke</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 562 - Teknik Renang Gaya Dada - Breast stroke -->
+    <div>
+        <h3>562. Teknik Renang Gaya Dada - Breast stroke</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 563 - Teknik Renang Gaya Kupu-kupu - Butterfly -->
+    <div>
+        <h3>563. Teknik Renang Gaya Kupu-kupu - Butterfly</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 564 - Teknik Renang Gaya Punggung - Back stroke -->
+    <div>
+        <h3>564. Teknik Renang Gaya Punggung - Back stroke</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 565 - Telemedicine in Sports -->
+    <div>
+        <h3>565. Telemedicine in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 566 - Tenis Lapangan Dasar -->
+    <div>
+        <h3>566. Tenis Lapangan Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 567 - Tenis Lapangan Teknik - Serve, volley, groundstroke -->
+    <div>
+        <h3>567. Tenis Lapangan Teknik - Serve, volley, groundstroke</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 568 - Tenis Meja Teknik Dasar - Forehand, backhand -->
+    <div>
+        <h3>568. Tenis Meja Teknik Dasar - Forehand, backhand</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 569 - Tenis Meja Teknik Lanjut - Spin, loop, chop -->
+    <div>
+        <h3>569. Tenis Meja Teknik Lanjut - Spin, loop, chop</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 570 - Tenis Meja: Peraturan Permainan dan Ukuran Meja - Servis, poin, pergantian -->
+    <div>
+        <h3>570. Tenis Meja: Peraturan Permainan dan Ukuran Meja - Servis, poin, pergantian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 571 - Tenis Meja: Teknik Dasar Memegang Bet - Shakehand grip, penhold grip -->
+    <div>
+        <h3>571. Tenis Meja: Teknik Dasar Memegang Bet - Shakehand grip, penhold grip</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 572 - Tenis Meja: Teknik Dasar Pukulan Forehand dan Backhand - Drive, push, chop, block, spin -->
+    <div>
+        <h3>572. Tenis Meja: Teknik Dasar Pukulan Forehand dan Backhand - Drive, push, chop, block, spin</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 573 - Tes Kebugaran Jasmani Sederhana - Tes lari 2,4 km, tes push-up/sit-up, tes vertical jump -->
+    <div>
+        <h3>573. Tes Kebugaran Jasmani Sederhana - Tes lari 2,4 km, tes push-up/sit-up, tes vertical jump</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 574 - Tidur yang Berkualitas -->
+    <div>
+        <h3>574. Tidur yang Berkualitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 575 - Tujuan Pembelajaran PJOK - Pengembangan aspek psikomotor, kognitif, dan afektif melalui aktivitas fisik -->
+    <div>
+        <h3>575. Tujuan Pembelajaran PJOK - Pengembangan aspek psikomotor, kognitif, dan afektif melalui aktivitas fisik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 576 - Tolak Peluru - Shot put teknik -->
+    <div>
+        <h3>576. Tolak Peluru - Shot put teknik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 577 - Tolak Peluru - Teknik memegang peluru, awalan, menolak, gerak lanjutan -->
+    <div>
+        <h3>577. Tolak Peluru - Teknik memegang peluru, awalan, menolak, gerak lanjutan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 578 - Travel Nutrition for Athletes -->
+    <div>
+        <h3>578. Travel Nutrition for Athletes</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 579 - Tricking Dasar -->
+    <div>
+        <h3>579. Tricking Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 580 - Turnamen dan Pertandingan Antar Kelas - Organisasi pertandingan, sistem gugur/kompetisi, fair play -->
+    <div>
+        <h3>580. Turnamen dan Pertandingan Antar Kelas - Organisasi pertandingan, sistem gugur/kompetisi, fair play</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 581 - Turnamen Olahraga Mini -->
+    <div>
+        <h3>581. Turnamen Olahraga Mini</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 582 - Unsur-unsur Gerak Berirama - Kelenturan, keseimbangan, kontinuitas, keluwesan, irama -->
+    <div>
+        <h3>582. Unsur-unsur Gerak Berirama - Kelenturan, keseimbangan, kontinuitas, keluwesan, irama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 583 - Variasi dan Kombinasi Keterampilan Permainan Bola Besar/Kecil -->
+    <div>
+        <h3>583. Variasi dan Kombinasi Keterampilan Permainan Bola Besar/Kecil</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 584 - Variasi dan Kombinasi Keterampilan Permainan Bola Kecil - Pengembangan taktik -->
+    <div>
+        <h3>584. Variasi dan Kombinasi Keterampilan Permainan Bola Kecil - Pengembangan taktik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 585 - Video Analysis in Sports -->
+    <div>
+        <h3>585. Video Analysis in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 586 - Virtual Reality Sports -->
+    <div>
+        <h3>586. Virtual Reality Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 587 - Vitamin dan Mineral -->
+    <div>
+        <h3>587. Vitamin dan Mineral</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 588 - Voli Pantai Dasar -->
+    <div>
+        <h3>588. Voli Pantai Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 589 - Wall Climbing Techniques -->
+    <div>
+        <h3>589. Wall Climbing Techniques</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 590 - Wasit dan Peraturan Dasar -->
+    <div>
+        <h3>590. Wasit dan Peraturan Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 591 - Wearable Technology Advancements -->
+    <div>
+        <h3>591. Wearable Technology Advancements</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 592 - Weight Management - Manajemen berat badan -->
+    <div>
+        <h3>592. Weight Management - Manajemen berat badan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 593 - Wellness Coach Career -->
+    <div>
+        <h3>593. Wellness Coach Career</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 594 - Wilderness First Aid -->
+    <div>
+        <h3>594. Wilderness First Aid</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 595 - Windsurfing Dasar -->
+    <div>
+        <h3>595. Windsurfing Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 596 - Women's Health in Sports -->
+    <div>
+        <h3>596. Women's Health in Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 597 - Wrestling Dasar -->
+    <div>
+        <h3>597. Wrestling Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 598 - Wushu/Kungfu Dasar -->
+    <div>
+        <h3>598. Wushu/Kungfu Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 599 - Yoga untuk Anak -->
+    <div>
+        <h3>599. Yoga untuk Anak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 600 - Yoga untuk Remaja -->
+    <div>
+        <h3>600. Yoga untuk Remaja</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 601 - Zip-lining Experience -->
+    <div>
+        <h3>601. Zip-lining Experience</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 602 - Zumba Fitness -->
+    <div>
+        <h3>602. Zumba Fitness</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    
+    <script>
+        // ==================== PJOK ====================
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('search');
+    const topicCards = document.querySelectorAll('div');
+    const searchForm = document.querySelector('form');
+    
+    if (searchForm) {
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            performSearch();
+        });
+    }
+    
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            performSearch();
+        });
+    }
+    
+    function performSearch() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        
+        topicCards.forEach(card => {
+            const h3 = card.querySelector('h3');
+            if (!h3) return;
+            
+            const topicText = h3.textContent.toLowerCase();
+            const link = card.querySelector('a');
+            const button = card.querySelector('button');
+            
+            // Cek apakah link tersedia
+            const hasLink = link && link.getAttribute('href') && link.getAttribute('href') !== '';
+            
+            // Terapkan efek gelap jika tidak ada link
+            if (!hasLink) {
+                card.style.opacity = '0.4';
+                card.style.filter = 'grayscale(80%) brightness(0.7)';
+                card.style.pointerEvents = 'none';
+                if (button) {
+                    button.style.opacity = '0.2';
+                    button.style.cursor = 'not-allowed';
+                    button.style.borderColor = '#7dd3fc';
+                    button.style.color = '#7dd3fc';
+                }
+            } else {
+                card.style.opacity = '1';
+                card.style.filter = 'none';
+                card.style.pointerEvents = 'auto';
+                if (button) {
+                    button.style.opacity = '1';
+                    button.style.cursor = 'pointer';
+                    button.style.borderColor = 'var(--accent-blue-light)';
+                }
+            }
+            
+            // Filter dengan pencarian untuk olahraga
+            if (searchTerm === '') {
+                card.style.display = 'flex';
+                card.style.animation = 'sportBounce 0.6s ease';
+            } else {
+                // Hitung kecocokan
+                let fitnessScore = 0;
+                
+                // Exact match
+                if (topicText.includes(searchTerm)) {
+                    fitnessScore += 100;
+                }
+                
+                // Sport type matching
+                const sportTypes = ['bola', 'lari', 'lompat', 'lempar', 'renang', 'senam', 'beladiri', 'kebugaran', 'sepak', 'basket', 'voli'];
+                sportTypes.forEach(type => {
+                    if (searchTerm.includes(type) && topicText.includes(type)) {
+                        fitnessScore += 35;
+                    }
+                });
+                
+                // Kesehatan dan kebugaran
+                const healthTerms = ['kesehatan', 'kebugaran', 'gizi', 'olahraga', 'aktivitas', 'fisik', 'latihan'];
+                healthTerms.forEach(term => {
+                    if (searchTerm.includes(term) && topicText.includes(term)) {
+                        fitnessScore += 30;
+                    }
+                });
+                
+                // Tampilkan jika cukup bugar
+                if (fitnessScore > 25) {
+                    card.style.display = 'flex';
+                    card.style.animation = 'energyGlow 0.8s ease';
+                    
+                    highlightText(card, searchTerm);
+                    
+                    setTimeout(() => {
+                        card.style.animation = '';
+                    }, 800);
+                } else {
+                    card.style.display = 'none';
+                }
+            }
+        });
+    }
+    
+    function highlightText(card, term) {
+        const h3 = card.querySelector('h3');
+        if (!h3) return;
+        
+        const originalText = h3.textContent;
+        const regex = new RegExp(`(${term})`, 'gi');
+        const highlightedText = originalText.replace(regex, '<span style="background: linear-gradient(135deg, #38bdf8, #22d3ee); color: white; font-weight: bold; padding: 2px 6px; border-radius: 8px; text-shadow: 0 0 10px rgba(56,189,248,0.8); box-shadow: 0 0 20px #38bdf8;">$1</span>');
+        
+        h3.innerHTML = highlightedText;
+        
+        setTimeout(() => {
+            h3.innerHTML = originalText;
+        }, 3000);
+    }
+    
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes sportBounce {
+            0% { opacity: 0; transform: scale(0.8) translateY(30px); }
+            50% { opacity: 0.8; transform: scale(1.05) translateY(-5px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        
+        @keyframes energyGlow {
+            0% { border-color: #38bdf8; }
+            25% { border-color: #7dd3fc; box-shadow: 0 0 30px 10px #38bdf8, 0 0 60px 20px #22d3ee; }
+            50% { border-color: #22d3ee; box-shadow: 0 0 50px 20px #7dd3fc, 0 0 90px 30px #38bdf8; }
+            75% { border-color: #7dd3fc; }
+            100% { border-color: #38bdf8; }
+        }
+        
+        div {
+            transition: all 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+            will-change: transform, opacity, filter;
+        }
+    `;
+    document.head.appendChild(style);
+    
+    // Inisialisasi
+    topicCards.forEach(card => {
+        const link = card.querySelector('a');
+        const button = card.querySelector('button');
+        
+        if (!link || !link.getAttribute('href') || link.getAttribute('href') === '') {
+            card.style.opacity = '0.4';
+            card.style.filter = 'grayscale(80%) brightness(0.7)';
+            card.style.pointerEvents = 'none';
+            if (button) {
+                button.style.opacity = '0.2';
+                button.style.cursor = 'not-allowed';
+            }
+        }
+    });
+});
+    </script>
+</body>
+</html>

@@ -1,0 +1,4840 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Topik - Bahasa Arab dan PAI</title>
+    <!-- tanpa CSS dan JS, hanya HTML struktural -->
+     <style>
+        /* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-dark: #0a1f0a;      /* Hijau tua untuk latar */
+    --secondary-black: #111111;    /* Hitam pekat */
+    --accent-green: #00ff00;       /* Hijau neon murni */
+    --accent-green-glow: #00cc00;   /* Hijau neon sedikit lebih gelap untuk efek */
+    --text-light: #e0e0e0;         /* Abu-abu terang untuk teks */
+    --text-glow: #b3ffb3;           /* Hijau sangat terang untuk efek glow */
+    --card-bg: rgba(10, 31, 10, 0.85); /* Hijau tua transparan */
+    --card-border: rgba(0, 255, 0, 0.5); /* Hijau neon transparan */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--secondary-black) 0%, var(--primary-dark) 100%);
+    color: var(--text-light);
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Efek Aura pada Background (berupa titik-titik cahaya) */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 30%, rgba(0, 255, 0, 0.15) 0%, transparent 30%),
+                radial-gradient(circle at 80% 70%, rgba(0, 255, 0, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 40% 80%, rgba(0, 200, 0, 0.1) 0%, transparent 50%);
+    pointer-events: none; /* Agar tidak mengganggu klik */
+    z-index: 0;
+    animation: auraPulse 8s infinite alternate ease-in-out;
+}
+
+/* Animasi untuk efek aura yang berdenyut */
+@keyframes auraPulse {
+    0% {
+        opacity: 0.6;
+        filter: blur(2px);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(5px);
+    }
+}
+
+/* ===== TYPOGRAPHY DENGAN GLOW ===== */
+h2, h3, label {
+    color: var(--text-light);
+    text-shadow: 0 0 5px var(--accent-green), 0 0 10px var(--accent-green);
+    animation: textGlowPulse 3s infinite alternate;
+}
+
+@keyframes textGlowPulse {
+    0% {
+        text-shadow: 0 0 5px var(--accent-green), 0 0 10px var(--accent-green);
+    }
+    100% {
+        text-shadow: 0 0 10px var(--accent-green), 0 0 20px var(--accent-green), 0 0 30px #00ff00;
+    }
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--accent-green);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+h3 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    flex: 1; /* Agar teks memenuhi ruang */
+    margin-right: 15px;
+}
+
+/* ===== FORM PENCARIAN ===== */
+form {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    border: 2px solid var(--card-border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+label {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid var(--accent-green);
+    border-radius: 8px;
+    color: var(--text-light);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    margin: 10px 0 15px 0;
+}
+
+input[type="text"]:focus {
+    border-color: #fff;
+    box-shadow: 0 0 20px var(--accent-green);
+}
+
+input[type="submit"] {
+    background: transparent;
+    color: var(--accent-green);
+    border: 2px solid var(--accent-green);
+    padding: 10px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+}
+
+input[type="submit"]:hover {
+    background: var(--accent-green);
+    color: black;
+    box-shadow: 0 0 30px var(--accent-green);
+    transform: scale(1.05);
+}
+
+/* ===== DAFTAR TOPIK (CARD STYLE) ===== */
+div {
+    background: var(--card-bg);
+    backdrop-filter: blur(3px);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0, 255, 0, 0.2) inset, 0 0 15px rgba(0, 255, 0, 0.3);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+div:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 20px 30px -5px black, 0 0 0 2px var(--accent-green) inset, 0 0 30px var(--accent-green);
+    border-color: var(--accent-green);
+}
+
+/* Efek tambahan garis berjalan saat hover */
+div::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 18px;
+    background: linear-gradient(45deg, transparent, var(--accent-green), transparent);
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.3s ease;
+}
+
+div:hover::after {
+    opacity: 0.3;
+    animation: borderRotate 2s linear infinite;
+}
+
+@keyframes borderRotate {
+    0% {
+        filter: hue-rotate(0deg);
+    }
+    100% {
+        filter: hue-rotate(360deg);
+    }
+}
+
+/* ===== BUTTON ===== */
+button {
+    background: transparent;
+    color: var(--accent-green);
+    border: 2px solid var(--accent-green);
+    padding: 12px 28px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+    white-space: nowrap; /* Agar teks tombol tidak turun */
+}
+
+button:hover {
+    background: var(--accent-green);
+    color: black;
+    box-shadow: 0 0 30px var(--accent-green);
+    transform: scale(1.1);
+}
+
+/* ===== SCROLL SMOOTH ===== */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===== CUSTOM SCROLLBAR (Opsional, untuk estetika) ===== */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--secondary-black);
+    border: 1px solid var(--accent-green);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent-green);
+    border-radius: 6px;
+    box-shadow: 0 0 10px var(--accent-green);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #fff;
+    box-shadow: 0 0 20px #fff;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+/* Untuk layar kecil (handphone portrait) */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        display: block;
+        text-align: center;
+    }
+
+    div {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        padding: 15px;
+    }
+
+    h3 {
+        margin-right: 0;
+        margin-bottom: 15px;
+        font-size: 1rem;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+    }
+
+    input[type="submit"] {
+        width: 100%;
+    }
+}
+
+/* Untuk layar sedang (handphone landscape / tablet kecil) */
+@media (min-width: 601px) and (max-width: 1024px) {
+    div {
+        padding: 18px;
+    }
+
+    h3 {
+        font-size: 1rem;
+        margin-right: 10px;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Untuk layar sangat lebar (TV/Monitor besar), batasi lebar konten */
+@media (min-width: 1600px) {
+    body {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+}
+     </style>
+</head>
+<body>
+    <h2>Bahasa Arab dan PAI</h2>
+    <form action="" method="GET">
+        <label for="search">Cari:</label><br><br>
+        <input type="text" id="search" name="q" placeholder="Masukkan kata kunci"><br>
+        <input type="submit" value="Search">
+    </form>
+
+    <!-- 1 - 25 Nabi dalam Al-Qur'an -->
+    <div>
+        <h3>1. 25 Nabi yang Disebut dalam Al-Qur'an - Studi detail nabi dari Adam hingga Muhammad; kisah, misi, dan pelajaran untuk Muslim kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 2 - Abad Pencerahan dalam Perspektif Islam -->
+    <div>
+        <h3>2. Abad Pencerahan dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 3 - Abu Bakar Ash-Shiddiq - Khalifah pertama -->
+    <div>
+        <h3>3. Abu Bakar Ash-Shiddiq - Khalifah pertama, konsolidasi, perang riddah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 4 - Adab al-Katib -->
+    <div>
+        <h3>4. Adab al-Katib - Sastra epistoler</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 5 - Adab al-Mihnah fi Majal al-Lughah -->
+    <div>
+        <h3>5. Adab al-Mihnah fi Majal al-Lughah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 6 - Adh-Dhomir -->
+    <div>
+        <h3>6. Adh-Dhomir - Kata ganti terpisah dan terhubung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 7 - Adh-Dhahiri wa al-Muqaddar -->
+    <div>
+        <h3>7. Adh-Dhahiri wa al-Muqaddar - I'rab dhahiri dan muqaddar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 8 - Administrasi Publik dalam Islam -->
+    <div>
+        <h3>8. Administrasi Publik dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 9 - Af'al al-Madiyah -->
+    <div>
+        <h3>9. Af'al al-Madiyah - Kata kerja lampau</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 10 - Af'al al-Mudhari'ah -->
+    <div>
+        <h3>10. Af'al al-Mudhari'ah - Kata kerja non-lampau</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 11 - Af'al al-Amr -->
+    <div>
+        <h3>11. Af'al al-Amr - Kata kerja perintah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 12 - Af'al al-Mu'tal -->
+    <div>
+        <h3>12. Af'al al-Mu'tal - Kata kerja tidak beraturan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 13 - Af'al as-Shahih wa al-Mu'tal -->
+    <div>
+        <h3>13. Af'al as-Shahih wa al-Mu'tal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 14 - Af'al al-Lazim wa al-Muta'addi -->
+    <div>
+        <h3>14. Af'al al-Lazim wa al-Muta'addi - Kata kerja intransitif dan transitif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 15 - Af'al al-Mudhari' al-Mudakhil 'Alaih al-Harf -->
+    <div>
+        <h3>15. Af'al al-Mudhari' al-Mudakhil 'Alaih al-Harf</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 16 - Af'al ar-Ruba'i -->
+    <div>
+        <h3>16. Af'al ar-Ruba'i - Kata kerja empat huruf</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 17 - Af'al al-Mutsulatsi al-Mazid -->
+    <div>
+        <h3>17. Af'al al-Mutsulatsi al-Mazid - Kata kerja tiga huruf berpenambah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 18 - Af'al al-Mudha'af -->
+    <div>
+        <h3>18. Af'al al-Mudha'af - Kata kerja dengan huruf ganda</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 19 - Af'al al-Mujarrad wa al-Mazid -->
+    <div>
+        <h3>19. Af'al al-Mujarrad wa al-Mazid - Kata kerja asli dan berimbuhan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 20 - Agama dan Filsafat dalam Peradaban Islam -->
+    <div>
+        <h3>20. Agama dan Filsafat dalam Peradaban Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 21 - Ahlu al-Bait -->
+    <div>
+        <h3>21. Ahlu al-Bait - Keluarga Nabi Muhammad SAW</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 22 - Ahlus Sunnah wal Jama'ah -->
+    <div>
+        <h3>22. Ahlus Sunnah wal Jama'ah - Akidah Islam Sunni arus utama; perkembangan historis dan prinsip inti</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 23 - Ahzab al-Siyasiyah -->
+    <div>
+        <h3>23. Ahzab al-Siyasiyah - Partai politik dalam sejarah Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 24 - Akad-akad dalam Ekonomi Syariah -->
+    <div>
+        <h3>24. Akad-akad dalam Ekonomi Syariah - Mudharabah, musyarakah, murabahah, ijarah, wakalah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 25 - Akhlak Mulia dan Budi Pekerti dalam Islam -->
+    <div>
+        <h3>25. Akhlak Mulia dan Budi Pekerti dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 26 - Akhlak Tercela dan Bahayanya -->
+    <div>
+        <h3>26. Akhlak Tercela dan Bahayanya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 27 - Akidah Ahlus Sunnah wal Jama'ah -->
+    <div>
+        <h3>27. Akidah Ahlus Sunnah wal Jama'ah - Akidah Islam Sunni arus utama; perkembangan historis dan prinsip inti</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 28 - Akidah dan Antropologi -->
+    <div>
+        <h3>28. Akidah dan Antropologi - Pandangan Islam tentang sifat manusia (Fitrah), tujuan penciptaan, martabat manusia; studi lintas budaya sistem kepercayaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 29 - Akidah dan Ekologi -->
+    <div>
+        <h3>29. Akidah dan Ekologi - Dasar teologis untuk etika lingkungan; kosmologi Islam dan hubungan manusia dengan alam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 30 - Akidah dan Identitas Nasional -->
+    <div>
+        <h3>30. Akidah dan Identitas Nasional - Kesesuaian iman Islam dengan kewarganegaraan yang patriotik; hak dan tanggung jawab Muslim di negara-bangsa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 31 - Akidah dan Peradaban Islam -->
+    <div>
+        <h3>31. Akidah dan Peradaban Islam - Bagaimana fondasi teologis membentuk pandangan dunia, etika, sains, dan seni peradaban Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 32 - Akidah dan Prinsip Ekonomi -->
+    <div>
+        <h3>32. Akidah dan Prinsip Ekonomi - Nilai ekonomi Islam: larangan Riba, penekanan pada perdagangan yang adil, menghindari pemborosan, kewajiban Zakat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 33 - Akidah dan Prinsip Politik -->
+    <div>
+        <h3>33. Akidah dan Prinsip Politik - Konsep Islam tentang kedaulatan, keadilan, musyawarah (Syura), dan akuntabilitas; partisipasi politik Muslim di negara modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 34 - Akidah dan Psikologi -->
+    <div>
+        <h3>34. Akidah dan Psikologi - Dampak keyakinan Islam pada kesehatan mental; konsep diri, tujuan, penderitaan, dan kebahagiaan dari perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 35 - Akidah dan Sosiologi -->
+    <div>
+        <h3>35. Akidah dan Sosiologi - Peran keyakinan agama dalam kohesi sosial, norma, dan perubahan; konsep Islam tentang komunitas (Ummah)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 36 - Akidah dan Teknologi Informasi -->
+    <div>
+        <h3>36. Akidah dan Teknologi Informasi - Implikasi teologis dari AI, transhumanisme, kesadaran digital; mempertahankan martabat manusia di era teknologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 37 - Akidah dalam Konteks Kontemporer -->
+    <div>
+        <h3>37. Akidah dalam Konteks Kontemporer - Tantangan terhadap akidah Islam di era modern; materialisme, sekularisme, relativisme postmodern; mempertahankan iman di era digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 38 - Akidah dalam Masyarakat Pluralistik -->
+    <div>
+        <h3>38. Akidah dalam Masyarakat Pluralistik - Hidup sebagai minoritas atau mayoritas agama; mempertahankan integritas teologis sambil terlibat dalam keberagaman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 39 - Akidah Thahawiyah -->
+    <div>
+        <h3>39. Akidah Thahawiyah - Teks akidah klasik dengan syarahnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 40 - Al-'Arabiyah al-'Askariyah -->
+    <div>
+        <h3>40. Al-'Arabiyah al-'Askariyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 41 - Al-'Arabiyah al-Handasiyah -->
+    <div>
+        <h3>41. Al-'Arabiyah al-Handasiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 42 - Al-'Arabiyah al-Qanuniyah -->
+    <div>
+        <h3>42. Al-'Arabiyah al-Qanuniyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 43 - Al-'Arabiyah as-Sahafiyah -->
+    <div>
+        <h3>43. Al-'Arabiyah as-Sahafiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 44 - Al-'Arabiyah ath-Thibbiyah -->
+    <div>
+        <h3>44. Al-'Arabiyah ath-Thibbiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 45 - Al-'Arabiyah at-Ta'limiyah -->
+    <div>
+        <h3>45. Al-'Arabiyah at-Ta'limiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 46 - Al-'Arabiyah li ad-Diblumasiyah -->
+    <div>
+        <h3>46. Al-'Arabiyah li ad-Diblumasiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 47 - Al-'Arabiyah li al-A'mal ad-Dawliyah -->
+    <div>
+        <h3>47. Al-'Arabiyah li al-A'mal ad-Dawliyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 48 - Al-'Arabiyah li al-A'mal -->
+    <div>
+        <h3>48. Al-'Arabiyah li al-A'mal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 49 - Al-'Arabiyah li al-Bi'ah -->
+    <div>
+        <h3>49. Al-'Arabiyah li al-Bi'ah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 50 - Al-'Arabiyah li al-Fann wa ats-Tsaqafah -->
+    <div>
+        <h3>50. Al-'Arabiyah li al-Fann wa ats-Tsaqafah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 51 - Al-'Arabiyah li al-Fanaadiq -->
+    <div>
+        <h3>51. Al-'Arabiyah li al-Fanaadiq</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 52 - Al-'Arabiyah li al-Jandar wa at-Tanmiyah -->
+    <div>
+        <h3>52. Al-'Arabiyah li al-Jandar wa at-Tanmiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 53 - Al-'Arabiyah li al-Mu'tamarât ad-Dawliyah -->
+    <div>
+        <h3>53. Al-'Arabiyah li al-Mu'tamarât ad-Dawliyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 54 - Al-'Arabiyah li al-Munazzamat Ghair al-Hukumiyah wa al-Insaniyah -->
+    <div>
+        <h3>54. Al-'Arabiyah li al-Munazzamat Ghair al-Hukumiyah wa al-Insaniyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 55 - Al-'Arabiyah li ar-Riyadhah -->
+    <div>
+        <h3>55. Al-'Arabiyah li ar-Riyadhah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 56 - Al-'Arabiyah li as-Siyahah -->
+    <div>
+        <h3>56. Al-'Arabiyah li as-Siyahah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 57 - Al-'Arabiyah li ath-Tha'iraat -->
+    <div>
+        <h3>57. Al-'Arabiyah li ath-Tha'iraat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 58 - Al-'Arabiyah li at-Tarjamah al-Fawriyah -->
+    <div>
+        <h3>58. Al-'Arabiyah li at-Tarjamah al-Fawriyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 59 - Al-'Arabiyah li Tiknulujiya al-Ma'lumat -->
+    <div>
+        <h3>59. Al-'Arabiyah li Tiknulujiya al-Ma'lumat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 60 - Al-'Athaf 'ala Ghairihi -->
+    <div>
+        <h3>60. Al-'Athaf 'ala Ghairihi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 61 - Al-'Athaf wa al-Ma'thuf 'Alaih -->
+    <div>
+        <h3>61. Al-'Athaf wa al-Ma'thuf 'Alaih - Kata sambung dan yang disambung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 62 - Al-'Athaf al-Bayan wa al-Badal -->
+    <div>
+        <h3>62. Al-'Athaf al-Bayan wa al-Badal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 63 - Al-'Ardh wa al-Khithab -->
+    <div>
+        <h3>63. Al-'Ardh wa al-Khithab</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 64 - Al-'Ulum al-Insaniyah ar-Raqmiyah fi al-Adab al-'Arabi al-Klasiki -->
+    <div>
+        <h3>64. Al-'Ulum al-Insaniyah ar-Raqmiyah fi al-Adab al-'Arabi al-Klasiki</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 65 - Al-Akhta' an-Nahwiyah fi al-Kitabah al-Mu'ashirah -->
+    <div>
+        <h3>65. Al-Akhta' an-Nahwiyah fi al-Kitabah al-Mu'ashirah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 66 - Al-Alfiyah Ibnu Malik -->
+    <div>
+        <h3>66. Al-Alfiyah Ibnu Malik - Nahwu komprehensif (1000 bait)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 67 - Al-Asalib fi al-Hadits -->
+    <div>
+        <h3>67. Al-Asalib fi al-Hadits</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 68 - Al-Asalib al-Qur'an -->
+    <div>
+        <h3>68. Al-Asalib al-Qur'an - Qashash, amtsal, jadal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 69 - Al-Asma' al-Adad -->
+    <div>
+        <h3>69. Al-Asma' al-Adad - Kata bilangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 70 - Al-Asma' al-Alat -->
+    <div>
+        <h3>70. Al-Asma' al-Alat - Kata benda alat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 71 - Al-Asma' al-Isyarah -->
+    <div>
+        <h3>71. Al-Asma' al-Isyarah - Kata tunjuk</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 72 - Al-Asma' al-Ma'rifah wa an-Nakirah -->
+    <div>
+        <h3>72. Al-Asma' al-Ma'rifah wa an-Nakirah - Kata benda tertentu dan tak tentu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 73 - Al-Asma' al-Makan -->
+    <div>
+        <h3>73. Al-Asma' al-Makan - Kata keterangan tempat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 74 - Al-Asma' al-Mamdudah -->
+    <div>
+        <h3>74. Al-Asma' al-Mamdudah - Kata berakhiran hamzah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 75 - Al-Asma' al-Manqushah -->
+    <div>
+        <h3>75. Al-Asma' al-Manqushah - Kata berakhiran ya'</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 76 - Al-Asma' al-Maqshurah -->
+    <div>
+        <h3>76. Al-Asma' al-Maqshurah - Kata berakhiran alif maqshurah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 77 - Al-Asma' al-Marrah -->
+    <div>
+        <h3>77. Al-Asma' al-Marrah - Kata bilangan kejadian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 78 - Al-Asma' al-Maushulah -->
+    <div>
+        <h3>78. Al-Asma' al-Maushulah - Kata sambung relatif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 79 - Al-Asma' al-Mufradah -->
+    <div>
+        <h3>79. Al-Asma' al-Mufradah - Kata-kata benda tunggal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 80 - Al-Asma' al-Mushabbahah -->
+    <div>
+        <h3>80. Al-Asma' al-Mushabbahah - Kata yang menyerupai</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 81 - Al-Asma' al-Mutslatsah -->
+    <div>
+        <h3>81. Al-Asma' al-Mutslatsah - Kata tiga huruf</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 82 - Al-Asma' al-Mudzakkar wa al-Muannats -->
+    <div>
+        <h3>82. Al-Asma' al-Mudzakkar wa al-Muannats - Kata benda maskulin dan feminin</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 83 - Al-Asma' ar-Ruba'iyah -->
+    <div>
+        <h3>83. Al-Asma' ar-Ruba'iyah - Kata empat huruf</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 84 - Al-Asma' az-Zaman -->
+    <div>
+        <h3>84. Al-Asma' az-Zaman - Kata keterangan waktu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 85 - Al-Ajwibah al-Ghaliyah -->
+    <div>
+        <h3>85. Al-Ajwibah al-Ghaliyah - Tanya jawab fikih</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 86 - Al-Badal -->
+    <div>
+        <h3>86. Al-Badal - Pengganti dalam kalimat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 87 - Al-Badal Ba'dhu min Kulli -->
+    <div>
+        <h3>87. Al-Badal Ba'dhu min Kulli</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 88 - Al-Badal al-Isytimal -->
+    <div>
+        <h3>88. Al-Badal al-Isytimal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 89 - Al-Badal fi al-Mustawa al-Mutaqaddim -->
+    <div>
+        <h3>89. Al-Badal fi al-Mustawa al-Mutaqaddim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 90 - Al-Balaghah wa an-Nahwu -->
+    <div>
+        <h3>90. Al-Balaghah wa an-Nahwu - Hubungan retorika dan gramatika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 91 - Al-Balaghah al-Qur'an -->
+    <div>
+        <h3>91. Al-Balaghah al-Qur'an - Retorika dalam Al-Qur'an</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 92 - Al-Bank wa Maktab al-Barid -->
+    <div>
+        <h3>92. Al-Bank wa Maktab al-Barid - Ungkapan di bank dan kantor pos</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 93 - Al-Bina' wal Asas -->
+    <div>
+        <h3>93. Al-Bina' wal Asas - Sharaf sistematis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 94 - Al-Fi'il al-Mujarrad wa al-Mazid -->
+    <div>
+        <h3>94. Al-Fi'il al-Mujarrad wa al-Mazid</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 95 - Al-Fi'il al-Lazim wa al-Muta'addi -->
+    <div>
+        <h3>95. Al-Fi'il al-Lazim wa al-Muta'addi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 96 - Al-Fi'il as-Shahih wa al-Mu'tal -->
+    <div>
+        <h3>96. Al-Fi'il as-Shahih wa al-Mu'tal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 97 - Al-Fi'il al-Mu'tal fi al-Mustawa al-Mutaqaddim -->
+    <div>
+        <h3>97. Al-Fi'il al-Mu'tal fi al-Mustawa al-Mutaqaddim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 98 - Al-Fi'il al-Mudha'af -->
+    <div>
+        <h3>98. Al-Fi'il al-Mudha'af</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 99 - Al-Fi'il ar-Ruba'i -->
+    <div>
+        <h3>99. Al-Fi'il ar-Ruba'i</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 100 - Al-Fi'il al-Mutsulatsi al-Mazid -->
+    <div>
+        <h3>100. Al-Fi'il al-Mutsulatsi al-Mazid</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 101 - Al-Fi'il al-Mudhari' al-Mudakhil 'Alaih al-Harf -->
+    <div>
+        <h3>101. Al-Fi'il al-Mudhari' al-Mudakhil 'Alaih al-Harf</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 102 - Al-Hadits an-Nabawi -->
+    <div>
+        <h3>102. Al-Hadits an-Nabawi - Pengertian, kedudukan, klasifikasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 103 - Al-Hadits wa al-Muntalaq as-Siyasi al-Lughawi -->
+    <div>
+        <h3>103. Al-Hadits wa al-Muntalaq as-Siyasi al-Lughawi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 104 - Al-Hal -->
+    <div>
+        <h3>104. Al-Hal - Keadaan dalam kalimat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 105 - Al-Hal al-Muqaddarah -->
+    <div>
+        <h3>105. Al-Hal al-Muqaddarah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 106 - Al-Hal fi al-Mustawa al-Mutaqaddim -->
+    <div>
+        <h3>106. Al-Hal fi al-Mustawa al-Mutaqaddim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 107 - Al-Hikam wa al-Kalim at-Ta'ammul -->
+    <div>
+        <h3>107. Al-Hikam wa al-Kalim at-Ta'ammul</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 108 - Al-Huruf -->
+    <div>
+        <h3>108. Al-Huruf - Partikel, huruf jar, athaf, nida</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 109 - Al-Huruf al-Manshibah li al-Fi'il -->
+    <div>
+        <h3>109. Al-Huruf al-Manshibah li al-Fi'il</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 110 - Al-Huruf al-Majzimah li al-Fi'il -->
+    <div>
+        <h3>110. Al-Huruf al-Majzimah li al-Fi'il</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 111 - Al-Idhafah -->
+    <div>
+        <h3>111. Al-Idhafah - Kepemilikan dalam bahasa Arab</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 112 - Al-Idhafah al-Makaniyah wa az-Zamaniyah -->
+    <div>
+        <h3>112. Al-Idhafah al-Makaniyah wa az-Zamaniyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 113 - Al-Idhafah fi al-Mustawa al-Mutaqaddim -->
+    <div>
+        <h3>113. Al-Idhafah fi al-Mustawa al-Mutaqaddim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 114 - Al-I'jaz al-'Ilmi fi al-Qur'an -->
+    <div>
+        <h3>114. Al-I'jaz al-'Ilmi fi al-Qur'an - Mukjizat ilmiah Al-Qur'an</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 115 - Al-I'rab adh-Dhahiri wa al-Muqaddar -->
+    <div>
+        <h3>115. Al-I'rab adh-Dhahiri wa al-Muqaddar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 116 - Al-I'rab al-Lafdzi wa at-Taqdiri -->
+    <div>
+        <h3>116. Al-I'rab al-Lafdzi wa at-Taqdiri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 117 - Al-Imla' al-Mu'ashir -->
+    <div>
+        <h3>117. Al-Imla' al-Mu'ashir - Ejaan kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 118 - Al-Isim -->
+    <div>
+        <h3>118. Al-Isim - Ciri-ciri dan jenis-jenis kata benda</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 119 - Al-Isim al-Jamid wa al-Musytaq -->
+    <div>
+        <h3>119. Al-Isim al-Jamid wa al-Musytaq</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 120 - Al-Istima' wa Maharatuhu -->
+    <div>
+        <h3>120. Al-Istima' wa Maharatuhu - Keterampilan menyimak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 121 - Al-Isti'na -->
+    <div>
+        <h3>121. Al-Isti'na - Pengecualian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 122 - Al-Jam' -->
+    <div>
+        <h3>122. Al-Jam' - Bentuk jamak: salim, taktsir, muannats salim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 123 - Al-Jarh wa at-Ta'dil -->
+    <div>
+        <h3>123. Al-Jarh wa at-Ta'dil - Kritik perawi secara bahasa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 124 - Al-Jarh wa at-Ta'dil fi Nushush al-Hadits -->
+    <div>
+        <h3>124. Al-Jarh wa at-Ta'dil fi Nushush al-Hadits</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 125 - Al-Jumlah al-Insya'iyah -->
+    <div>
+        <h3>125. Al-Jumlah al-Insya'iyah - Kalimat non-deklaratif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 126 - Al-Jumlah al-Ismiyah -->
+    <div>
+        <h3>126. Al-Jumlah al-Ismiyah - Mubtada' dan khabar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 127 - Al-Jumlah al-Fi'liyah -->
+    <div>
+        <h3>127. Al-Jumlah al-Fi'liyah - Fi'il, fa'il, maf'ul</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 128 - Al-Jumlah al-Khabariyah fi Asykal Mukhtalifah -->
+    <div>
+        <h3>128. Al-Jumlah al-Khabariyah fi Asykal Mukhtalifah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 129 - Al-Jumlah al-Mutharadah -->
+    <div>
+        <h3>129. Al-Jumlah al-Mutharadah - Kalimat majemuk setara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 130 - Al-Jumlah al-Mu'allafah -->
+    <div>
+        <h3>130. Al-Jumlah al-Mu'allafah - Kalimat majemuk bertingkat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 131 - Al-Jumlah asy-Syarthiyah -->
+    <div>
+        <h3>131. Al-Jumlah asy-Syarthiyah - Kalimat pengandaian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 132 - Al-Jumlah asy-Syarthiyah bi Adawat Mukhtalifah -->
+    <div>
+        <h3>132. Al-Jumlah asy-Syarthiyah bi Adawat Mukhtalifah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 133 - Al-Jumlah as-Shilah -->
+    <div>
+        <h3>133. Al-Jumlah as-Shilah - Kalimat penghubung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 134 - Al-Jumlah as-Shilah al-Maushuliyah -->
+    <div>
+        <h3>134. Al-Jumlah as-Shilah al-Maushuliyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 135 - Al-Jumlah as-Shilah al-Mawshufiyah -->
+    <div>
+        <h3>135. Al-Jumlah as-Shilah al-Mawshufiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 136 - Al-Jumlah at-Ta'ajjubi -->
+    <div>
+        <h3>136. Al-Jumlah at-Ta'ajjubi - Kalimat kekaguman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 137 - Al-Kalam -->
+    <div>
+        <h3>137. Al-Kalam - Syarat-syarat ucapan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 138 - Al-Khat al-Asasi -->
+    <div>
+        <h3>138. Al-Khat al-Asasi - Naskhi, Riq'ah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 139 - Al-Khat al-Mutaqaddim -->
+    <div>
+        <h3>139. Al-Khat al-Mutaqaddim - Diwani, Tsuluts, Farisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 140 - Al-Khutbah wa al-Balaghah al-Klasikiyah -->
+    <div>
+        <h3>140. Al-Khutbah wa al-Balaghah al-Klasikiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 141 - Al-Lahjah al-Badawiyah -->
+    <div>
+        <h3>141. Al-Lahjah al-Badawiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 142 - Al-Lahjah al-Hijaziyah wa an-Najdiyah -->
+    <div>
+        <h3>142. Al-Lahjah al-Hijaziyah wa an-Najdiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 143 - Al-Lahjah al-Khalijiyah -->
+    <div>
+        <h3>143. Al-Lahjah al-Khalijiyah - Saudi, al-Imarat, Qatar, al-Kuwait</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 144 - Al-Lahjah al-Maghribiyah -->
+    <div>
+        <h3>144. Al-Lahjah al-Maghribiyah - al-Maghrib, al-Jaza'ir, Tunis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 145 - Al-Lahjah al-Masriyah -->
+    <div>
+        <h3>145. Al-Lahjah al-Masriyah - Karakteristik dan kosakata</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 146 - Al-Lahjah al-Yamaniyah -->
+    <div>
+        <h3>146. Al-Lahjah al-Yamaniyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 147 - Al-Lahjah as-Sudaniyah -->
+    <div>
+        <h3>147. Al-Lahjah as-Sudaniyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 148 - Al-Lahjah asy-Syamiyah -->
+    <div>
+        <h3>148. Al-Lahjah asy-Syamiyah - Suriah, Lebanon, Urdun, Filistin</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 149 - Al-Lahjah al-'Iraqiyah -->
+    <div>
+        <h3>149. Al-Lahjah al-'Iraqiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 150 - Al-Lahjah fi al-Adab asy-Sya'bi -->
+    <div>
+        <h3>150. Al-Lahjah fi al-Adab asy-Sya'bi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 151 - Al-Lahjah fi al-Aflam wa al-Musiiqa -->
+    <div>
+        <h3>151. Al-Lahjah fi al-Aflam wa al-Musiiqa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 152 - Al-Lahjah fi al-I'lam -->
+    <div>
+        <h3>152. Al-Lahjah fi al-I'lam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 153 - Al-Lughah al-Akadimiyah al-Mu'ashirah -->
+    <div>
+        <h3>153. Al-Lughah al-Akadimiyah al-Mu'ashirah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 154 - Al-Lughah fi al-Aflam wa al-Musalsalat at-Tilifizyuniyah -->
+    <div>
+        <h3>154. Al-Lughah fi al-Aflam wa al-Musalsalat at-Tilifizyuniyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 155 - Al-Lughah fi al-Al'ab ar-Raqmiyah -->
+    <div>
+        <h3>155. Al-Lughah fi al-Al'ab ar-Raqmiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 156 - Al-Lughah fi Kutub al-Falsafah -->
+    <div>
+        <h3>156. Al-Lughah fi Kutub al-Falsafah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 157 - Al-Lughah fi Kutub al-Fiqh al-Klasiki -->
+    <div>
+        <h3>157. Al-Lughah fi Kutub al-Fiqh al-Klasiki</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 158 - Al-Lughah fi Kutub al-Falak al-Klasiki -->
+    <div>
+        <h3>158. Al-Lughah fi Kutub al-Falak al-Klasiki</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 159 - Al-Lughah fi Kutub ath-Thibb al-Klasiki -->
+    <div>
+        <h3>159. Al-Lughah fi Kutub ath-Thibb al-Klasiki</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 160 - Al-Lughah fi Wasa'il at-Tawasul al-Ijtima'i -->
+    <div>
+        <h3>160. Al-Lughah fi Wasa'il at-Tawasul al-Ijtima'i</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 161 - Al-Mabni wa al-Mu'rab -->
+    <div>
+        <h3>161. Al-Mabni wa al-Mu'rab</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 162 - Al-Madkhal ila 'Ulum al-Qur'an -->
+    <div>
+        <h3>162. Al-Madkhal ila 'Ulum al-Qur'an - Pengantar ilmu-ilmu Al-Qur'an</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 163 - Al-Maf'ul al-Muthlaq -->
+    <div>
+        <h3>163. Al-Maf'ul al-Muthlaq - Keterangan absolut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 164 - Al-Maf'ul al-Muthlaq al-Muakkad -->
+    <div>
+        <h3>164. Al-Maf'ul al-Muthlaq al-Muakkad</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 165 - Al-Maf'ul al-Muthlaq fi al-Mustawa al-Mutaqaddim -->
+    <div>
+        <h3>165. Al-Maf'ul al-Muthlaq fi al-Mustawa al-Mutaqaddim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 166 - Al-Maf'ul Lih -->
+    <div>
+        <h3>166. Al-Maf'ul Lih - Keterangan tujuan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 167 - Al-Maf'ul Lih al-Majazi -->
+    <div>
+        <h3>167. Al-Maf'ul Lih al-Majazi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 168 - Al-Maf'ul Lih fi al-Mustawa al-Mutaqaddim -->
+    <div>
+        <h3>168. Al-Maf'ul Lih fi al-Mustawa al-Mutaqaddim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 169 - Al-Maf'ul Ma'ah -->
+    <div>
+        <h3>169. Al-Maf'ul Ma'ah - Keterangan penyertaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 170 - Al-Maf'ul Ma'ah al-Haqiqi -->
+    <div>
+        <h3>170. Al-Maf'ul Ma'ah al-Haqiqi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 171 - Al-Maf'ul Ma'ah fi al-Mustawa al-Mutaqaddim -->
+    <div>
+        <h3>171. Al-Maf'ul Ma'ah fi al-Mustawa al-Mutaqaddim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 172 - Al-Majrurat -->
+    <div>
+        <h3>172. Al-Majrurat - Tanda-tanda jar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 173 - Al-Makki wa al-Madani -->
+    <div>
+        <h3>173. Al-Makki wa al-Madani - Karakteristik bahasa ayat Makkiyah dan Madaniyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 174 - Al-Manqush wa al-Mamdud -->
+    <div>
+        <h3>174. Al-Manqush wa al-Mamdud</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 175 - Al-Manqush wa al-Mamdud fi an-Nushush -->
+    <div>
+        <h3>175. Al-Manqush wa al-Mamdud fi an-Nushush</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 176 - Al-Manshubat -->
+    <div>
+        <h3>176. Al-Manshubat - Tanda-tanda nasab</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 177 - Al-Maqamat -->
+    <div>
+        <h3>177. Al-Maqamat - Karya sastra naratif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 178 - Al-Ma'rifah wa an-Nakirah -->
+    <div>
+        <h3>178. Al-Ma'rifah wa an-Nakirah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 179 - Al-Marfu'at -->
+    <div>
+        <h3>179. Al-Marfu'at - Tanda-tanda rafa'</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 180 - Al-Masdar -->
+    <div>
+        <h3>180. Al-Masdar - Kata dasar verbal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 181 - Al-Masdar al-Mimmi wa al-Hurufi -->
+    <div>
+        <h3>181. Al-Masdar al-Mimmi wa al-Hurufi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 182 - Al-Maznunat -->
+    <div>
+        <h3>182. Al-Maznunat - Tanda-tanda jazm</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 183 - Al-Mu'allaqat as-Sab'ah -->
+    <div>
+        <h3>183. Al-Mu'allaqat as-Sab'ah - Tujuh puisi termasyhur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 184 - Al-Mudzakkar wa al-Muannats -->
+    <div>
+        <h3>184. Al-Mudzakkar wa al-Muannats</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 185 - Al-Mufawadhah wa al-Iqna' -->
+    <div>
+        <h3>185. Al-Mufawadhah wa al-Iqna'</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 186 - Al-Mufrad wa al-Mutsanna wa al-Jam' -->
+    <div>
+        <h3>186. Al-Mufrad wa al-Mutsanna wa al-Jam'</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 187 - Al-Mufradat al-Khashsah fi al-Hadits -->
+    <div>
+        <h3>187. Al-Mufradat al-Khashsah fi al-Hadits</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 188 - Al-Mufradat al-Mu'ashirah -->
+    <div>
+        <h3>188. Al-Mufradat al-Mu'ashirah - Neologisme dan adaptasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 189 - Al-Mufradat al-Qur'an -->
+    <div>
+        <h3>189. Al-Mufradat al-Qur'an - Studi leksikografi Al-Qur'an</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 190 - Al-Muhadatsah al-Yawmiyah -->
+    <div>
+        <h3>190. Al-Muhadatsah al-Yawmiyah - Percakapan sehari-hari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 191 - Al-Muhkam wa al-Mutasyabih -->
+    <div>
+        <h3>191. Al-Muhkam wa al-Mutasyabih - Dari sisi kebahasaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 192 - Al-Munaqasyah wa al-Munazharah -->
+    <div>
+        <h3>192. Al-Munaqasyah wa al-Munazharah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 193 - Al-Muqabalah al-Wazhifiyah -->
+    <div>
+        <h3>193. Al-Muqabalah al-Wazhifiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 194 - Al-Muqaranah bayn al-Lahajat -->
+    <div>
+        <h3>194. Al-Muqaranah bayn al-Lahajat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 195 - Al-Muqaranah bayn Lughat al-Hadits wa al-Qur'an -->
+    <div>
+        <h3>195. Al-Muqaranah bayn Lughat al-Hadits wa al-Qur'an</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 196 - Al-Musytaq -->
+    <div>
+        <h3>196. Al-Musytaq - Kata turunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 197 - Al-Mushabbah bi Isim al-Fa'il -->
+    <div>
+        <h3>197. Al-Mushabbah bi Isim al-Fa'il</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 198 - Al-Musthalah al-Hadits -->
+    <div>
+        <h3>198. Al-Musthalah al-Hadits - Ilmu musthalah hadits</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 199 - Al-Muthala'ah wa al-Qira'ah -->
+    <div>
+        <h3>199. Al-Muthala'ah wa al-Qira'ah - Membaca dan pemahaman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 200 - Al-Muwatha' -->
+    <div>
+        <h3>200. Al-Muwatha' - Kitab hadits Imam Malik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 201 - An-Na'at wa al-Man'ut -->
+    <div>
+        <h3>201. An-Na'at wa al-Man'ut - Sifat dan yang disifati</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 202 - An-Na'at wa at-Taukid fi al-Mustawa al-Mutaqaddim -->
+    <div>
+        <h3>202. An-Na'at wa at-Taukid fi al-Mustawa al-Mutaqaddim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 203 - An-Na'at as-Shughra wa al-Kubra -->
+    <div>
+        <h3>203. An-Na'at as-Shughra wa al-Kubra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 204 - An-Naghm wa at-Tanawwum -->
+    <div>
+        <h3>204. An-Naghm wa at-Tanawwum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 205 - An-Nahw wa al-Hasibiyat -->
+    <div>
+        <h3>205. An-Nahw wa al-Hasibiyat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 206 - An-Nahw al-Mu'ashir -->
+    <div>
+        <h3>206. An-Nahw al-Mu'ashir - Perubahan dari klasik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 207 - An-Nahw fi Matn al-Hadits -->
+    <div>
+        <h3>207. An-Nahw fi Matn al-Hadits</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 208 - An-Nasikh wa al-Mansukh -->
+    <div>
+        <h3>208. An-Nasikh wa al-Mansukh - Ayat yang menghapus dan dihapus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 209 - An-Natsr al-Klasiki -->
+    <div>
+        <h3>209. An-Natsr al-Klasiki - Prosa klasik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 210 - An-Nisbah -->
+    <div>
+        <h3>210. An-Nisbah - Penisbahan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 211 - An-Nisbah wa Istikhdamatuha -->
+    <div>
+        <h3>211. An-Nisbah wa Istikhdamatuha</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 212 - An-Nushush al-Qadimah wa al-Filulojia -->
+    <div>
+        <h3>212. An-Nushush al-Qadimah wa al-Filulojia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 213 - Anwa' al-Qira'at -->
+    <div>
+        <h3>213. Anwa' al-Qira'at - Jenis-jenis bacaan Al-Qur'an</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 214 - Aplikasi Al-Qur'an dan Hadits dalam Kehidupan -->
+    <div>
+        <h3>214. Aplikasi Al-Qur'an dan Hadits dalam Kehidupan - Mengimplementasikan nilai-nilai Al-Qur'an dan Hadits dalam kehidupan sehari-hari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 215 - Aqidatul Awam -->
+    <div>
+        <h3>215. Aqidatul Awam - Akidah Ahlussunnah dalam bentuk nadzam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 216 - Ar-Rasa'il al-Adabiyah -->
+    <div>
+        <h3>216. Ar-Rasa'il al-Adabiyah - Surat-surat sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 217 - Ariyah -->
+    <div>
+        <h3>217. Ariyah - Pinjam meminjam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 218 - Arsitektur Islam -->
+    <div>
+        <h3>218. Arsitektur Islam - Masjid, istana, madrasah; gaya Umayyah, Abbasiyah, Utsmani, Mughal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 219 - As-Su'al 'an as-Si'r wa at-Tasawwuq -->
+    <div>
+        <h3>219. As-Su'al 'an as-Si'r wa at-Tasawwuq - Menanyakan harga dan berbelanja</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 220 - As-Su'al 'an al-Ittijah wa al-Makan -->
+    <div>
+        <h3>220. As-Su'al 'an al-Ittijah wa al-Makan - Bertanya arah dan lokasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 221 - Asy-Syukr wa al-I'tidzar -->
+    <div>
+        <h3>221. Asy-Syukr wa al-I'tidzar - Terima kasih dan permintaan maaf</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 222 - Asy-Syi'ir al-Jahili -->
+    <div>
+        <h3>222. Asy-Syi'ir al-Jahili - Puisi pra-Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 223 - Asy-Syi'ir al-Islami al-Klasiki -->
+    <div>
+        <h3>223. Asy-Syi'ir al-Islami al-Klasiki</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 224 - At-Ta'abbudat 'inda ath-Thabib wa as-Saidaliyah -->
+    <div>
+        <h3>224. At-Ta'abbudat 'inda ath-Thabib wa as-Saidaliyah - Ungkapan di dokter dan apotek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 225 - At-Ta'abbudat al-Istithna'iyah -->
+    <div>
+        <h3>225. At-Ta'abbudat al-Istithna'iyah - Ungkapan darurat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 226 - At-Ta'abbudat al-Wada' -->
+    <div>
+        <h3>226. At-Ta'abbudat al-Wada' - Ungkapan perpisahan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 227 - At-Ta'abbudat al-Waqt -->
+    <div>
+        <h3>227. At-Ta'abbudat al-Waqt - Ungkapan waktu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 228 - At-Ta'abbudat ar-Rasmiyah wa Ghair ar-Rasmiyah -->
+    <div>
+        <h3>228. At-Ta'abbudat ar-Rasmiyah wa Ghair ar-Rasmiyah - Ungkapan formal dan informal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 229 - At-Ta'abbudat fi al-Bank wa Maktab al-Barid -->
+    <div>
+        <h3>229. At-Ta'abbudat fi al-Bank wa Maktab al-Barid - Ungkapan di bank dan kantor pos</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 230 - At-Ta'abbudat fi al-Mathar wa al-Funduq -->
+    <div>
+        <h3>230. At-Ta'abbudat fi al-Mathar wa al-Funduq - Ungkapan di bandara dan hotel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 231 - At-Ta'abbudat fi al-Mustawa al-Mutaqaddim -->
+    <div>
+        <h3>231. At-Ta'abbudat fi al-Mustawa al-Mutaqaddim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 232 - At-Ta'rif wa at-Tasnif li al-Lahajat al-'Arabiyah -->
+    <div>
+        <h3>232. At-Ta'rif wa at-Tasnif li al-Lahajat al-'Arabiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 233 - At-Ta'wil -->
+    <div>
+        <h3>233. At-Ta'wil - Penafsiran metaforis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 234 - At-Ta'lim Muta'allim -->
+    <div>
+        <h3>234. At-Ta'lim Muta'allim - Etika menuntut ilmu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 235 - At-Ta'abbudat al-Istimlaliyah fi al-Istima' -->
+    <div>
+        <h3>235. At-Ta'abbudat al-Istimlaliyah fi al-Istima'</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 236 - At-Tadribat al-Lughawiyah -->
+    <div>
+        <h3>236. At-Tadribat al-Lughawiyah - Latihan-latihan kebahasaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 237 - At-Tafsir al-Lughawi -->
+    <div>
+        <h3>237. At-Tafsir al-Lughawi - Tafsir berdasar analisis bahasa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 238 - At-Tafsir al-Maudhu'i -->
+    <div>
+        <h3>238. At-Tafsir al-Maudhu'i - Tafsir tematik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 239 - At-Tahlil an-Nahwi -->
+    <div>
+        <h3>239. At-Tahlil an-Nahwi - Analisis gramatikal teks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 240 - At-Tahiyyah wa at-Ta'aruf -->
+    <div>
+        <h3>240. At-Tahiyyah wa at-Ta'aruf - Salam dan perkenalan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 241 - At-Tahrim wa al-Ibahah -->
+    <div>
+        <h3>241. At-Tahrim wa al-Ibahah - Hukum haram dan boleh</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 242 - At-Tajwid -->
+    <div>
+        <h3>242. At-Tajwid - Ilmu tajwid: makharijul huruf, sifatul huruf, hukum nun mati/tanwin, mim mati, mad</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 243 - At-Takaful -->
+    <div>
+        <h3>243. At-Takaful - Asuransi Syariah; prinsip pembeda dari asuransi konvensional; model: Mudarabah, Wakalah, hibrida</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 244 - At-Tamyiz -->
+    <div>
+        <h3>244. At-Tamyiz - Penjelas dalam kalimat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 245 - At-Tamyiz al-Murakkab -->
+    <div>
+        <h3>245. At-Tamyiz al-Murakkab</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 246 - At-Tamyiz fi al-Mustawa al-Mutaqaddim -->
+    <div>
+        <h3>246. At-Tamyiz fi al-Mustawa al-Mutaqaddim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 247 - At-Tarjamah al-Mu'ashirah -->
+    <div>
+        <h3>247. At-Tarjamah al-Mu'ashirah - Teknik dan tantangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 248 - At-Tarjamah al-Qur'an -->
+    <div>
+        <h3>248. At-Tarjamah al-Qur'an - Problematika dan metodologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 249 - At-Tasghir -->
+    <div>
+        <h3>249. At-Tasghir - Bentuk pengecilan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 250 - At-Tasghir fi Awzan Mukhtalifah -->
+    <div>
+        <h3>250. At-Tasghir fi Awzan Mukhtalifah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 251 - At-Tathbiqat al-Lughawiyah -->
+    <div>
+        <h3>251. At-Tathbiqat al-Lughawiyah - Penerapan kebahasaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 252 - At-Taukid -->
+    <div>
+        <h3>252. At-Taukid - Penguat dalam kalimat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 253 - At-Taukid al-Lafdzi wa al-Ma'nawi -->
+    <div>
+        <h3>253. At-Taukid al-Lafdzi wa al-Ma'nawi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 254 - At-Ta'wil wa al-Tafsir -->
+    <div>
+        <h3>254. At-Ta'wil wa al-Tafsir</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 255 - At-Tilifun wa al-Ittisal ar-Raqmi -->
+    <div>
+        <h3>255. At-Tilifun wa al-Ittisal ar-Raqmi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 256 - Ath-Thalab wa 'Ardh al-Musaa'dah -->
+    <div>
+        <h3>256. Ath-Thalab wa 'Ardh al-Musaa'dah - Meminta dan menawarkan bantuan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 257 - Ath-Thalab wa I'ta' al-Ma'lumat -->
+    <div>
+        <h3>257. Ath-Thalab wa I'ta' al-Ma'lumat - Meminta dan memberi informasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 258 - Ath-Thibb an-Nabawi -->
+    <div>
+        <h3>258. Ath-Thibb an-Nabawi - Pengobatan cara Nabi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 259 - Atsar al-Lahjah 'ala al-Fusha -->
+    <div>
+        <h3>259. Atsar al-Lahjah 'ala al-Fusha</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 260 - Awzan al-Isim -->
+    <div>
+        <h3>260. Awzan al-Isim - Pola-pola kata benda</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 261 - Awzan al-Fi'il -->
+    <div>
+        <h3>261. Awzan al-Fi'il - 10 pola dasar kata kerja</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 262 - Awzan al-Isim -->
+    <div>
+        <h3>262. Awzan al-Isim - 15 pola dasar kata benda</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 263 - Ayat-ayat Hukum -->
+    <div>
+        <h3>263. Ayat-ayat Hukum - Ayat-ayat tentang ibadah, muamalah, keluarga, pidana; metode pengambilan hukum dari ayat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 264 - Ayat-ayat Kauniyah -->
+    <div>
+        <h3>264. Ayat-ayat Kauniyah - Ayat tentang alam semesta</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 265 - Bahth al-Akhta' al-Lughawiyah -->
+    <div>
+        <h3>265. Bahth al-Akhta' al-Lughawiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 266 - Bahth al-Balaghah at-Tathbiqiyah -->
+    <div>
+        <h3>266. Bahth al-Balaghah at-Tathbiqiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 267 - Bahth al-Filulojia wa al-Makhtutat -->
+    <div>
+        <h3>267. Bahth al-Filulojia wa al-Makhtutat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 268 - Bahth al-Iktisab al-Lughawi -->
+    <div>
+        <h3>268. Bahth al-Iktisab al-Lughawi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 269 - Bahth al-Lahajat -->
+    <div>
+        <h3>269. Bahth al-Lahajat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 270 - Bahth al-Lisaniyat al-Ijtima'iyah al-'Arabiyah -->
+    <div>
+        <h3>270. Bahth al-Lisaniyat al-Ijtima'iyah al-'Arabiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 271 - Bahth al-Lisaniyat an-Nafsiyah al-'Arabiyah -->
+    <div>
+        <h3>271. Bahth al-Lisaniyat an-Nafsiyah al-'Arabiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 272 - Bahth al-Lughah al-'Arabiyah al-Hasibiyati -->
+    <div>
+        <h3>272. Bahth al-Lughah al-'Arabiyah al-Hasibiyati</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 273 - Bahth al-Lughah al-'Arabiyah wa at-Tiknulujiya -->
+    <div>
+        <h3>273. Bahth al-Lughah al-'Arabiyah wa at-Tiknulujiya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 274 - Bahth an-Nahw wa ad-Dalalah -->
+    <div>
+        <h3>274. Bahth an-Nahw wa ad-Dalalah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 275 - Bahth at-Tarjamah al-'Arabiyah al-Indunisiyah -->
+    <div>
+        <h3>275. Bahth at-Tarjamah al-'Arabiyah al-Indunisiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 276 - Bahth Tahlil al-Khitab -->
+    <div>
+        <h3>276. Bahth Tahlil al-Khitab</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 277 - Bahth Tadris al-Lughah al-'Arabiyah -->
+    <div>
+        <h3>277. Bahth Tadris al-Lughah al-'Arabiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 278 - Balaghah al-Qur'an -->
+    <div>
+        <h3>278. Balaghah al-Qur'an - Retorika dalam Al-Qur'an</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 279 - Bank dan Lembaga Keuangan Syariah -->
+    <div>
+        <h3>279. Bank dan Lembaga Keuangan Syariah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 280 - Bayan -->
+    <div>
+        <h3>280. Bayan - Penjelasan dalam retorika Arab</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 281 - Bidayatul Hidayah -->
+    <div>
+        <h3>281. Bidayatul Hidayah - Tasawuf praktis Imam Ghazali</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 282 - Birrul Walidain dan Hak/Kewajiban dalam Keluarga -->
+    <div>
+        <h3>282. Birrul Walidain dan Hak/Kewajiban dalam Keluarga - Berbakti kepada orang tua; hak dan kewajiban anak dan orang tua; etika dalam keluarga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 283 - Bulughul Maram -->
+    <div>
+        <h3>283. Bulughul Maram - Hadits hukum pilihan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 284 - Busana Muslim -->
+    <div>
+        <h3>284. Busana Muslim - Sejarah dan perkembangan; pakaian tradisional berbagai wilayah; mode Muslim kontemporer; prinsip menutup aurat dalam konteks modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 285 - Buyu' -->
+    <div>
+        <h3>285. Buyu' - Hukum Perdagangan Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 286 - Cinta Tanah Air, Bela Negara, dan Menghargai Jasa Pahlawan -->
+    <div>
+        <h3>286. Cinta Tanah Air, Bela Negara, dan Menghargai Jasa Pahlawan - Rasa cinta tanah air; bela negara dalam perspektif siswa; menghargai jasa pahlawan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 287 - Dasar-dasar Ibadah dalam Islam -->
+    <div>
+        <h3>287. Dasar-dasar Ibadah dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 288 - Demokrasi dalam Perspektif Islam -->
+    <div>
+        <h3>288. Demokrasi dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 289 - Dhomir Munfashil dan Muttashil -->
+    <div>
+        <h3>289. Dhomir Munfashil dan Muttashil - Kata ganti terpisah dan terhubung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 290 - Dialog antara Akidah dan Sains Modern -->
+    <div>
+        <h3>290. Dialog antara Akidah dan Sains Modern - Perspektif Islam tentang evolusi, kosmologi, neurosains; menanggapi materialisme ilmiah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 291 - Dialog Antaragama -->
+    <div>
+        <h3>291. Dialog Antaragama - Tujuan, etika, dan batasan dialog dari perspektif Islam; titik temu dan perbedaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 292 - Dinasti Abbasiyah -->
+    <div>
+        <h3>292. Dinasti Abbasiyah - Masa keemasan Islam; Bagdad sebagai pusat ilmu; kontribusi pada sains, filsafat, seni</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 293 - Dinasti Ayyubiyah dan Perang Salib -->
+    <div>
+        <h3>293. Dinasti Ayyubiyah dan Perang Salib - Salahuddin Al-Ayyubi; merebut kembali Yerusalem; interaksi Muslim-Kristen</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 294 - Dinasti Fatimiyah -->
+    <div>
+        <h3>294. Dinasti Fatimiyah - Syiah Ismailiyah di Mesir; pendirian Al-Azhar; kontribusi budaya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 295 - Dinasti Umayyah -->
+    <div>
+        <h3>295. Dinasti Umayyah - Pendirian oleh Muawiyah; pencapaian budaya dan arsitektur; penyebab keruntuhan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 296 - Dinasti-dinasti di Andalusia -->
+    <div>
+        <h3>296. Dinasti-dinasti di Andalusia - Umayyah di Spanyol; Cordoba sebagai pusat peradaban; Reconquista dan kejatuhan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 297 - Diyat -->
+    <div>
+        <h3>297. Diyat - Uang darah dalam hukum pidana Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 298 - Doa dan Dzikir -->
+    <div>
+        <h3>298. Doa dan Dzikir - Etika, waktu mustajab, doa yang dikabulkan; dzikir harian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 299 - Ekonomi Berbagi (Sharing Economy) dalam Perspektif Islam -->
+    <div>
+        <h3>299. Ekonomi Berbagi (Sharing Economy) dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 300 - Ekonomi Digital dalam Islam -->
+    <div>
+        <h3>300. Ekonomi Digital dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 301 - Ekonomi Islam -->
+    <div>
+        <h3>301. Ekonomi Islam - Prinsip, sejarah, dan aplikasi kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 302 - Ekspansi Islam di Masa Khulafaur Rasyidin -->
+    <div>
+        <h3>302. Ekspansi Islam di Masa Khulafaur Rasyidin - Perluasan ke Persia, Bizantium, Mesir, Afrika Utara; prinsip perang dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 303 - Empati, Simpati, dan Mengendalikan Emosi -->
+    <div>
+        <h3>303. Empati, Simpati, dan Mengendalikan Emosi - Mengembangkan empati dan simpati; mengendalikan emosi marah, iri, dendam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 304 - Enam Rukun Iman -->
+    <div>
+        <h3>304. Enam Rukun Iman - Pemahaman komprehensif tentang: Iman kepada Allah, Malaikat-Nya, Kitab-kitab-Nya, Rasul-rasul-Nya, Hari Akhir, dan Qada-Qadar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 305 - Era Digital dan Masyarakat Informasi dalam Perspektif Islam -->
+    <div>
+        <h3>305. Era Digital dan Masyarakat Informasi dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 306 - Etika Berkomunikasi Lisan, Tulisan, dan Digital -->
+    <div>
+        <h3>306. Etika Berkomunikasi Lisan, Tulisan, dan Digital - Etika komunikasi lisan dan tulisan; netiket; bijak dalam bermedia sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 307 - Etika Bisnis dan Tanggung Jawab Sosial dalam Islam -->
+    <div>
+        <h3>307. Etika Bisnis dan Tanggung Jawab Sosial dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 308 - Etika di Keluarga, Sekolah, dan Masyarakat -->
+    <div>
+        <h3>308. Etika di Keluarga, Sekolah, dan Masyarakat - Tata krama di rumah, sekolah, dan masyarakat; sopan santun dalam berbicara dan berpenampilan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 309 - Etika di Tempat Ibadah, Umum, dan Kendaraan -->
+    <div>
+        <h3>309. Etika di Tempat Ibadah, Umum, dan Kendaraan - Etika di tempat ibadah, tempat umum, dan kendaraan umum; etika berkunjung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 310 - Etika Ekonomi dan Bisnis -->
+    <div>
+        <h3>310. Etika Ekonomi dan Bisnis - Etika bisnis Islam; kejujuran dalam transaksi; prinsip ekonomi Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 311 - Etika Konsumsi, Rekreasi, dan Olahraga -->
+    <div>
+        <h3>311. Etika Konsumsi, Rekreasi, dan Olahraga - Etika konsumsi; rekreasi dan olahraga yang sehat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 312 - Etika Lingkungan dan Perlakuan terhadap Hewan -->
+    <div>
+        <h3>312. Etika Lingkungan dan Perlakuan terhadap Hewan - Menjaga kebersihan lingkungan; hidup sederhana; etika terhadap hewan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 313 - Etika Pendidikan dan Menghormati Guru -->
+    <div>
+        <h3>313. Etika Pendidikan dan Menghormati Guru - Etika dalam pendidikan; menghormati guru dan tenaga kependidikan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 314 - Etika Penelitian Sosial dalam Islam -->
+    <div>
+        <h3>314. Etika Penelitian Sosial dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 315 - Etika Politik dan Kepemimpinan -->
+    <div>
+        <h3>315. Etika Politik dan Kepemimpinan - Etika dalam politik; kepemimpinan yang adil dan bertanggung jawab</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 316 - Etika Profesi dalam Islam -->
+    <div>
+        <h3>316. Etika Profesi dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 317 - Etika Selama Bencana dan dalam Perbedaan Pendapat -->
+    <div>
+        <h3>317. Etika Selama Bencana dan dalam Perbedaan Pendapat - Etika selama bencana; etika dalam perbedaan pendapat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 318 - Etika Seni, Budaya, dan Dunia Digital -->
+    <div>
+        <h3>318. Etika Seni, Budaya, dan Dunia Digital - Etika dalam seni dan budaya; etika dunia digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 319 - Etika terhadap Non-Muslim dan dalam Ruang Publik -->
+    <div>
+        <h3>319. Etika terhadap Non-Muslim dan dalam Ruang Publik - Etika terhadap non-Muslim; etika di ruang publik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 320 - Faraid -->
+    <div>
+        <h3>320. Faraid - Ilmu waris Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 321 - Fathu Makkah -->
+    <div>
+        <h3>321. Fathu Makkah - Pembebasan Mekah; latar belakang, peristiwa, hikmah, dan pengampunan universal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 322 - Fathul Mu'in -->
+    <div>
+        <h3>322. Fathul Mu'in - Fikih tingkat lanjut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 323 - Fathul Qarib -->
+    <div>
+        <h3>323. Fathul Qarib - Fikih Syafi'i menengah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 324 - Fathul Wahab -->
+    <div>
+        <h3>324. Fathul Wahab - Syarah Minhaj (Syaikh al-Islam Zakariya)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 325 - Festival dan Perayaan dalam Islam -->
+    <div>
+        <h3>325. Festival dan Perayaan dalam Islam - Idul Fitri dan Idul Adha: makna dan tradisi; Maulid Nabi; Isra' Mi'raj; perayaan lokal yang diislamisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 326 - Fikih Ibadah -->
+    <div>
+        <h3>326. Fikih Ibadah - Hukum-hukum seputar ibadah mahdhah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 327 - Fikih Keluarga -->
+    <div>
+        <h3>327. Fikih Keluarga - Hukum pernikahan, perceraian, waris, dan wasiat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 328 - Fikih Kontemporer -->
+    <div>
+        <h3>328. Fikih Kontemporer - Isu-isu hukum Islam modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 329 - Fikih Muamalah -->
+    <div>
+        <h3>329. Fikih Muamalah - Hukum transaksi ekonomi dan bisnis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 330 - Fikih Pidana (Jinayat) -->
+    <div>
+        <h3>330. Fikih Pidana (Jinayat) - Kategori: Hudud, Qisas, Diyat, Ta'zir</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 331 - Film dan Sinema Islam -->
+    <div>
+        <h3>331. Film dan Sinema Islam - Film dengan tema Islam; sinema dari negara Muslim; pedoman konten Islami; film sebagai media dakwah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 332 - Filsafat Ilmu dalam Islam -->
+    <div>
+        <h3>332. Filsafat Ilmu dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 333 - Filsafat Ketuhanan dalam Islam -->
+    <div>
+        <h3>333. Filsafat Ketuhanan dalam Islam - Bukti rasional keberadaan Tuhan; tanggapan Islam terhadap ateisme dan agnostisisme; argumen kosmologis, teleologis, dan ontologis dalam pemikiran Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 334 - Filsafat Sejarah dalam Islam -->
+    <div>
+        <h3>334. Filsafat Sejarah dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 335 - Fiqh al-Hadits -->
+    <div>
+        <h3>335. Fiqh al-Hadits - Pemahaman hadits secara bahasa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 336 - Fiqh al-Muwazanat -->
+    <div>
+        <h3>336. Fiqh al-Muwazanat - Fikih prioritas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 337 - Fiqh al-Waqi' -->
+    <div>
+        <h3>337. Fiqh al-Waqi' - Fikih realitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 338 - Gerakan Modernisme Islam -->
+    <div>
+        <h3>338. Gerakan Modernisme Islam - Mencoba menyesuaikan Islam dengan modernitas; isu-isu seperti pendidikan wanita, interpretasi ulang hukum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 339 - Gerakan Sosial dan Aktivisme Digital dalam Perspektif Islam -->
+    <div>
+        <h3>339. Gerakan Sosial dan Aktivisme Digital dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 340 - Globalisasi dan Budaya Lokal dalam Perspektif Islam -->
+    <div>
+        <h3>340. Globalisasi dan Budaya Lokal dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 341 - Ghusl -->
+    <div>
+        <h3>341. Ghusl - Mandi wajib; jenis mandi wajib dan sunnah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 342 - Hadits Arba'in Nawawi -->
+    <div>
+        <h3>342. Hadits Arba'in Nawawi - 40 hadits pokok</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 343 - Hadits-hadits tentang Akhlak -->
+    <div>
+        <h3>343. Hadits-hadits tentang Akhlak - Kumpulan hadits yang mendorong akhlak mulia dan mencegah akhlak tercela</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 344 - Haji dan Umrah -->
+    <div>
+        <h3>344. Haji dan Umrah - Rukun, wajib, sunnah; signifikansi spiritual</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 345 - Haji Wada' -->
+    <div>
+        <h3>345. Haji Wada' - Khutbah terakhir; prinsip-prinsip yang disampaikan; signifikansi sebagai pesan akhir</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 346 - Hak Asasi Manusia dalam Perspektif Islam -->
+    <div>
+        <h3>346. Hak Asasi Manusia dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 347 - Hak dan Kewajiban Suami Istri -->
+    <div>
+        <h3>347. Hak dan Kewajiban Suami Istri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 348 - Hak Sesama Muslim dan Etika Pergaulan -->
+    <div>
+        <h3>348. Hak Sesama Muslim dan Etika Pergaulan - Enam hak sesama Muslim; etika bergaul dengan teman sebaya; menghargai hak orang lain</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 349 - Hak Waris Anak Angkat -->
+    <div>
+        <h3>349. Hak Waris Anak Angkat - Perspektif Islam tentang adopsi vs. perwalian; warisan melalui wasiat bukan hak waris otomatis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 350 - Hakikat Manusia dalam Islam -->
+    <div>
+        <h3>350. Hakikat Manusia dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 351 - Ham'u al-Hawami' -->
+    <div>
+        <h3>351. Ham'u al-Hawami' - Komentar atas Alfiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 352 - Hikayat dan Cerita Rakyat Islami -->
+    <div>
+        <h3>352. Hikayat dan Cerita Rakyat Islami</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 353 - Hikmah -->
+    <div>
+        <h3>353. Hikmah - Kebijaksanaan dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 354 - Hukum dan Keadilan dalam Islam -->
+    <div>
+        <h3>354. Hukum dan Keadilan dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 355 - Hukum Ketenagakerjaan dalam Islam -->
+    <div>
+        <h3>355. Hukum Ketenagakerjaan dalam Islam - Hak pekerja: upah adil, kondisi aman, pembayaran tepat waktu; kewajiban pengusaha; penyelesaian sengketa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 356 - Hukum Pidana Islam (Jinayat) -->
+    <div>
+        <h3>356. Hukum Pidana Islam (Jinayat) - Kategori: Hudud (hukuman tetap), Qisas (pembalasan), Diyat (uang darah), Ta'zir (hukuman diskresioner)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 357 - Hukum Waris Islam (Faraid) -->
+    <div>
+        <h3>357. Hukum Waris Islam (Faraid) - Ahli waris dan bagian tetap mereka; metode perhitungan; aturan pengecualian; aplikasi kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 358 - Hukuman Pencurian dan Perampokan -->
+    <div>
+        <h3>358. Hukuman Pencurian dan Perampokan - Syarat untuk menerapkan hukuman Hudud untuk pencurian; hukuman perampokan (Hirabah)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 359 - Huruf al-'Athaf wa Atsaruhu -->
+    <div>
+        <h3>359. Huruf al-'Athaf wa Atsaruhu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 360 - Huruf al-Jar wa Atsaruhu -->
+    <div>
+        <h3>360. Huruf al-Jar wa Atsaruhu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 361 - Huruf an-Nida wa Atsaruhu -->
+    <div>
+        <h3>361. Huruf an-Nida wa Atsaruhu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 362 - Huruf asy-Syarth -->
+    <div>
+        <h3>362. Huruf asy-Syarth</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 363 - Ibadah di Konteks Minoritas Muslim -->
+    <div>
+        <h3>363. Ibadah di Konteks Minoritas Muslim - Menentukan waktu shalat di garis lintang ekstrem; shalat Jumat tanpa pemerintah Muslim; tantangan dan solusi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 364 - Ibadah untuk Penyandang Disabilitas -->
+    <div>
+        <h3>364. Ibadah untuk Penyandang Disabilitas - Adaptasi untuk keterbatasan fisik; bahasa isyarat untuk Muslim tunarungu; disabilitas intelektual dan kewajiban agama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 365 - Ibu Kota Nusantara (IKN) dalam Perspektif Sejarah -->
+    <div>
+        <h3>365. Ibu Kota Nusantara (IKN) dalam Perspektif Sejarah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 366 - I'jaz al-Qur'an -->
+    <div>
+        <h3>366. I'jaz al-Qur'an - Kemukjizatan Al-Qur'an</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 367 - Ihya Ulumuddin (bab pilihan) -->
+    <div>
+        <h3>367. Ihya Ulumuddin (bab pilihan) - Tasawuf Imam Ghazali</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 368 - I'jaz al-Qur'an -->
+    <div>
+        <h3>368. I'jaz al-Qur'an - Kemukjizatan Al-Qur'an</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 369 - Ijtihad dan Taqlid -->
+    <div>
+        <h3>369. Ijtihad dan Taqlid</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 370 - Ikhlas -->
+    <div>
+        <h3>370. Ikhlas - Memurnikan niat hanya untuk Allah; bahaya pamer (Riya'); mempertahankan keikhlasan dalam kehidupan publik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 371 - Ikhtilaf an-Nahwiyyin fi al-I'rab -->
+    <div>
+        <h3>371. Ikhtilaf an-Nahwiyyin fi al-I'rab</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 372 - Ilmu Kalam -->
+    <div>
+        <h3>372. Ilmu Kalam - Teologi Islam; perkembangan historis dari debat awal hingga formulasi klasik; isu teologis utama dan metodologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 373 - Ilmu Pengetahuan dalam Peradaban Islam -->
+    <div>
+        <h3>373. Ilmu Pengetahuan dalam Peradaban Islam - Zaman keemasan (abad 8-13); kontribusi pada matematika, astronomi, kedokteran, kimia; transfer pengetahuan ke Eropa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 374 - Iman kepada Allah (Tauhid) -->
+    <div>
+        <h3>374. Iman kepada Allah (Tauhid) - Konsep monoteisme Islam; bukti dari Al-Qur'an dan Sunnah; implikasi percaya pada Ke-Esaan Allah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 375 - Iman kepada Hari Akhir -->
+    <div>
+        <h3>375. Iman kepada Hari Akhir - Konsep Akhirat; tanda-tanda besar dan kecil Kiamat; tahapan kehidupan setelah mati</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 376 - Iman kepada Kitab-kitab Suci -->
+    <div>
+        <h3>376. Iman kepada Kitab-kitab Suci - Kitab yang diwahyukan: Taurat kepada Musa, Zabur kepada Daud, Injil kepada Isa, dan Al-Qur'an kepada Muhammad; status Al-Qur'an sebagai wahyu terakhir dan terpelihara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 377 - Iman kepada Malaikat -->
+    <div>
+        <h3>377. Iman kepada Malaikat - Sifat dan karakteristik malaikat; nama dan tugas khusus malaikat utama (Jibril, Mikail, Israfil, Izrail, dll); pentingnya dalam kosmologi Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 378 - Iman kepada Qada dan Qadar -->
+    <div>
+        <h3>378. Iman kepada Qada dan Qadar - Memahami takdir dan kehendak bebas; hubungan antara Qadar (ketetapan Allah) dan usaha manusia (Ikhtiar); konsep Tawakkal (berserah kepada Allah)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 379 - Iman kepada Rasul dan Nabi -->
+    <div>
+        <h3>379. Iman kepada Rasul dan Nabi - Konsep kenabian (Nubuwwah); sifat dan tugas nabi; perbedaan antara Nabi dan Rasul</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 380 - Iman dan Amal Saleh -->
+    <div>
+        <h3>380. Iman dan Amal Saleh - Hubungan antara Iman sejati dan perbuatan baik; keterpisahan keyakinan dan praktik dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 381 - Iman dan Penjagaan Lingkungan -->
+    <div>
+        <h3>381. Iman dan Penjagaan Lingkungan - Konsep Khalifah (wakil) di bumi; etika lingkungan Islam; konservasi praktis sebagai ibadah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 382 - Iman dan Perspektif Kesehatan -->
+    <div>
+        <h3>382. Iman dan Perspektif Kesehatan - Pandangan holistik Islam tentang kesehatan; dimensi spiritual penyembuhan; etika medis dari perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 383 - Iman dan Prinsip Ekonomi -->
+    <div>
+        <h3>383. Iman dan Prinsip Ekonomi - Nilai ekonomi Islam: larangan Riba, penekanan pada perdagangan yang adil, menghindari pemborosan, kewajiban Zakat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 384 - Iman dan Prinsip Politik -->
+    <div>
+        <h3>384. Iman dan Prinsip Politik - Konsep Islam tentang kedaulatan, keadilan, musyawarah (Syura), dan akuntabilitas; partisipasi politik Muslim di negara modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 385 - Iman dalam Konteks Keluarga -->
+    <div>
+        <h3>385. Iman dalam Konteks Keluarga - Menanamkan akidah yang benar pada anak-anak; menciptakan lingkungan rumah yang berpusat pada iman; menjawab keraguan dan pertanyaan dari anggota keluarga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 386 - Iman dalam Lingkungan Sosial -->
+    <div>
+        <h3>386. Iman dalam Lingkungan Sosial - Mempertahankan identitas Islam di masyarakat plural; dakwah dengan hikmah; menghadapi tekanan teman sebaya dan konformitas sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 387 - Iman di Era Digital -->
+    <div>
+        <h3>387. Iman di Era Digital - Menavigasi ruang online sambil menjaga iman; menangani misinformasi tentang Islam; menggunakan teknologi untuk peningkatan iman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 388 - Inna wa Akhawatuha -->
+    <div>
+        <h3>388. Inna wa Akhawatuha</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 389 - Industri Kreatif Islam -->
+    <div>
+        <h3>389. Industri Kreatif Islam - Fesyen halal, kosmetik halal, media Islam, wisata halal; ekonomi kreatif berbasis nilai Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 390 - Integrasi Iman dan Sains -->
+    <div>
+        <h3>390. Integrasi Iman dan Sains - Perspektif Islam tentang penyelidikan ilmiah; dorongan Al-Qur'an untuk mempelajari alam; menanggapi konflik yang dirasakan antara agama dan sains</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 391 - Internalisasi Nilai-nilai Islam dalam Kehidupan Sehari-hari -->
+    <div>
+        <h3>391. Internalisasi Nilai-nilai Islam dalam Kehidupan Sehari-hari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 392 - I'rab al-Qur'an -->
+    <div>
+        <h3>392. I'rab al-Qur'an - Analisis gramatikal ayat Al-Qur'an</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 393 - I'rab al-Hadits -->
+    <div>
+        <h3>393. I'rab al-Hadits - Analisis gramatikal hadits</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 394 - I'rab asy-Syi'ir -->
+    <div>
+        <h3>394. I'rab asy-Syi'ir - Analisis gramatikal puisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 395 - I'rab an-Natsr -->
+    <div>
+        <h3>395. I'rab an-Natsr - Analisis gramatikal prosa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 396 - I'raj al-Ma'ani -->
+    <div>
+        <h3>396. I'raj al-Ma'ani - Analisis makna gramatikal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 397 - Isim al-Alat fi Awzan Mukhtalifah -->
+    <div>
+        <h3>397. Isim al-Alat fi Awzan Mukhtalifah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 398 - Isim al-Fa'il -->
+    <div>
+        <h3>398. Isim al-Fa'il - Pelaku perbuatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 399 - Isim al-Fa'il wa al-Maf'ul fi Awzan Mukhtalifah -->
+    <div>
+        <h3>399. Isim al-Fa'il wa al-Maf'ul fi Awzan Mukhtalifah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 400 - Isim al-Isyarah -->
+    <div>
+        <h3>400. Isim al-Isyarah - Kata tunjuk dekat dan jauh</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 401 - Isim al-Isyarah li al-Asya' al-Mujarradah -->
+    <div>
+        <h3>401. Isim al-Isyarah li al-Asya' al-Mujarradah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 402 - Isim al-Istifham -->
+    <div>
+        <h3>402. Isim al-Istifham - Kata tanya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 403 - Isim al-Maf'ul -->
+    <div>
+        <h3>403. Isim al-Maf'ul - Penderita perbuatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 404 - Isim al-Makan wa az-Zaman -->
+    <div>
+        <h3>404. Isim al-Makan wa az-Zaman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 405 - Isim al-Maushul -->
+    <div>
+        <h3>405. Isim al-Maushul - Kata sambung relatif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 406 - Isim al-Maushul al-Majazi -->
+    <div>
+        <h3>406. Isim al-Maushul al-Majazi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 407 - Isim al-Mubham -->
+    <div>
+        <h3>407. Isim al-Mubham</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 408 - Isim al-Marrah wa al-Hi'ah -->
+    <div>
+        <h3>408. Isim al-Marrah wa al-Hi'ah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 409 - Isim at-Tafdhil -->
+    <div>
+        <h3>409. Isim at-Tafdhil - Bentuk perbandingan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 410 - Isim at-Tafdhil wa al-Mubalaghah -->
+    <div>
+        <h3>410. Isim at-Tafdhil wa al-Mubalaghah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 411 - Isim az-Zaman wa al-Makan -->
+    <div>
+        <h3>411. Isim az-Zaman wa al-Makan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 412 - Isim as-Shifat fi Awzan Mukhtalifah -->
+    <div>
+        <h3>412. Isim as-Shifat fi Awzan Mukhtalifah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 413 - Isim Ghair Munsharif -->
+    <div>
+        <h3>413. Isim Ghair Munsharif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 414 - Islam dan Budaya Lokal -->
+    <div>
+        <h3>414. Islam dan Budaya Lokal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 415 - Islam dan Kearifan Lokal Nusantara -->
+    <div>
+        <h3>415. Islam dan Kearifan Lokal Nusantara - Nilai-nilai lokal yang sejalan dengan Islam; konsep seperti musyawarah, gotong royong, hormat pada alam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 416 - Islam dan Lingkungan Hidup -->
+    <div>
+        <h3>416. Islam dan Lingkungan Hidup</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 417 - Islam dan Politik di Indonesia -->
+    <div>
+        <h3>417. Islam dan Politik di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 418 - Islam dan Sains -->
+    <div>
+        <h3>418. Islam dan Sains - Integrasi dan dialog</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 419 - Islam dan Teknologi -->
+    <div>
+        <h3>419. Islam dan Teknologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 420 - Islam dan Toleransi Beragama -->
+    <div>
+        <h3>420. Islam dan Toleransi Beragama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 421 - Islam Kontemporer di Berbagai Negara -->
+    <div>
+        <h3>421. Islam Kontemporer di Berbagai Negara - Islam di dunia Arab, Asia Selatan, Asia Tenggara, Afrika, Barat; tantangan dan tren</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 422 - Isu Kontemporer dalam Ibadah -->
+    <div>
+        <h3>422. Isu Kontemporer dalam Ibadah - Shalat di pesawat/stasiun luar angkasa; menjamak shalat untuk jadwal kerja; jamaah virtual</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 423 - I'tikaf -->
+    <div>
+        <h3>423. I'tikaf - Definisi, jenis (Sunnah, wajib, mandub), syarat, aktivitas yang diizinkan selama I'tikaf</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 424 - I'tikaf -->
+    <div>
+        <h3>424. I'tikaf - Definisi, jenis (Sunnah, wajib, mandub), syarat, aktivitas yang diizinkan selama I'tikaf</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 425 - I'tizal -->
+    <div>
+        <h3>425. I'tizal - Sekte Mu'tazilah dan pemikirannya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 426 - Jam' at-Taktsir -->
+    <div>
+        <h3>426. Jam' at-Taktsir - 25 pola jamak tak beraturan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 427 - Jam' al-Muannats as-Salim -->
+    <div>
+        <h3>427. Jam' al-Muannats as-Salim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 428 - Jam' al-Mudzakkar as-Salim -->
+    <div>
+        <h3>428. Jam' al-Mudzakkar as-Salim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 429 - Jauharatut Tauhid -->
+    <div>
+        <h3>429. Jauharatut Tauhid - Akidah Asy'ariyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 430 - Jinayat -->
+    <div>
+        <h3>430. Jinayat - Hukum pidana Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 431 - Jumlah Mufidah -->
+    <div>
+        <h3>431. Jumlah Mufidah - Kalimat sempurna</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 432 - Kafalah -->
+    <div>
+        <h3>432. Kafalah - Penjaminan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 433 - Kana wa Akhawatuha -->
+    <div>
+        <h3>433. Kana wa Akhawatuha</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 434 - Kaligrafi Islam -->
+    <div>
+        <h3>434. Kaligrafi Islam - Sejarah dan perkembangan; gaya: Kufi, Naskh, Diwani, Thuluth; kaligrafi sebagai ekspresi spiritual</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 435 - Kasyifatus Saja -->
+    <div>
+        <h3>435. Kasyifatus Saja - Syarah Safinatun Naja</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 436 - Kebudayaan Islam di Era Digital -->
+    <div>
+        <h3>436. Kebudayaan Islam di Era Digital - Ekspresi budaya Islam online; seni digital; komunitas virtual Muslim; tantangan dan peluang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 437 - Kebudayaan Islam Global -->
+    <div>
+        <h3>437. Kebudayaan Islam Global - Interaksi budaya Muslim dengan budaya global; diaspora Muslim; Islam dalam budaya pop global</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 438 - Kebangkitan Islam Abad ke-20 -->
+    <div>
+        <h3>438. Kebangkitan Islam Abad ke-20 - Gerakan reformasi, modernisme, revivalisme; tokoh seperti Jamaluddin al-Afghani, Muhammad Abduh</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 439 - Kedudukan Bahasa Arab -->
+    <div>
+        <h3>439. Kedudukan Bahasa Arab - Bahasa Al-Qur'an, ilmu pengetahuan, diplomasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 440 - Kehidupan Sosial dalam Islam -->
+    <div>
+        <h3>440. Kehidupan Sosial dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 441 - Kejujuran dan Menepati Janji -->
+    <div>
+        <h3>441. Kejujuran dan Menepati Janji - Kejujuran dalam perkataan, tindakan, dan ujian; pentingnya menepati janji</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 442 - Kekeluargaan dalam Islam -->
+    <div>
+        <h3>442. Kekeluargaan dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 443 - Keluarga Berencana dalam Islam -->
+    <div>
+        <h3>443. Keluarga Berencana dalam Islam - Metode yang diizinkan (sementara vs. permanen); syarat; kebijakan pengendalian populasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 444 - Kemiskinan dan Pengentasannya dalam Islam -->
+    <div>
+        <h3>444. Kemiskinan dan Pengentasannya dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 445 - Kepemimpinan dalam Islam -->
+    <div>
+        <h3>445. Kepemimpinan dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 446 - Kerajaan-kerajaan Islam di Indonesia -->
+    <div>
+        <h3>446. Kerajaan-kerajaan Islam di Indonesia - Samudera Pasai: kerajaan Islam pertama; Demak: kerajaan Islam Jawa pertama; Mataram Islam: konsolidasi kekuasaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 447 - Kerukunan Antar Umat Beragama -->
+    <div>
+        <h3>447. Kerukunan Antar Umat Beragama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 448 - Kesantunan Berbahasa dalam Perspektif Islam -->
+    <div>
+        <h3>448. Kesantunan Berbahasa dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 449 - Keseimbangan Dunia dan Akhirat -->
+    <div>
+        <h3>449. Keseimbangan Dunia dan Akhirat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 450 - Kesenian Islam -->
+    <div>
+        <h3>450. Kesenian Islam - Wayang, kaligrafi, tembang, musik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 451 - Kesetaraan Gender dalam Islam -->
+    <div>
+        <h3>451. Kesetaraan Gender dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 452 - Keterampilan Abad 21 dalam Perspektif Islam -->
+    <div>
+        <h3>452. Keterampilan Abad 21 dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 453 - Kewarganegaraan dalam Islam -->
+    <div>
+        <h3>453. Kewarganegaraan dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 454 - Khalifah -->
+    <div>
+        <h3>454. Khalifah - Konsep kepemimpinan dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 455 - Khawarij -->
+    <div>
+        <h3>455. Khawarij - Kelompok ekstremis pertama; keyakinan dan dampak pada komunitas Muslim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 456 - Khitbah -->
+    <div>
+        <h3>456. Khitbah - Peminangan; tujuan, durasi, aturan interaksi antara calon mempelai; pembatalan peminangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 457 - Khulafaur Rasyidin -->
+    <div>
+        <h3>457. Khulafaur Rasyidin - Abu Bakar, Umar, Utsman, Ali; kepemimpinan dan pencapaian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 458 - Khusyu' dan Khudhu' -->
+    <div>
+        <h3>458. Khusyu' dan Khudhu' - Ketenangan dalam Ibadah; mencapai kehadiran hati dalam shalat; manifestasi dalam kehidupan sehari-hari di luar shalat ritual</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 459 - Khutbah Jumat -->
+    <div>
+        <h3>459. Khutbah Jumat - Syarat dan rukun khutbah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 460 - Kifayatul Akhyar -->
+    <div>
+        <h3>460. Kifayatul Akhyar - Fikih perbandingan dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 461 - Kitab Al-Jurumiyah -->
+    <div>
+        <h3>461. Kitab Al-Jurumiyah - Nahwu dasar (matan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 462 - Kitab Al-Maqshud -->
+    <div>
+        <h3>462. Kitab Al-Maqshud - Sharaf untuk pemula</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 463 - Kitab Amtsilatut Tashrifiyah -->
+    <div>
+        <h3>463. Kitab Amtsilatut Tashrifiyah - Sharaf dasar melalui contoh</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 464 - Kitab Imriti -->
+    <div>
+        <h3>464. Kitab Imriti - Nadzam Al-Jurumiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 465 - Kitab Safinatun Naja -->
+    <div>
+        <h3>465. Kitab Safinatun Naja - Fikih dasar (ibadah)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 466 - Kitab Sullamut Taufiq -->
+    <div>
+        <h3>466. Kitab Sullamut Taufiq - Akidah dan tasawuf dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 467 - Kitab Ta'lim Muta'allim -->
+    <div>
+        <h3>467. Kitab Ta'lim Muta'allim - Etika menuntut ilmu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 468 - Kitab Mukhtasar Jiddan -->
+    <div>
+        <h3>468. Kitab Mukhtasar Jiddan - Nahwu ringkas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 469 - Kitab Hadits Arba'in Nawawi -->
+    <div>
+        <h3>469. Kitab Hadits Arba'in Nawawi - 40 hadits pokok</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 470 - Kitab Riyadhus Shalihin -->
+    <div>
+        <h3>470. Kitab Riyadhus Shalihin - Bab-bab pilihan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 471 - Kitab Bulughul Maram -->
+    <div>
+        <h3>471. Kitab Bulughul Maram - Hadits hukum pilihan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 472 - Kitab Matan Ghayah wa Taqrib -->
+    <div>
+        <h3>472. Kitab Matan Ghayah wa Taqrib - Fikih ringkas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 473 - Kitab Bidayatul Hidayah -->
+    <div>
+        <h3>473. Kitab Bidayatul Hidayah - Tasawuf praktis Imam Ghazali</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 474 - Kitab Alfiyah Ibnu Malik (Lengkap) -->
+    <div>
+        <h3>474. Kitab Alfiyah Ibnu Malik (Lengkap) - Nahwu komprehensif (1000 bait)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 475 - Kitab Syarah Ibnu Aqil -->
+    <div>
+        <h3>475. Kitab Syarah Ibnu Aqil - Penjelasan Alfiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 476 - Kitab Qatrun Nada -->
+    <div>
+        <h3>476. Kitab Qatrun Nada - Nahwu menengah dengan contoh</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 477 - Kitab Syarah Qatrun Nada (Ibnu Hisyam) -->
+    <div>
+        <h3>477. Kitab Syarah Qatrun Nada (Ibnu Hisyam)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 478 - Kitab Kafrawi -->
+    <div>
+        <h3>478. Kitab Kafrawi - Sharaf menengah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 479 - Kitab Syarah Kafrawi -->
+    <div>
+        <h3>479. Kitab Syarah Kafrawi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 480 - Kitab Fathul Qarib -->
+    <div>
+        <h3>480. Kitab Fathul Qarib - Fikih Syafi'i menengah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 481 - Kitab Fathul Mu'in -->
+    <div>
+        <h3>481. Kitab Fathul Mu'in - Fikih tingkat lanjut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 482 - Kitab Kifayatul Akhyar -->
+    <div>
+        <h3>482. Kitab Kifayatul Akhyar - Fikih perbandingan dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 483 - Kitab Minhajut Thalibin (Imam Nawawi) -->
+    <div>
+        <h3>483. Kitab Minhajut Thalibin (Imam Nawawi) - Referensi fikih primer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 484 - Kitab Syarah Minhaj (Mahalli, Khatib) -->
+    <div>
+        <h3>484. Kitab Syarah Minhaj (Mahalli, Khatib)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 485 - Kitab Jauharatut Tauhid -->
+    <div>
+        <h3>485. Kitab Jauharatut Tauhid - Akidah Asy'ariyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 486 - Kitab Syarah Jauharah (al-Bajuri) -->
+    <div>
+        <h3>486. Kitab Syarah Jauharah (al-Bajuri)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 487 - Kitab Aqidah Thahawiyah dengan syarahnya -->
+    <div>
+        <h3>487. Kitab Aqidah Thahawiyah dengan syarahnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 488 - Kitab Ihya Ulumuddin (bab pilihan) -->
+    <div>
+        <h3>488. Kitab Ihya Ulumuddin (bab pilihan) - Tasawuf Imam Ghazali</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 489 - Kitab Arba'in plus syarah -->
+    <div>
+        <h3>489. Kitab Arba'in plus syarah - Hadits dengan penjelasan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 490 - Kitab Ushul Fiqh (al-Waraqat) -->
+    <div>
+        <h3>490. Kitab Ushul Fiqh (al-Waraqat) - Dasar-dasar ushul fikih</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 491 - Kitab Musthalah Hadits (Nukhbatul Fikr) -->
+    <div>
+        <h3>491. Kitab Musthalah Hadits (Nukhbatul Fikr) - Ilmu musthalah hadits</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 492 - Kitab Tafsir Jalalain (Juz 1-10) -->
+    <div>
+        <h3>492. Kitab Tafsir Jalalain (Juz 1-10) - Tafsir klasik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 493 - Kitab Sirah Nabawiyah (Ibn Hisyam) -->
+    <div>
+        <h3>493. Kitab Sirah Nabawiyah (Ibn Hisyam) - Sejarah Nabi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 494 - Kitab Syarah Alfiyah (al-Asymuni, al-Makudi) -->
+    <div>
+        <h3>494. Kitab Syarah Alfiyah (al-Asymuni, al-Makudi) - Penjelasan mendalam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 495 - Kitab Mughnil Labib (Ibnu Hisyam) -->
+    <div>
+        <h3>495. Kitab Mughnil Labib (Ibnu Hisyam) - Analisis nahwu tinggi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 496 - Kitab Ham'u al-Hawami' -->
+    <div>
+        <h3>496. Kitab Ham'u al-Hawami' - Komentar atas Alfiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 497 - Kitab Syarah Ibnu Malik ala Alfiyatih -->
+    <div>
+        <h3>497. Kitab Syarah Ibnu Malik ala Alfiyatih - Auto-syarah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 498 - Kitab Tashil al-Maqashid -->
+    <div>
+        <h3>498. Kitab Tashil al-Maqashid - Syarah Nazham Maqshud</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 499 - Kitab Fathul Wahab (Syaikh al-Islam Zakariya) -->
+    <div>
+        <h3>499. Kitab Fathul Wahab (Syaikh al-Islam Zakariya) - Syarah Minhaj</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 500 - Kitab Nihayatul Muhtaj (ar-Ramli) -->
+    <div>
+        <h3>500. Kitab Nihayatul Muhtaj (ar-Ramli) - Fikih tingkat tinggi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 501 - Kitab al-Umm (Imam Syafi'i) -->
+    <div>
+        <h3>501. Kitab al-Umm (Imam Syafi'i) - Referensi induk</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 502 - Kitab al-Majmu' (Imam Nawawi) -->
+    <div>
+        <h3>502. Kitab al-Majmu' (Imam Nawawi) - Ensiklopedia fikih</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 503 - Kitab Tafsir Ibnu Katsir (Juz Amma dan pilihan) -->
+    <div>
+        <h3>503. Kitab Tafsir Ibnu Katsir (Juz Amma dan pilihan) - Tafsir bil ma'tsur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 504 - Kitab Tafsir al-Baidhawi -->
+    <div>
+        <h3>504. Kitab Tafsir al-Baidhawi - Tafsir dengan pendekatan nahwu-balaghah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 505 - Kitab Mafatihul Ghaib (Fakhruddin ar-Razi) -->
+    <div>
+        <h3>505. Kitab Mafatihul Ghaib (Fakhruddin ar-Razi) - Tafsir filosofis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 506 - Kitab Shahih Bukhari-Muslim dengan syarah (Fathul Bari, Syarah Nawawi) -->
+    <div>
+        <h3>506. Kitab Shahih Bukhari-Muslim dengan syarah (Fathul Bari, Syarah Nawawi)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 507 - Kitab Sunan yang Empat (Abu Dawud, Tirmidzi, Nasa'i, Ibnu Majah) -->
+    <div>
+        <h3>507. Kitab Sunan yang Empat (Abu Dawud, Tirmidzi, Nasa'i, Ibnu Majah)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 508 - Kitab Ushul Fiqh (al-Mustashfa, al-Ihkam) -->
+    <div>
+        <h3>508. Kitab Ushul Fiqh (al-Mustashfa, al-Ihkam) - Ushul fikih tingkat tinggi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 509 - Kitab Ilmu Kalam (al-Mawaqif, al-Maqashid) -->
+    <div>
+        <h3>509. Kitab Ilmu Kalam (al-Mawaqif, al-Maqashid) - Teologi Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 510 - Kitab Balaghah (Jauharul Maknun, Talkhisul Miftah) -->
+    <div>
+        <h3>510. Kitab Balaghah (Jauharul Maknun, Talkhisul Miftah) - Ilmu balaghah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 511 - Kitab Manthiq (asy-Syamsiyah, as-Sullam) -->
+    <div>
+        <h3>511. Kitab Manthiq (asy-Syamsiyah, as-Sullam) - Logika Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 512 - Kitab Faraidh (Mukhtashar Khalil) -->
+    <div>
+        <h3>512. Kitab Faraidh (Mukhtashar Khalil) - Ilmu waris</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 513 - Kitab Tarikh Tasyri' -->
+    <div>
+        <h3>513. Kitab Tarikh Tasyri' - Sejarah perkembangan hukum Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 514 - Kolonialisme dan Islam di Indonesia -->
+    <div>
+        <h3>514. Kolonialisme dan Islam di Indonesia - Respon terhadap penjajahan Belanda; perang perlawanan (Diponegoro, Aceh); dampak pada institusi Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 515 - Komunikasi dan Media dalam Perspektif Islam -->
+    <div>
+        <h3>515. Komunikasi dan Media dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 516 - Konsep dan Pentingnya Aqidah -->
+    <div>
+        <h3>516. Konsep dan Pentingnya Aqidah - Definisi, hakikat, dan signifikansi akidah Islam dalam kehidupan Muslim; peran sebagai fondasi sistem kepercayaan Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 517 - Konsep Kebudayaan dalam Islam -->
+    <div>
+        <h3>517. Konsep Kebudayaan dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 518 - Konsep Ruang dan Interaksi Antarruang dalam Sejarah -->
+    <div>
+        <h3>518. Konsep Ruang dan Interaksi Antarruang dalam Sejarah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 519 - Konsep Waktu dalam Sejarah Islam -->
+    <div>
+        <h3>519. Konsep Waktu dalam Sejarah Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 520 - Konservasi Air dalam Bersuci -->
+    <div>
+        <h3>520. Konservasi Air dalam Bersuci - Penekanan Islam untuk tidak menyia-nyiakan air bahkan selama ibadah; teknik konservasi modern di area wudhu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 521 - Konstitusionalisme dalam Islam -->
+    <div>
+        <h3>521. Konstitusionalisme dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 522 - Kontrak Kemitraan -->
+    <div>
+        <h3>522. Kontrak Kemitraan - Mudarabah (bagi hasil); Musharakah (usaha patungan); jenis dan kondisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 523 - Kontribusi Muslim untuk Peradaban Dunia -->
+    <div>
+        <h3>523. Kontribusi Muslim untuk Peradaban Dunia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 524 - Koperasi Syariah -->
+    <div>
+        <h3>524. Koperasi Syariah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 525 - Korupsi dan Anti-Korupsi dalam Perspektif Islam -->
+    <div>
+        <h3>525. Korupsi dan Anti-Korupsi dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 526 - Kota dan Perkembangannya dalam Sejarah Islam -->
+    <div>
+        <h3>526. Kota dan Perkembangannya dalam Sejarah Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 527 - Kufur (Kekafiran) dan Nifaq (Kemunafikan) -->
+    <div>
+        <h3>527. Kufur (Kekafiran) dan Nifaq (Kemunafikan) - Definisi, jenis, dan contoh; bahaya spiritual dan dampak sosial; membedakan antara kufur besar dan kecil</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 528 - Kuliner Islam -->
+    <div>
+        <h3>528. Kuliner Islam - Makanan halal: aturan dan sertifikasi; masakan tradisional dari berbagai negara Muslim; tradisi makan selama Ramadan dan hari raya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 529 - Kurban dan Aqiqah -->
+    <div>
+        <h3>529. Kurban dan Aqiqah - Aturan hewan kurban; distribusi daging; Aqiqah untuk bayi baru lahir: waktu dan prosedur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 530 - Lafaz dan Makna -->
+    <div>
+        <h3>530. Lafaz dan Makna - Hubungan bentuk dan arti</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 531 - Lembaga Keuangan Syariah -->
+    <div>
+        <h3>531. Lembaga Keuangan Syariah - Bank syariah, asuransi syariah, pasar modal syariah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 532 - Lembaga Sosial dalam Islam -->
+    <div>
+        <h3>532. Lembaga Sosial dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 533 - Lingkungan Hidup dan Ekosistem dalam Perspektif Islam -->
+    <div>
+        <h3>533. Lingkungan Hidup dan Ekosistem dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 534 - Literasi Keuangan Syariah -->
+    <div>
+        <h3>534. Literasi Keuangan Syariah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 535 - Logika (Mantiq) dalam Tradisi Islam -->
+    <div>
+        <h3>535. Logika (Mantiq) dalam Tradisi Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 536 - Lughat al-Adab al-Mu'ashir -->
+    <div>
+        <h3>536. Lughat al-Adab al-Mu'ashir - Riwayah, qishshah qasirah, syi'ir</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 537 - Lughat al-I'lam -->
+    <div>
+        <h3>537. Lughat al-I'lam - Surat kabar, TV, radio</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 538 - Lughat al-Iqtishad wa al-A'mal al-Mu'ashirah -->
+    <div>
+        <h3>538. Lughat al-Iqtishad wa al-A'mal al-Mu'ashirah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 539 - Lughat al-Qanun wa as-Siyasah al-Mu'ashirah -->
+    <div>
+        <h3>539. Lughat al-Qanun wa as-Siyasah al-Mu'ashirah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 540 - Lughat al-'Ulum wa at-Tiknulujiya -->
+    <div>
+        <h3>540. Lughat al-'Ulum wa at-Tiknulujiya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 541 - Lughat at-Tiknulujiya wa al-Internet -->
+    <div>
+        <h3>541. Lughat at-Tiknulujiya wa al-Internet</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 542 - Lughat al-I'lan wa at-Taswiq -->
+    <div>
+        <h3>542. Lughat al-I'lan wa at-Taswiq</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 543 - Lughat al-Hadits an-Nabawi -->
+    <div>
+        <h3>543. Lughat al-Hadits an-Nabawi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 544 - Madkhal ila 'Ulum al-Hadits -->
+    <div>
+        <h3>544. Madkhal ila 'Ulum al-Hadits - Pengantar ilmu-ilmu hadits</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 545 - Maf'ul Mutlaq -->
+    <div>
+        <h3>545. Maf'ul Mutlaq - Keterangan absolut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 546 - Mahabbah (Cinta kepada Allah) -->
+    <div>
+        <h3>546. Mahabbah (Cinta kepada Allah) - Maqam spiritual tertinggi; tanda mencintai Allah; mengembangkan melalui ketaatan dan dzikir</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 547 - Mahar dan Nafkah -->
+    <div>
+        <h3>547. Mahar dan Nafkah - Mahar: jenis (segera/ditunda), jumlah, pengguguran; Nafkah: perumahan, makanan, pakaian untuk istri dan anak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 548 - Maharah al-Istima' -->
+    <div>
+        <h3>548. Maharah al-Istima' - Keterampilan menyimak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 549 - Maharah al-Kalam -->
+    <div>
+        <h3>549. Maharah al-Kalam - Keterampilan berbicara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 550 - Maharah al-Qira'ah -->
+    <div>
+        <h3>550. Maharah al-Qira'ah - Keterampilan membaca</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 551 - Maharah al-Kitabah -->
+    <div>
+        <h3>551. Maharah al-Kitabah - Keterampilan menulis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 552 - Majas dalam Bahasa Arab -->
+    <div>
+        <h3>552. Majas dalam Bahasa Arab</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 553 - Majaz -->
+    <div>
+        <h3>553. Majaz - Makna kiasan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 554 - Majmu' Syarh al-Muhadzdzab -->
+    <div>
+        <h3>554. Majmu' Syarh al-Muhadzdzab - Ensiklopedia fikih Imam Nawawi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 555 - Makanan Halal dan Thayyib -->
+    <div>
+        <h3>555. Makanan Halal dan Thayyib</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 556 - Malaikat dan Tugasnya -->
+    <div>
+        <h3>556. Malaikat dan Tugasnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 557 - Mantiq -->
+    <div>
+        <h3>557. Mantiq - Logika Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 558 - Manusia dan Sejarah dalam Perspektif Islam -->
+    <div>
+        <h3>558. Manusia dan Sejarah dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 559 - Manusia Purba dan Asal-usul Manusia dalam Perspektif Islam -->
+    <div>
+        <h3>559. Manusia Purba dan Asal-usul Manusia dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 560 - Maqamat al-Hariri -->
+    <div>
+        <h3>560. Maqamat al-Hariri - Karya sastra klasik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 561 - Maqashid al-Syariah -->
+    <div>
+        <h3>561. Maqashid al-Syariah - Tujuan-tujuan syariat Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 562 - Masa Iddah -->
+    <div>
+        <h3>562. Masa Iddah - Masa tunggu setelah perceraian; tujuan: memastikan kehamilan, penyesuaian emosional; durasi untuk status pernikahan berbeda</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 563 - Masa Depan Akidah Islam dalam Globalisasi -->
+    <div>
+        <h3>563. Masa Depan Akidah Islam dalam Globalisasi - Tren, tantangan, dan peluang untuk sistem kepercayaan Islam di dunia yang semakin terhubung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 564 - Masa Depan Studi Islam -->
+    <div>
+        <h3>564. Masa Depan Studi Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 565 - Masail Fiqhiyah -->
+    <div>
+        <h3>565. Masail Fiqhiyah - Masalah-masalah fikih kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 566 - Mashadir al-Tasyri' -->
+    <div>
+        <h3>566. Mashadir al-Tasyri' - Sumber-sumber hukum Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 567 - Masjid dalam Peradaban Islam -->
+    <div>
+        <h3>567. Masjid dalam Peradaban Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 568 - Mazhab Fikih -->
+    <div>
+        <h3>568. Mazhab Fikih - Hanafi, Maliki, Syafi'i, Hanbali; sejarah dan karakteristik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 569 - Mazhab Teologi Al-Asy'ari -->
+    <div>
+        <h3>569. Mazhab Teologi Al-Asy'ari - Kehidupan dan pemikiran Abu al-Hasan al-Asy'ari; rekonsiliasi akal dan wahyu; posisi teologis Sunni arus utama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 570 - Mazhab Teologi Al-Maturidi -->
+    <div>
+        <h3>570. Mazhab Teologi Al-Maturidi - Kontribusi Abu Mansur al-Maturidi; persamaan dan perbedaan dengan mazhab Asy'ari; pengaruh di Asia Tengah dan sekitarnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 571 - Mazhab Teologis Historis -->
+    <div>
+        <h3>571. Mazhab Teologis Historis - Mu'tazilah, Khawarij, Murji'ah, Qadariyyah, Jabariyyah; asal usul, keyakinan utama, dan kritik dari perspektif Sunni</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 572 - Media Islam -->
+    <div>
+        <h3>572. Media Islam - Surat kabar, radio, televisi Islam; perkembangan dari masa ke masa; peran dalam pendidikan dan dakwah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 573 - Meditasi, Dzikir, Doa, dan Hikmah dalam Kehidupan -->
+    <div>
+        <h3>573. Meditasi, Dzikir, Doa, dan Hikmah dalam Kehidupan - Meditasi dalam Islam; dzikir dan wirid; doa dan munajat; mencapai hikmah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 574 - Menghafal Hadits Pilihan -->
+    <div>
+        <h3>574. Menghafal Hadits Pilihan - Menghafal hadits-hadits pendek yang populer dan penting untuk diamalkan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 575 - Menghormati Simbol-simbol Negara dan Budi Pekerti dalam Aktivitas Seni/Budaya -->
+    <div>
+        <h3>575. Menghormati Simbol-simbol Negara dan Budi Pekerti dalam Aktivitas Seni/Budaya - Menghormati simbol negara; budi pekerti dalam seni dan budaya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 576 - Menjaga Persatuan, Keamanan, dan Ketertiban -->
+    <div>
+        <h3>576. Menjaga Persatuan, Keamanan, dan Ketertiban - Menjaga persatuan dan kesatuan; menghindari perpecahan; menjaga keamanan dan ketertiban</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 577 - Menopause dan Perubahan Hormonal dalam Perspektif Islam -->
+    <div>
+        <h3>577. Menopause dan Perubahan Hormonal dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 578 - Mental Health dalam Perspektif Islam -->
+    <div>
+        <h3>578. Mental Health dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 579 - Metode Menghafal dan Memahami Al-Qur'an -->
+    <div>
+        <h3>579. Metode Menghafal dan Memahami Al-Qur'an - Teknik menghafal (tahfiz); memahami tafsir; adab membaca Al-Qur'an</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 580 - Metodologi Kritik Hadits -->
+    <div>
+        <h3>580. Metodologi Kritik Hadits - Cara para ulama menilai keshahihan hadits; aplikasi dalam menanggapi hadits palsu yang beredar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 581 - Metodologi Penelitian dalam Studi Islam -->
+    <div>
+        <h3>581. Metodologi Penelitian dalam Studi Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 582 - Mihnat al-Bahith al-Lughawi -->
+    <div>
+        <h3>582. Mihnat al-Bahith al-Lughawi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 583 - Mihnat al-Muharrir wa al-Muraji' -->
+    <div>
+        <h3>583. Mihnat al-Muharrir wa al-Muraji'</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 584 - Mihnat al-Mustashar al-Lughawi -->
+    <div>
+        <h3>584. Mihnat al-Mustashar al-Lughawi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 585 - Mihnat al-Mutarjim al-'Arabi al-Indunisi -->
+    <div>
+        <h3>585. Mihnat al-Mutarjim al-'Arabi al-Indunisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 586 - Mihnat al-Mufawwidh al-Lughawi -->
+    <div>
+        <h3>586. Mihnat al-Mufawwidh al-Lughawi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 587 - Mihnat Mu'allim al-Lughah al-'Arabiyah -->
+    <div>
+        <h3>587. Mihnat Mu'allim al-Lughah al-'Arabiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 588 - Mihnat Katib al-Muhtawa al-'Arabi -->
+    <div>
+        <h3>588. Mihnat Katib al-Muhtawa al-'Arabi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 589 - Minhajut Thalibin -->
+    <div>
+        <h3>589. Minhajut Thalibin - Fikih madzhab Syafi'i</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 590 - Minoritas dan Perlindungannya dalam Islam -->
+    <div>
+        <h3>590. Minoritas dan Perlindungannya dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 591 - Modernisasi dan Westernisasi dalam Perspektif Islam -->
+    <div>
+        <h3>591. Modernisasi dan Westernisasi dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 592 - Mughnil Labib (Ibnu Hisyam) -->
+    <div>
+        <h3>592. Mughnil Labib (Ibnu Hisyam) - Analisis nahwu tingkat tinggi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 593 - Muhkam dan Mutasyabih -->
+    <div>
+        <h3>593. Muhkam dan Mutasyabih - Ayat yang jelas maknanya dan ayat yang samar; sikap Muslim terhadap ayat mutasyabih</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 594 - Muhkam dan Mutasyabih dalam Al-Qur'an -->
+    <div>
+        <h3>594. Muhkam dan Mutasyabih dalam Al-Qur'an</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 595 - Muhammadiyah -->
+    <div>
+        <h3>595. Muhammadiyah - Gerakan reformis-modernis di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 596 - Mujahadah dan Riyadhah -->
+    <div>
+        <h3>596. Mujahadah dan Riyadhah - Perjuangan dan Disiplin Spiritual; perjuangan melawan hawa nafsu; latihan spiritual teratur; metode dan teknik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 597 - Mukjizat Nabi Muhammad SAW -->
+    <div>
+        <h3>597. Mukjizat Nabi Muhammad SAW - Al-Qur'an sebagai mukjizat terbesar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 598 - Munafiqun -->
+    <div>
+        <h3>598. Munafiqun - Orang-orang munafik dalam Al-Qur'an</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 599 - Munasabah al-Ayat -->
+    <div>
+        <h3>599. Munasabah al-Ayat - Keterkaitan antar ayat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 600 - Munazharah -->
+    <div>
+        <h3>600. Munazharah - Debat dalam tradisi Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 601 - Murabahah -->
+    <div>
+        <h3>601. Murabahah - Jual beli dengan margin keuntungan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 602 - Muraqabah -->
+    <div>
+        <h3>602. Muraqabah - Kesadaran akan Pengawasan Ilahi; merasa selalu diawasi Allah; efeknya pada pemurnian perilaku</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 603 - Murji'ah -->
+    <div>
+        <h3>603. Murji'ah - Sekte teologis dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 604 - Mushthalah al-Hadits -->
+    <div>
+        <h3>604. Mushthalah al-Hadits - Ilmu terminologi hadits</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 605 - Musnad Ahmad -->
+    <div>
+        <h3>605. Musnad Ahmad - Kumpulan hadits Imam Ahmad</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 606 - Mustaqbal al-'Arabiyah al-Mu'ashirah -->
+    <div>
+        <h3>606. Mustaqbal al-'Arabiyah al-Mu'ashirah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 607 - Mustaqbal al-Lahajat al-'Arabiyah -->
+    <div>
+        <h3>607. Mustaqbal al-Lahajat al-'Arabiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 608 - Musyawarah dan Demokrasi dalam Islam -->
+    <div>
+        <h3>608. Musyawarah dan Demokrasi dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 609 - Mu'tazilah -->
+    <div>
+        <h3>609. Mu'tazilah - Sekte rasionalis dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 610 - Muzara'ah -->
+    <div>
+        <h3>610. Muzara'ah - Bagi hasil pertanian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 611 - Nadzam Alfiyah Ibnu Malik -->
+    <div>
+        <h3>611. Nadzam Alfiyah Ibnu Malik - Pengenalan (bait 1-100)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 612 - Na'ib al-Fa'il -->
+    <div>
+        <h3>612. Na'ib al-Fa'il - Pengganti pelaku</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 613 - Nahw al-Qur'an -->
+    <div>
+        <h3>613. Nahw al-Qur'an - Struktur kalimat khusus dalam Al-Qur'an</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 614 - Nasikh dan Mansukh -->
+    <div>
+        <h3>614. Nasikh dan Mansukh - Ayat yang menghapus hukum dan ayat yang dihapus; jenis-jenis nasakh; contoh dalam Al-Qur'an</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 615 - Nazar dan Sumpah -->
+    <div>
+        <h3>615. Nazar dan Sumpah - Syarat sah, jenis, kafarat melanggar sumpah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 616 - Nahwu dan Sharaf -->
+    <div>
+        <h3>616. Nahwu dan Sharaf - Pengertian dan ruang lingkup</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 617 - Nahdlatul Ulama (NU) -->
+    <div>
+        <h3>617. Nahdlatul Ulama (NU) - Organisasi tradisionalis di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 618 - Naskh -->
+    <div>
+        <h3>618. Naskh - Penghapusan hukum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 619 - Negosiasi dalam Islam -->
+    <div>
+        <h3>619. Negosiasi dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 620 - Nihayatul Muhtaj -->
+    <div>
+        <h3>620. Nihayatul Muhtaj - Fikih tingkat tinggi (ar-Ramli)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 621 - Nikah -->
+    <div>
+        <h3>621. Nikah - Pernikahan dalam Islam; tujuan: ketenangan, keturunan, kesucian; syarat: izin, saksi, mahar; pernikahan yang dilarang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 622 - Nilai-nilai Islam dalam Kehidupan Modern -->
+    <div>
+        <h3>622. Nilai-nilai Islam dalam Kehidupan Modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 623 - Nushus al-Turats -->
+    <div>
+        <h3>623. Nushus al-Turats - Teks-teks warisan Islam klasik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 624 - Organisasi Islam di Indonesia -->
+    <div>
+        <h3>624. Organisasi Islam di Indonesia - Muhammadiyah, NU, Persis, Al Irsyad, dll.</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 625 - Orientalisme dan Kajian Islam -->
+    <div>
+        <h3>625. Orientalisme dan Kajian Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 626 - Otoritas Keagamaan dalam Islam -->
+    <div>
+        <h3>626. Otoritas Keagamaan dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 627 - Pasar Modal Syariah -->
+    <div>
+        <h3>627. Pasar Modal Syariah - Penyaringan saham sesuai Syariah; indeks syariah; kriteria investasi etis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 628 - Pasar dalam Sejarah Islam -->
+    <div>
+        <h3>628. Pasar dalam Sejarah Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 629 - Pedofilia dan Perlindungan Anak dalam Islam -->
+    <div>
+        <h3>629. Pedofilia dan Perlindungan Anak dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 630 - Pelestarian Lingkungan dalam Islam -->
+    <div>
+        <h3>630. Pelestarian Lingkungan dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 631 - Pembukuan Al-Qur'an -->
+    <div>
+        <h3>631. Pembukuan Al-Qur'an - Proses di bawah Abu Bakar dan Utsman; kompilasi menjadi Mushaf Utsmani</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 632 - Pembunuhan Ali bin Abi Thalib -->
+    <div>
+        <h3>632. Pembunuhan Ali bin Abi Thalib - Peristiwa wafatnya Ali bin Abi Thalib</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 633 - Pembunuhan Utsman bin Affan -->
+    <div>
+        <h3>633. Pembunuhan Utsman bin Affan - Sebab, peristiwa, akibat; pelajaran tentang fitnah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 634 - Pemikiran Ekonomi Islam -->
+    <div>
+        <h3>634. Pemikiran Ekonomi Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 635 - Pemikiran Filsafat Islam -->
+    <div>
+        <h3>635. Pemikiran Filsafat Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 636 - Pemikiran Hukum Islam (Ushul Fiqh) -->
+    <div>
+        <h3>636. Pemikiran Hukum Islam (Ushul Fiqh)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 637 - Pemikiran Politik Islam -->
+    <div>
+        <h3>637. Pemikiran Politik Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 638 - Pemikiran Teologis Kontemporer -->
+    <div>
+        <h3>638. Pemikiran Teologis Kontemporer - Pemikir Muslim modern: Muhammad Abduh, Rashid Rida, Fazlur Rahman; tantangan teologis baru dan respons</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 639 - Pemikiran dan Peradaban Islam -->
+    <div>
+        <h3>639. Pemikiran dan Peradaban Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 640 - Pemuda dan Perubahan Sosial dalam Perspektif Islam -->
+    <div>
+        <h3>640. Pemuda dan Perubahan Sosial dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 641 - Pendidikan Agama Islam di Sekolah -->
+    <div>
+        <h3>641. Pendidikan Agama Islam di Sekolah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 642 - Pendidikan Berbasis Iman -->
+    <div>
+        <h3>642. Pendidikan Berbasis Iman - Mengintegrasikan pandangan dunia Islam ke semua mata pelajaran; mengembangkan paradigma tauhid dalam pembelajaran; filsafat pendidikan Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 643 - Pendidikan Karakter dalam Islam -->
+    <div>
+        <h3>643. Pendidikan Karakter dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 644 - Pendidikan Multikultural dalam Perspektif Islam -->
+    <div>
+        <h3>644. Pendidikan Multikultural dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 645 - Pendidikan untuk Pembangunan Berkelanjutan dalam Islam -->
+    <div>
+        <h3>645. Pendidikan untuk Pembangunan Berkelanjutan dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 646 - Penelitian dalam Studi Akidah -->
+    <div>
+        <h3>646. Penelitian dalam Studi Akidah - Metodologi akademik; isu kontemporer yang memerlukan penelitian teologis; pendekatan interdisipliner</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 647 - Pengantar Ilmu Tafsir -->
+    <div>
+        <h3>647. Pengantar Ilmu Tafsir</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 648 - Pengantar Ilmu Hadits -->
+    <div>
+        <h3>648. Pengantar Ilmu Hadits</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 649 - Pengantar Ilmu Fikih -->
+    <div>
+        <h3>649. Pengantar Ilmu Fikih</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 650 - Pengantar Ilmu Tasawuf -->
+    <div>
+        <h3>650. Pengantar Ilmu Tasawuf</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 651 - Pengantar Studi Islam -->
+    <div>
+        <h3>651. Pengantar Studi Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 652 - Pengembangan Diri secara Positif dan Menjaga Kesehatan Jasmani/Rohani -->
+    <div>
+        <h3>652. Pengembangan Diri secara Positif dan Menjaga Kesehatan Jasmani/Rohani - Pengembangan diri positif; menjaga kesehatan jasmani dan rohani</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 653 - Pengertian Nahwu dan Sharaf -->
+    <div>
+        <h3>653. Pengertian Nahwu dan Sharaf</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 654 - Pengertian Sejarah dalam Islam -->
+    <div>
+        <h3>654. Pengertian Sejarah dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 655 - Penghapusan Budak dalam Islam -->
+    <div>
+        <h3>655. Penghapusan Budak dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 656 - Penyembelihan Islam -->
+    <div>
+        <h3>656. Penyembelihan Islam - Syarat halal: Tasmiyah, alat tajam, memotong tenggorokan/tenggorokan/kerongkongan; kontroversi stunning</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 657 - Penyusuan (Radha'ah) -->
+    <div>
+        <h3>657. Penyusuan (Radha'ah) - Aturan yang menciptakan kekerabatan susuan (Rada'); implikasi untuk larangan pernikahan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 658 - Peradaban Islam -->
+    <div>
+        <h3>658. Peradaban Islam - Sejarah, perkembangan, dan kontribusi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 659 - Peradaban Islam dan Kontribusi pada Dunia -->
+    <div>
+        <h3>659. Peradaban Islam dan Kontribusi pada Dunia - Warisan dalam arsitektur, sastra, filsafat, pemerintahan, ekonomi; pengakuan Barat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 660 - Peradaban Islam di Andalusia -->
+    <div>
+        <h3>660. Peradaban Islam di Andalusia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 661 - Perang Jamal dan Perang Shiffin -->
+    <div>
+        <h3>661. Perang Jamal dan Perang Shiffin - Konflik internal; penyebab, pihak yang terlibat, hasil; pelajaran tentang persatuan dan perselisihan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 662 - Perang Riddah -->
+    <div>
+        <h3>662. Perang Riddah - Pemberontakan suku setelah wafat Nabi; penanganan Abu Bakar; signifikansi untuk mempertahankan kesatuan Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 663 - Perang Salib dan Dampaknya pada Dunia Islam -->
+    <div>
+        <h3>663. Perang Salib dan Dampaknya pada Dunia Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 664 - Perang dalam Islam -->
+    <div>
+        <h3>664. Perang dalam Islam - Etika dan aturan perang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 665 - Perawi Hadits dan Biografinya -->
+    <div>
+        <h3>665. Perawi Hadits dan Biografinya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 666 - Perbankan Syariah -->
+    <div>
+        <h3>666. Perbankan Syariah - Prinsip, akad, produk; sejarah, DSN-MUI</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 667 - Perceraian (Talak) dan Rujuk -->
+    <div>
+        <h3>667. Perceraian (Talak) dan Rujuk - Jenis: Talak Raj'i (dapat ditarik kembali), Talak Ba'in (tidak dapat ditarik kembali); syarat; prosedur; metode rekonsiliasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 668 - Perdagangan dalam Islam -->
+    <div>
+        <h3>668. Perdagangan dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 669 - Perempuan dan Pemberdayaan dalam Islam -->
+    <div>
+        <h3>669. Perempuan dan Pemberdayaan dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 670 - Perempuan dalam Sejarah Islam -->
+    <div>
+        <h3>670. Perempuan dalam Sejarah Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 671 - Peristiwa Saqifah Bani Sa'idah -->
+    <div>
+        <h3>671. Peristiwa Saqifah Bani Sa'idah - Pemilihan Abu Bakar; debat antara Muhajirin dan Anshar; model musyawarah Islam awal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 672 - Perkembangan Islam di Nusantara -->
+    <div>
+        <h3>672. Perkembangan Islam di Nusantara - Teori masuknya Islam; jalur perdagangan; proses Islamisasi damai</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 673 - Perkembangan Islam di Berbagai Kawasan Dunia -->
+    <div>
+        <h3>673. Perkembangan Islam di Berbagai Kawasan Dunia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 674 - Perkembangan Peradaban Islam di Indonesia -->
+    <div>
+        <h3>674. Perkembangan Peradaban Islam di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 675 - Perkembangan Peradaban Islam di Dunia -->
+    <div>
+        <h3>675. Perkembangan Peradaban Islam di Dunia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 676 - Perkembangan Terkini Studi Islam -->
+    <div>
+        <h3>676. Perkembangan Terkini Studi Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 677 - Perpajakan dalam Islam -->
+    <div>
+        <h3>677. Perpajakan dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 678 - Pers dan Media dalam Sejarah Islam -->
+    <div>
+        <h3>678. Pers dan Media dalam Sejarah Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 679 - Persatuan dan Kesatuan Umat Islam -->
+    <div>
+        <h3>679. Persatuan dan Kesatuan Umat Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 680 - Pesantren dan Madrasah -->
+    <div>
+        <h3>680. Pesantren dan Madrasah - Sejarah pendidikan Islam di Indonesia; peran pesantren dalam melestarikan ilmu; perkembangan modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 681 - Politik Islam di Indonesia -->
+    <div>
+        <h3>681. Politik Islam di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 682 - Politik Luar Negeri Indonesia Bebas Aktif dalam Perspektif Islam -->
+    <div>
+        <h3>682. Politik Luar Negeri Indonesia Bebas Aktif dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 683 - Politik dan Kekuasaan dalam Sejarah Islam -->
+    <div>
+        <h3>683. Politik dan Kekuasaan dalam Sejarah Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 684 - Pola Hidup Sederhana dan Tidak Boros -->
+    <div>
+        <h3>684. Pola Hidup Sederhana dan Tidak Boros</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 685 - Poligami dalam Islam -->
+    <div>
+        <h3>685. Poligami dalam Islam - Syarat dan batasan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 686 - Problem Kontemporer dalam Penafsiran -->
+    <div>
+        <h3>686. Problem Kontemporer dalam Penafsiran - Tantangan menafsirkan Al-Qur'an di era modern; ekstremisme tekstual vs liberalisme berlebihan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 687 - Profil Pelajar Pancasila dalam Perspektif Islam -->
+    <div>
+        <h3>687. Profil Pelajar Pancasila dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 688 - Proklamasi Kemerdekaan 17 Agustus 1945 dalam Perspektif Sejarah Islam Indonesia -->
+    <div>
+        <h3>688. Proklamasi Kemerdekaan 17 Agustus 1945 dalam Perspektif Sejarah Islam Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 689 - Puasa Ramadhan -->
+    <div>
+        <h3>689. Puasa Ramadhan - Syarat, rukun, pembatal, pengecualian; amalan sunnah; mengqada puasa yang terlewat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 690 - Puasa Sunnah -->
+    <div>
+        <h3>690. Puasa Sunnah - Puasa Senin-Kamis; Arafah; Asyura; enam hari Syawal; hari putih (13, 14, 15 bulan hijriah)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 691 - Qadha dan Qadar -->
+    <div>
+        <h3>691. Qadha dan Qadar - Takdir dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 692 - Qamus al-Mu'ashir -->
+    <div>
+        <h3>692. Qamus al-Mu'ashir - Penyusunan dan penggunaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 693 - Qashash al-Qur'an -->
+    <div>
+        <h3>693. Qashash al-Qur'an - Kisah-kisah dalam Al-Qur'an</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 694 - Qatrun Nada -->
+    <div>
+        <h3>694. Qatrun Nada - Nahwu menengah dengan contoh</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 695 - Qira'at Sab'ah -->
+    <div>
+        <h3>695. Qira'at Sab'ah - Tujuh bacaan yang valid; perbedaan bacaan dan sejarah periwayatannya; Qira'at Hafsh dan Warsy yang populer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 696 - Qisas -->
+    <div>
+        <h3>696. Qisas - Hukum pembalasan dalam pidana Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 697 - Qishash -->
+    <div>
+        <h3>697. Qishash - Hukum pembalasan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 698 - Radikalisme dan Deradikalisasi dalam Perspektif Islam -->
+    <div>
+        <h3>698. Radikalisme dan Deradikalisasi dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 699 - Rahn -->
+    <div>
+        <h3>699. Rahn - Gadai dalam hukum Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 700 - Rasa Syukur dan Nikmat Allah -->
+    <div>
+        <h3>700. Rasa Syukur dan Nikmat Allah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 701 - Rasul dan Nabi dalam Islam -->
+    <div>
+        <h3>701. Rasul dan Nabi dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 702 - Rekonsiliasi dan Resolusi Konflik dalam Islam -->
+    <div>
+        <h3>702. Rekonsiliasi dan Resolusi Konflik dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 703 - Relasi Agama dan Negara dalam Islam -->
+    <div>
+        <h3>703. Relasi Agama dan Negara dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 704 - Relasi Muslim dan Non-Muslim -->
+    <div>
+        <h3>704. Relasi Muslim dan Non-Muslim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 705 - Relasi Sosial dalam Islam -->
+    <div>
+        <h3>705. Relasi Sosial dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 706 - Remaja dan Problematikanya dalam Perspektif Islam -->
+    <div>
+        <h3>706. Remaja dan Problematikanya dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 707 - Renaisans dan Pengaruhnya pada Dunia Islam -->
+    <div>
+        <h3>707. Renaisans dan Pengaruhnya pada Dunia Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 708 - Resolusi Konflik dalam Islam -->
+    <div>
+        <h3>708. Resolusi Konflik dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 709 - Riba dan Larangannya -->
+    <div>
+        <h3>709. Riba dan Larangannya - Definisi Riba al-Nasi'ah (tangguhan) dan Riba al-Fadl (kelebihan); larangan Al-Qur'an; implikasi ekonomi modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 710 - Riddah (Murtad) -->
+    <div>
+        <h3>710. Riddah (Murtad) - Definisi, kondisi, dan perspektif hukum Islam; diskusi modern tentang kebebasan beragama dan hukum murtad</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 711 - Ridha (Menerima Ketetapan Ilahi) -->
+    <div>
+        <h3>711. Ridha (Menerima Ketetapan Ilahi) - Menerima keputusan Allah dengan damai; tidak boleh disamakan dengan pasif terhadap ketidakadilan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 712 - Riyadhus Shalihin -->
+    <div>
+        <h3>712. Riyadhus Shalihin - Kitab hadits tentang akhlak dan adab</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 713 - Ruang dan Waktu dalam Sejarah Islam -->
+    <div>
+        <h3>713. Ruang dan Waktu dalam Sejarah Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 714 - Rukun Iman -->
+    <div>
+        <h3>714. Rukun Iman - Enam pilar keimanan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 715 - Rukun Islam -->
+    <div>
+        <h3>715. Rukun Islam - Lima pilar Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 716 - Sabar -->
+    <div>
+        <h3>716. Sabar - Jenis: sabar dalam ketaatan, sabar dalam menghindari dosa, sabar dalam cobaan; mengembangkan kesabaran melalui latihan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 717 - Safinatun Naja -->
+    <div>
+        <h3>717. Safinatun Naja - Fikih dasar (ibadah)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 718 - Saqifah -->
+    <div>
+        <h3>718. Saqifah - Peristiwa penting dalam sejarah Islam awal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 719 - Sejarah dan Kebudayaan Islam -->
+    <div>
+        <h3>719. Sejarah dan Kebudayaan Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 720 - Sejarah dan Perkembangan Bahasa Arab -->
+    <div>
+        <h3>720. Sejarah dan Perkembangan Bahasa Arab - Asal-usul, penyebaran, dialek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 721 - Sejarah Hidup Nabi Muhammad SAW -->
+    <div>
+        <h3>721. Sejarah Hidup Nabi Muhammad SAW - Kelahiran, kerasulan, hijrah; periode Mekah dan Madinah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 722 - Sejarah Ilmu Pengetahuan dalam Islam -->
+    <div>
+        <h3>722. Sejarah Ilmu Pengetahuan dalam Islam - Zaman keemasan (abad 8-13); kontribusi pada matematika, astronomi, kedokteran, kimia; transfer pengetahuan ke Eropa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 723 - Sejarah Islam di Indonesia -->
+    <div>
+        <h3>723. Sejarah Islam di Indonesia - Masuknya Islam, kerajaan-kerajaan Islam, Wali Songo</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 724 - Sejarah Islam Klasik -->
+    <div>
+        <h3>724. Sejarah Islam Klasik - Khulafaur Rasyidin, Dinasti Umayyah, Abbasiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 725 - Sejarah Islam Modern -->
+    <div>
+        <h3>725. Sejarah Islam Modern - Kebangkitan Islam, gerakan reformasi, Islam kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 726 - Sejarah Islam Nusantara -->
+    <div>
+        <h3>726. Sejarah Islam Nusantara - Wali Songo, kerajaan-kerajaan Islam, pesantren</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 727 - Sejarah Kebudayaan Islam -->
+    <div>
+        <h3>727. Sejarah Kebudayaan Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 728 - Sejarah Pendidikan Islam -->
+    <div>
+        <h3>728. Sejarah Pendidikan Islam - Dari masa Nabi (Suffah) hingga universitas modern; integrasi ilmu agama dan umum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 729 - Sejarah Peradaban Islam -->
+    <div>
+        <h3>729. Sejarah Peradaban Islam - Kontribusi Muslim pada dunia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 730 - Sejarah Pemikiran Ekonomi Islam -->
+    <div>
+        <h3>730. Sejarah Pemikiran Ekonomi Islam - Ibnu Khaldun, Al-Ghazali, Abu Yusuf</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 731 - Sejarah Pemikiran Politik Islam -->
+    <div>
+        <h3>731. Sejarah Pemikiran Politik Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 732 - Sejarah Perkembangan Islam di Berbagai Belahan Dunia -->
+    <div>
+        <h3>732. Sejarah Perkembangan Islam di Berbagai Belahan Dunia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 733 - Sejarah Perkembangan Ilmu Pengetahuan dalam Islam -->
+    <div>
+        <h3>733. Sejarah Perkembangan Ilmu Pengetahuan dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 734 - Sejarah Perkembangan Sosiologi dalam Tradisi Islam -->
+    <div>
+        <h3>734. Sejarah Perkembangan Sosiologi dalam Tradisi Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 735 - Sejarah Tokoh-tokoh Islam -->
+    <div>
+        <h3>735. Sejarah Tokoh-tokoh Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 736 - Seni Arsitektur Islam -->
+    <div>
+        <h3>736. Seni Arsitektur Islam - Masjid: elemen (mihrab, minaret, kubah), gaya (Umayyah, Abbasiyah, Utsmani, Mughal, dll.); istana dan madrasah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 737 - Seni dan Budaya dalam Islam -->
+    <div>
+        <h3>737. Seni dan Budaya dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 738 - Seni Kaligrafi Islam -->
+    <div>
+        <h3>738. Seni Kaligrafi Islam - Sejarah dan perkembangan; gaya: Kufi, Naskh, Diwani, Thuluth; kaligrafi sebagai ekspresi spiritual</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 739 - Seni Musik dan Qasidah -->
+    <div>
+        <h3>739. Seni Musik dan Qasidah - Posisi musik dalam Islam; instrumen tradisional; musik spiritual (Sama'); nasyid dan qasidah modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 740 - Seni Sastra Islam -->
+    <div>
+        <h3>740. Seni Sastra Islam - Puisi (Syair) klasik dan modern; hikayat dan cerita rakyat; novel dengan tema Islam; sastra sufistik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 741 - Sertifikasi Halal -->
+    <div>
+        <h3>741. Sertifikasi Halal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 742 - Shahih al-Bukhari -->
+    <div>
+        <h3>742. Shahih al-Bukhari - Kitab hadits paling otentik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 743 - Shahih Muslim -->
+    <div>
+        <h3>743. Shahih Muslim - Kitab hadits otentik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 744 - Shalat Berjamaah -->
+    <div>
+        <h3>744. Shalat Berjamaah - Keutamaan, syarat sah, kualifikasi imam, kewajiban makmum; shalat di masjid vs. tempat lain</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 745 - Shalat Jumat -->
+    <div>
+        <h3>745. Shalat Jumat - Syarat wajib, prasyarat sah, persyaratan dua khutbah, aspek komunitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 746 - Shalat Sunnah -->
+    <div>
+        <h3>746. Shalat Sunnah - Sunnah Rawatib: sebelum/sesudah shalat wajib; Tahajjud; Dhuha; shalat sunnah lainnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 747 - Shalat untuk Orang Sakit dan Musafir -->
+    <div>
+        <h3>747. Shalat untuk Orang Sakit dan Musafir - Keringanan: mengqasar dan menjamak shalat; posisi untuk yang tidak bisa berdiri; shalat di kendaraan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 748 - Shalat Wajib -->
+    <div>
+        <h3>748. Shalat Wajib - Syarat, rukun, wajib, sunnah; performa langkah demi langkah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 749 - Sharaf -->
+    <div>
+        <h3>749. Sharaf - Morfologi Arab; pola kata (wazan), fi'il mujarrad dan mazid, ishtiqaq (derivasi)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 750 - Shilat al-Rahim -->
+    <div>
+        <h3>750. Shilat al-Rahim - Menjalin tali silaturahmi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 751 - Sifat-sifat Allah dan Asmaul Husna -->
+    <div>
+        <h3>751. Sifat-sifat Allah dan Asmaul Husna - 20 sifat wajib dan 20 sifat mustahil; Asmaul Husna - 99 Nama Indah dan maknanya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 752 - Silaturahim dan Etika Bertetangga -->
+    <div>
+        <h3>752. Silaturahim dan Etika Bertetangga - Pentingnya menghubungkan tali kekeluargaan; hak tetangga; etika bertetangga dalam keberagaman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 753 - Sirah Nabawiyah -->
+    <div>
+        <h3>753. Sirah Nabawiyah - Studi mendalam tentang kehidupan, karakter, dan kepemimpinan Rasulullah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 754 - Sirah Nabawiyah dalam Al-Qur'an dan Hadits -->
+    <div>
+        <h3>754. Sirah Nabawiyah dalam Al-Qur'an dan Hadits - Kisah Nabi Muhammad dan pelajaran dari kehidupan beliau berdasarkan sumber primer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 755 - Sistem Ekonomi Islam -->
+    <div>
+        <h3>755. Sistem Ekonomi Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 756 - Sistem Kekerabatan dalam Islam -->
+    <div>
+        <h3>756. Sistem Kekerabatan dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 557 - Sistem Pemerintahan dalam Islam -->
+    <div>
+        <h3>557. Sistem Pemerintahan dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 758 - Sistem Pendidikan Islam -->
+    <div>
+        <h3>758. Sistem Pendidikan Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 759 - Sistem Politik Islam -->
+    <div>
+        <h3>759. Sistem Politik Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 760 - Sosialisme dan Kapitalisme dalam Perspektif Islam -->
+    <div>
+        <h3>760. Sosialisme dan Kapitalisme dalam Perspektif Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 761 - Sosiologi Islam -->
+    <div>
+        <h3>761. Sosiologi Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 762 - Struktur Hadits (Sanad dan Matan) -->
+    <div>
+        <h3>762. Struktur Hadits (Sanad dan Matan) - Sanad: rantai periwayat; Matan: teks hadits; pentingnya sanad dalam otentikasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 763 - Studi al-Qur'an -->
+    <div>
+        <h3>763. Studi al-Qur'an - 'Ulumul Qur'an</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 764 - Studi Hadits -->
+    <div>
+        <h3>764. Studi Hadits - 'Ulumul Hadits</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 765 - Studi Islam di Indonesia -->
+    <div>
+        <h3>765. Studi Islam di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 766 - Studi Kawasan dalam Sejarah Islam -->
+    <div>
+        <h3>766. Studi Kawasan dalam Sejarah Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 767 - Studi Komparatif Mazhab -->
+    <div>
+        <h3>767. Studi Komparatif Mazhab</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 768 - Studi Tokoh dalam Sejarah Islam -->
+    <div>
+        <h3>768. Studi Tokoh dalam Sejarah Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 769 - Suku Bangsa di Indonesia dalam Perspektif Sejarah -->
+    <div>
+        <h3>769. Suku Bangsa di Indonesia dalam Perspektif Sejarah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 770 - Sulam al-Taufiq -->
+    <div>
+        <h3>770. Sulam al-Taufiq - Akidah dan tasawuf dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 771 - Sullamut Taufiq -->
+    <div>
+        <h3>771. Sullamut Taufiq - Kitab akidah dan tasawuf dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 772 - Sumber-sumber Akidah Islam -->
+    <div>
+        <h3>772. Sumber-sumber Akidah Islam - Primer: Al-Qur'an dan Hadis Mutawatir; Sekunder: Ijma' dan Qiyas; batas penalaran manusia dalam masalah gaib</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 773 - Sumber-sumber Hukum Islam -->
+    <div>
+        <h3>773. Sumber-sumber Hukum Islam - Al-Qur'an, Hadits, Ijma', Qiyas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 774 - Sunan yang Empat -->
+    <div>
+        <h3>774. Sunan yang Empat - Abu Dawud, Tirmidzi, Nasa'i, Ibnu Majah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 775 - Syahadatain -->
+    <div>
+        <h3>775. Syahadatain - Dua kalimat syahadat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 776 - Syair-syair Arab Klasik -->
+    <div>
+        <h3>776. Syair-syair Arab Klasik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 777 - Syarah Alfiyah (al-Asymuni, al-Makudi) -->
+    <div>
+        <h3>777. Syarah Alfiyah (al-Asymuni, al-Makudi) - Penjelasan mendalam Alfiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 778 - Syarah Jauharah (al-Bajuri) -->
+    <div>
+        <h3>778. Syarah Jauharah (al-Bajuri)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 779 - Syarah Kafrawi -->
+    <div>
+        <h3>779. Syarah Kafrawi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 780 - Syarah Qatrun Nada (Ibnu Hisyam) -->
+    <div>
+        <h3>780. Syarah Qatrun Nada (Ibnu Hisyam)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 781 - Syarah Alfiyah Ibnu Malik -->
+    <div>
+        <h3>781. Syarah Alfiyah Ibnu Malik - Penjelasan atas Alfiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 782 - Syarah Alfiyah (al-Asymuni, al-Makudi) -->
+    <div>
+        <h3>782. Syarah Alfiyah (al-Asymuni, al-Makudi) - Penjelasan mendalam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 783 - Syarah Ibnu Aqil -->
+    <div>
+        <h3>783. Syarah Ibnu Aqil - Penjelasan Alfiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 784 - Syarah Minhaj (Mahalli, Khatib) -->
+    <div>
+        <h3>784. Syarah Minhaj (Mahalli, Khatib)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 785 - Syi'ah -->
+    <div>
+        <h3>785. Syi'ah - Sejarah dan perkembangan Syi'ah dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 786 - Syirik (Menyekutukan Allah) dan Bahayanya -->
+    <div>
+        <h3>786. Syirik (Menyekutukan Allah) dan Bahayanya - Syirik Besar (Akbar) dan Syirik Kecil (Asghar); manifestasi di zaman modern; konsekuensi spiritual dan sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 787 - Syu'abul Iman -->
+    <div>
+        <h3>787. Syu'abul Iman - Cabang-cabang iman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 788 - Syura -->
+    <div>
+        <h3>788. Syura - Musyawarah dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 789 - Ta'abbudat al-Wada' -->
+    <div>
+        <h3>789. Ta'abbudat al-Wada' - Ungkapan perpisahan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 790 - Ta'abbudat al-Waqt -->
+    <div>
+        <h3>790. Ta'abbudat al-Waqt - Ungkapan waktu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 791 - Ta'awun (Kerjasama dalam Kebaikan) dan Gotong Royong -->
+    <div>
+        <h3>791. Ta'awun (Kerjasama dalam Kebaikan) dan Gotong Royong - Prinsip Islam tentang bantuan timbal balik; gotong royong dalam masyarakat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 792 - Ta'dib al-Akhlaq -->
+    <div>
+        <h3>792. Ta'dib al-Akhlaq - Pendidikan akhlak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 793 - Ta'lim Muta'allim -->
+    <div>
+        <h3>793. Ta'lim Muta'allim - Etika menuntut ilmu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 794 - Ta'aruf -->
+    <div>
+        <h3>794. Ta'aruf - Perkenalan dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 795 - Tafsir Al-Qur'an -->
+    <div>
+        <h3>795. Tafsir Al-Qur'an - Jenis: tafsir bil ma'tsur (dengan riwayat), tafsir bil ra'yi (dengan penalaran); contoh kitab tafsir: Jalalain, Ibnu Katsir, dll.</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 796 - Tafsir Jalalain -->
+    <div>
+        <h3>796. Tafsir Jalalain - Tafsir klasik populer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 797 - Tafsir Ibnu Katsir -->
+    <div>
+        <h3>797. Tafsir Ibnu Katsir - Tafsir bil ma'tsur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 798 - Tafsir al-Baidhawi -->
+    <div>
+        <h3>798. Tafsir al-Baidhawi - Tafsir dengan pendekatan nahwu-balaghah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 799 - Tafsir al-Mishbah -->
+    <div>
+        <h3>799. Tafsir al-Mishbah - Tafsir kontemporer Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 800 - Tafsir Tematik -->
+    <div>
+        <h3>800. Tafsir Tematik - Penafsiran Al-Qur'an berdasarkan tema</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 801 - Taharah (Bersuci) -->
+    <div>
+        <h3>801. Taharah (Bersuci) - Wudhu: syarat, pembatal, sunnah; Tayammum: kondisi dan metode; Ghusl: jenis wajib dan sunnah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 802 - Tahkim (Arbitrase) -->
+    <div>
+        <h3>802. Tahkim (Arbitrase) - Upaya penyelesaian konflik antara Ali dan Muawiyah; hasil dan kontroversi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 803 - Tajwid -->
+    <div>
+        <h3>803. Tajwid - Ilmu membaca Al-Qur'an</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 804 - Takaful -->
+    <div>
+        <h3>804. Takaful - Asuransi syariah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 805 - Takhrij al-Hadits -->
+    <div>
+        <h3>805. Takhrij al-Hadits - Penelusuran sumber hadits</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 806 - Talak -->
+    <div>
+        <h3>806. Talak - Perceraian dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 807 - Taqwa (Ketakwaan) -->
+    <div>
+        <h3>807. Taqwa (Ketakwaan) - Definisi: melindungi diri dari ketidaksukaan Allah; tingkatan; manifestasi dalam perilaku, ucapan, pikiran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 808 - Taqwa dalam Konteks Modern -->
+    <div>
+        <h3>808. Taqwa dalam Konteks Modern - Menerapkan ketakwaan di tempat kerja, bisnis, media sosial, hiburan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 809 - Tarikh Tasyri' -->
+    <div>
+        <h3>809. Tarikh Tasyri' - Sejarah perkembangan hukum Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 810 - Tarekat Sufi dan Kritik terhadap Penyimpangan -->
+    <div>
+        <h3>810. Tarekat Sufi dan Kritik terhadap Penyimpangan - Tarekat Naqsyabandiyah, Qadiriyah, dll.; kritik terhadap penyimpangan tasawuf</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 811 - Tarjamah al-Adab al-Klasiki -->
+    <div>
+        <h3>811. Tarjamah al-Adab al-Klasiki</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 812 - Tarjamah ar-Ruwah -->
+    <div>
+        <h3>812. Tarjamah ar-Ruwah - Biografi perawi dari sisi bahasa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 813 - Tarjamat al-Qur'an -->
+    <div>
+        <h3>813. Tarjamat al-Qur'an - Problematika dan metodologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 814 - Tasawuf dan Aplikasinya dalam Kehidupan Modern -->
+    <div>
+        <h3>814. Tasawuf dan Aplikasinya dalam Kehidupan Modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 815 - Tasawuf dan Ekologi, Seni, serta Teknologi -->
+    <div>
+        <h3>815. Tasawuf dan Ekologi, Seni, serta Teknologi - Spiritualitas lingkungan; seni Sufi; tasawuf dalam kehidupan urban dan teknologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 816 - Tasawuf Modern dan Kesehatan Mental -->
+    <div>
+        <h3>816. Tasawuf Modern dan Kesehatan Mental - Pendekatan kontemporer terhadap spiritualitas Islam; tasawuf dan kesehatan mental</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 817 - Tasawuf untuk Remaja dan Aplikasinya -->
+    <div>
+        <h3>817. Tasawuf untuk Remaja dan Aplikasinya - Pendekatan tasawuf untuk remaja; aplikasi dalam kehidupan sehari-hari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 818 - Tashil al-Maqashid -->
+    <div>
+        <h3>818. Tashil al-Maqashid - Syarah Nazham Maqshud</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 819 - Tathbiq Qawaid an-Nahwu 'ala an-Nushush al-Mu'ashirah -->
+    <div>
+        <h3>819. Tathbiq Qawaid an-Nahwu 'ala an-Nushush al-Mu'ashirah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 820 - Tatawwur al-'Arabiyah al-Mu'ashirah -->
+    <div>
+        <h3>820. Tatawwur al-'Arabiyah al-Mu'ashirah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 821 - Tatawwur an-Nahwu al-Mu'ashir -->
+    <div>
+        <h3>821. Tatawwur an-Nahwu al-Mu'ashir</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 822 - Tathwir al-Mawad al-'Arabiyah al-Khassah -->
+    <div>
+        <h3>822. Tathwir al-Mawad al-'Arabiyah al-Khassah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 823 - Tathwir al-Mihani fi Majal al-Lughah al-'Arabiyah -->
+    <div>
+        <h3>823. Tathwir al-Mihani fi Majal al-Lughah al-'Arabiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 824 - Tatwir al-Mufradat an-Nashatah -->
+    <div>
+        <h3>824. Tatwir al-Mufradat an-Nashatah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 825 - Tatwir Istratijiyat al-Qira'ah -->
+    <div>
+        <h3>825. Tatwir Istratijiyat al-Qira'ah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 826 - Ta'thil al-Qawaid -->
+    <div>
+        <h3>826. Ta'thil al-Qawaid - Penerapan kaidah dalam teks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 827 - Tauhid -->
+    <div>
+        <h3>827. Tauhid - Keesaan Allah; inti ajaran Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 828 - Tauhid Asma' wa Sifat -->
+    <div>
+        <h3>828. Tauhid Asma' wa Sifat - Peng-Esaan dalam Nama dan Sifat; memahami dan menetapkan nama dan sifat Allah tanpa penyimpangan, penyangkalan, penyerupaan dengan makhluk, atau mempertanyakan 'bagaimana'</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 829 - Tauhid Rububiyyah -->
+    <div>
+        <h3>829. Tauhid Rububiyyah - Peng-Esaan dalam Kekuasaan; menetapkan kedaulatan eksklusif Allah atas penciptaan, pemeliharaan, dan pengaturan alam semesta</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 830 - Tauhid Uluhiyyah -->
+    <div>
+        <h3>830. Tauhid Uluhiyyah - Peng-Esaan dalam Ibadah; mengarahkan semua bentuk ibadah hanya kepada Allah; implikasi untuk ibadah dan doa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 831 - Taubat Nasuha -->
+    <div>
+        <h3>831. Taubat Nasuha - Syarat: penyesalan, penghentian, tekad untuk tidak kembali; meminta maaf dari orang yang dizalimi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 832 - Tawakkal -->
+    <div>
+        <h3>832. Tawakkal - Pemahaman yang benar: menggabungkan usaha dengan berserah pada Allah; kesalahpahaman (fatalisme vs. kepercayaan pasif)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 833 - Tawadhu' (Rendah Hati) -->
+    <div>
+        <h3>833. Tawadhu' (Rendah Hati) - Kerendahan hati sejati vs. rendah diri; contoh dari kehidupan Nabi; menghindari kesombongan (Kibr)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 834 - Tazkiyatun Nafs (Penyucian Jiwa) -->
+    <div>
+        <h3>834. Tazkiyatun Nafs (Penyucian Jiwa) - Proses membersihkan hati dari sifat tercela (iri, sombong, serakah) dan menghiasinya dengan sifat terpuji</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 835 - Tazkiyah -->
+    <div>
+        <h3>835. Tazkiyah - Penyucian jiwa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 836 - Ta'zir -->
+    <div>
+        <h3>836. Ta'zir - Hukuman diskresioner dalam pidana Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 837 - Teknologi dan Ibadah -->
+    <div>
+        <h3>837. Teknologi dan Ibadah - Aplikasi arah kiblat, kalkulator waktu shalat, Al-Qur'an digital; sistem Adzan otomatis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 838 - Teologi Islam (Ilmu Kalam) -->
+    <div>
+        <h3>838. Teologi Islam (Ilmu Kalam) - Perkembangan historis dari debat awal hingga formulasi klasik; isu teologis utama dan metodologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 839 - Teologi Komparatif: Islam dan Barat -->
+    <div>
+        <h3>839. Teologi Komparatif: Islam dan Barat - Membandingkan konsep Islam tentang Tuhan dengan Trinitas Kristen, monoteisme Yahudi, dan filsafat sekuler</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 840 - Toleransi Antaragama dari Perspektif Akidah -->
+    <div>
+        <h3>840. Toleransi Antaragama dari Perspektif Akidah - Menyeimbangkan ketegasan dalam keyakinan dengan menghormati orang lain; prinsip Al-Qur'an "tidak ada paksaan dalam agama"</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 841 - Toleransi dalam Keberagaman dan Sikap Demokratis -->
+    <div>
+        <h3>841. Toleransi dalam Keberagaman dan Sikap Demokratis - Toleransi beragama dan berbudaya; sikap demokratis, musyawarah, menghargai perbedaan pendapat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 842 - Tradisi Lokal dan Islam -->
+    <div>
+        <h3>842. Tradisi Lokal dan Islam - Proses akulturasi budaya lokal dengan Islam; contoh: selametan, wayang, seni bela diri; membedakan antara budaya dan agama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 843 - Transliterasi Arab-Latin -->
+    <div>
+        <h3>843. Transliterasi Arab-Latin - Sistem penulisan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 844 - Turats -->
+    <div>
+        <h3>844. Turats - Warisan intelektual Islam klasik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 845 - Ubudiyah -->
+    <div>
+        <h3>845. Ubudiyah - Kehambaan kepada Allah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 846 - Udhiyah (Kurban) dan Aqiqah -->
+    <div>
+        <h3>846. Udhiyah (Kurban) dan Aqiqah - Aturan hewan kurban; distribusi daging; Aqiqah untuk bayi baru lahir: waktu dan prosedur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 847 - Ujian dan Cobaan dalam Iman -->
+    <div>
+        <h3>847. Ujian dan Cobaan dalam Iman - Memahami cobaan sebagai bagian dari hikmah ilahi; mengembangkan Sabar dan Syukur dalam kesulitan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 848 - 'Ulum al-Hadits -->
+    <div>
+        <h3>848. 'Ulum al-Hadits - Ilmu-ilmu hadits</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 849 - 'Ulum al-Qur'an -->
+    <div>
+        <h3>849. 'Ulum al-Qur'an - Ilmu-ilmu Al-Qur'an</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 850 - Ulama dan Peran Sosialnya -->
+    <div>
+        <h3>850. Ulama dan Peran Sosialnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 851 - Umar bin Khattab -->
+    <div>
+        <h3>851. Umar bin Khattab - Khalifah kedua, ekspansi, administrasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 852 - Ummahat al-Mu'minin -->
+    <div>
+        <h3>852. Ummahat al-Mu'minin - Istri-istri Nabi Muhammad SAW</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 853 - Umrah -->
+    <div>
+        <h3>853. Umrah - Ibadah umrah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 854 - Uqubat -->
+    <div>
+        <h3>854. Uqubat - Hukuman dalam Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 855 - Ushul Fiqh -->
+    <div>
+        <h3>855. Ushul Fiqh - Dasar-dasar hukum Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 856 - Ushul Fiqh (al-Waraqat) -->
+    <div>
+        <h3>856. Ushul Fiqh (al-Waraqat) - Dasar-dasar ushul fikih</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 857 - Utsman bin Affan -->
+    <div>
+        <h3>857. Utsman bin Affan - Khalifah ketiga, kodifikasi Quran, perluasan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 858 - Wafatnya Rasulullah -->
+    <div>
+        <h3>858. Wafatnya Rasulullah - Peristiwa, reaksi para sahabat, pemakaman, warisan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 859 - Wakaf -->
+    <div>
+        <h3>859. Wakaf - Definisi, jenis (agama, amal, keluarga), prinsip pengelolaan, aplikasi kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 860 - Wakalah -->
+    <div>
+        <h3>860. Wakalah - Perwakilan dalam transaksi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 861 - Wali Songo -->
+    <div>
+        <h3>861. Wali Songo - Sembilan wali di Jawa; metode dakwah (akulturasi); kontribusi pada Islam Jawa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 862 - Warisan Budaya Islam di Nusantara -->
+    <div>
+        <h3>862. Warisan Budaya Islam di Nusantara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 863 - Wazan -->
+    <div>
+        <h3>863. Wazan - Pola kata dalam morfologi Arab</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 864 - Wisata Halal -->
+    <div>
+        <h3>864. Wisata Halal - Prinsip wisata sesuai Syariah; destinasi wisata Muslim; industri hospitality yang melayani kebutuhan Muslim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 865 - Wudhu -->
+    <div>
+        <h3>865. Wudhu - Tata cara, rukun, sunnah, dan pembatal wudhu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 866 - Yahudi dan Nasrani dalam Al-Qur'an -->
+    <div>
+        <h3>866. Yahudi dan Nasrani dalam Al-Qur'an</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 867 - Zakat Fitrah -->
+    <div>
+        <h3>867. Zakat Fitrah - Kewajiban, waktu, jumlah, penerima; signifikansi sebelum shalat Id</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 868 - Zakat Mal -->
+    <div>
+        <h3>868. Zakat Mal - Perhitungan detail berbagai aset: mata uang, saham, properti sewa, mineral, harta karun</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 869 - Zakat, Infak, Sedekah, Wakaf (ZISWAF) -->
+    <div>
+        <h3>869. Zakat, Infak, Sedekah, Wakaf (ZISWAF) - Peran dalam ekonomi, pengelolaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 870 - Zaman Keemasan Islam -->
+    <div>
+        <h3>870. Zaman Keemasan Islam - Baitul Hikmah, ilmuwan Muslim, kontribusi pada sains</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 871 - Zina dan Tuduhan Palsu (Qadzaf) -->
+    <div>
+        <h3>871. Zina dan Tuduhan Palsu (Qadzaf) - Persyaratan bukti (empat saksi); hukuman; hukuman untuk tuduhan palsu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 872 - Zuhud -->
+    <div>
+        <h3>872. Zuhud - Pemahaman yang benar: tidak terikat pada dunia sambil memanfaatkan nikmat; bukan asketisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <script>
+        // ==================== BAHASA ARAB & PAI ====================
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('search');
+    const topicCards = document.querySelectorAll('div');
+    const searchForm = document.querySelector('form');
+    
+    if (searchForm) {
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            performSearch();
+        });
+    }
+    
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            performSearch();
+        });
+    }
+    
+    function performSearch() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        
+        topicCards.forEach(card => {
+            const h3 = card.querySelector('h3');
+            if (!h3) return;
+            
+            const topicText = h3.textContent.toLowerCase();
+            const link = card.querySelector('a');
+            const button = card.querySelector('button');
+            
+            // Cek apakah link tersedia
+            const hasLink = link && link.getAttribute('href') && link.getAttribute('href') !== '';
+            
+            // Terapkan efek gelap jika tidak ada link
+            if (!hasLink) {
+                card.style.opacity = '0.5';
+                card.style.filter = 'grayscale(80%)';
+                card.style.pointerEvents = 'none';
+                if (button) {
+                    button.style.opacity = '0.3';
+                    button.style.cursor = 'not-allowed';
+                }
+            } else {
+                card.style.opacity = '1';
+                card.style.filter = 'none';
+                card.style.pointerEvents = 'auto';
+                if (button) {
+                    button.style.opacity = '1';
+                    button.style.cursor = 'pointer';
+                }
+            }
+            
+            // Filter berdasarkan pencarian
+            if (searchTerm === '') {
+                card.style.display = 'flex';
+                card.style.animation = 'fadeIn 0.5s ease';
+            } else {
+                const matches = topicText.includes(searchTerm);
+                const words = searchTerm.split(' ');
+                let found = matches;
+                
+                // Pencarian fuzzy sederhana
+                if (!found) {
+                    found = words.some(word => 
+                        word.length > 2 && topicText.includes(word)
+                    );
+                }
+                
+                if (found) {
+                    card.style.display = 'flex';
+                    card.style.animation = 'highlightPulse 1s ease';
+                    
+                    // Highlight teks yang cocok
+                    highlightText(card, searchTerm);
+                    
+                    setTimeout(() => {
+                        card.style.animation = '';
+                    }, 1000);
+                } else {
+                    card.style.display = 'none';
+                }
+            }
+        });
+    }
+    
+    function highlightText(card, term) {
+        const h3 = card.querySelector('h3');
+        if (!h3) return;
+        
+        const originalText = h3.textContent;
+        const regex = new RegExp(`(${term})`, 'gi');
+        const highlightedText = originalText.replace(regex, '<span style="background: linear-gradient(120deg, #00ff00 0%, #00cc00 100%); color: black; font-weight: bold; padding: 2px 4px; border-radius: 4px; text-shadow: 0 0 5px rgba(0,255,0,0.5);">$1</span>');
+        
+        h3.innerHTML = highlightedText;
+        
+        // Kembalikan teks asli setelah beberapa saat
+        setTimeout(() => {
+            h3.innerHTML = originalText;
+        }, 3000);
+    }
+    
+    // Animasi fade in untuk kartu
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes highlightPulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 255, 0, 0.7); }
+            50% { transform: scale(1.02); box-shadow: 0 0 20px 10px rgba(0, 255, 0, 0.5); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 255, 0, 0); }
+        }
+        
+        div {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            will-change: transform, opacity, filter;
+        }
+        
+        div[style*="display: flex"] {
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    `;
+    document.head.appendChild(style);
+    
+    // Inisialisasi: cek semua link
+    topicCards.forEach(card => {
+        const link = card.querySelector('a');
+        const button = card.querySelector('button');
+        
+        if (!link || !link.getAttribute('href') || link.getAttribute('href') === '') {
+            card.style.opacity = '0.5';
+            card.style.filter = 'grayscale(80%)';
+            card.style.pointerEvents = 'none';
+            if (button) {
+                button.style.opacity = '0.3';
+                button.style.cursor = 'not-allowed';
+            }
+        }
+    });
+});
+    </script>
+</body>
+</html>

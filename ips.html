@@ -1,0 +1,4799 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Topik - IPS (Ilmu Pengetahuan Sosial)</title>
+    <!-- tanpa CSS dan JS, hanya HTML struktural -->
+     <style>
+        /* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-black: #0a0a0a;      /* Hitam pekat */
+    --secondary-black: #1a1a1a;     /* Hitam sedikit lebih terang */
+    --accent-yellow: #ffd700;       /* Kuning emas neon */
+    --accent-yellow-dark: #ccac00;  /* Kuning lebih gelap */
+    --accent-yellow-light: #fff0b5; /* Kuning sangat muda */
+    --accent-glow: rgba(255, 215, 0, 0.8); /* Kuning glow */
+    --text-light: #ffffff;          /* Putih untuk teks */
+    --text-dim: #f0f0f0;            /* Putih kebiruan */
+    --card-bg: rgba(10, 10, 10, 0.9); /* Hitam transparan */
+    --card-border: rgba(255, 215, 0, 0.3); /* Kuning transparan */
+}
+
+body {
+    font-family: 'Segoe UI', 'Georgia', 'Times New Roman', serif;
+    background: linear-gradient(145deg, var(--primary-black) 0%, var(--secondary-black) 100%);
+    color: var(--text-light);
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Efek Aura Kuning Neon pada Background - Melambangkan pencerahan dan wawasan */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.2) 0%, transparent 35%),
+        radial-gradient(circle at 80% 70%, rgba(255, 215, 0, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 30% 80%, rgba(255, 215, 0, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 70% 20%, rgba(204, 172, 0, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 90% 50%, rgba(255, 240, 180, 0.1) 0%, transparent 55%);
+    pointer-events: none;
+    z-index: 0;
+    animation: auraPulseYellow 7s infinite alternate ease-in-out;
+}
+
+/* Animasi aura kuning yang hangat dan berdenyut */
+@keyframes auraPulseYellow {
+    0% {
+        opacity: 0.3;
+        filter: blur(3px);
+        background-size: 100% 100%;
+    }
+    50% {
+        opacity: 0.7;
+        filter: blur(7px);
+        background-size: 130% 130%;
+    }
+    100% {
+        opacity: 1;
+        filter: blur(12px);
+        background-size: 160% 160%;
+        background-position: 5% 5%;
+    }
+}
+
+/* Efek grid peta (untuk nuansa geografi/sejarah) */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(255, 215, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 215, 0, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ===== TYPOGRAPHY DENGAN GLOW KUNING EMAS ===== */
+h2, h3, label {
+    color: var(--text-light);
+    font-weight: bold;
+    text-shadow: 0 0 5px var(--accent-yellow), 0 0 10px rgba(255, 215, 0, 0.5);
+    animation: textGlowYellow 4s infinite alternate ease-in-out;
+    font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+h2 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    border-bottom: 3px solid var(--accent-yellow);
+    display: inline-block;
+    padding-bottom: 8px;
+    letter-spacing: 2px;
+    position: relative;
+}
+
+h2::after {
+    content: '🌍';
+    position: absolute;
+    right: -45px;
+    top: 0;
+    font-size: 2rem;
+    opacity: 0.6;
+    animation: rotateGlobe 12s infinite linear;
+}
+
+@keyframes rotateGlobe {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    flex: 1;
+    margin-right: 15px;
+    color: var(--text-dim);
+    text-shadow: 0 0 3px rgba(255, 215, 0, 0.3);
+    transition: all 0.4s ease;
+    line-height: 1.5;
+}
+
+div:hover h3 {
+    color: var(--text-light);
+    text-shadow: 0 0 10px var(--accent-yellow), 0 0 20px rgba(255, 215, 0, 0.7);
+}
+
+label {
+    font-size: 1.2rem;
+}
+
+@keyframes textGlowYellow {
+    0% {
+        text-shadow: 0 0 5px var(--accent-yellow), 0 0 10px rgba(255, 215, 0, 0.4);
+    }
+    50% {
+        text-shadow: 0 0 15px var(--accent-yellow-light), 0 0 30px var(--accent-yellow), 0 0 45px rgba(204, 172, 0, 0.6);
+    }
+    100% {
+        text-shadow: 0 0 20px #fff0b5, 0 0 40px var(--accent-yellow), 0 0 60px rgba(255, 215, 0, 0.8);
+    }
+}
+
+/* ===== FORM PENCARIAN DENGAN AKSEN KUNING ===== */
+form {
+    background: rgba(15, 15, 15, 0.95);
+    backdrop-filter: blur(8px);
+    border: 2px solid var(--accent-yellow);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 35px;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.2), 0 0 60px rgba(204, 172, 0, 0.1);
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+form::before {
+    content: '📜';
+    position: absolute;
+    bottom: 10px;
+    right: 15px;
+    font-size: 2.5rem;
+    opacity: 0.2;
+    transform: rotate(-5deg);
+}
+
+form:hover {
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.4), 0 0 90px rgba(204, 172, 0, 0.2);
+    border-color: var(--accent-yellow-light);
+    transform: translateY(-2px);
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(20, 20, 20, 0.9);
+    border: 2px solid var(--accent-yellow-dark);
+    border-radius: 12px;
+    color: var(--text-light);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    margin: 12px 0 18px 0;
+}
+
+input[type="text"]:focus {
+    border-color: var(--accent-yellow-light);
+    box-shadow: 0 0 20px var(--accent-yellow), 0 0 40px rgba(255, 215, 0, 0.3);
+    background: rgba(30, 30, 30, 0.95);
+}
+
+input[type="submit"] {
+    background: transparent;
+    color: white;
+    border: 2px solid var(--accent-yellow);
+    padding: 12px 35px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+input[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+    transition: left 0.6s ease;
+    z-index: -1;
+}
+
+input[type="submit"]:hover {
+    background: rgba(255, 215, 0, 0.1);
+    box-shadow: 0 0 40px var(--accent-yellow), 0 0 80px rgba(204, 172, 0, 0.4);
+    transform: scale(1.05);
+    border-color: var(--accent-yellow-light);
+}
+
+input[type="submit"]:hover::before {
+    left: 100%;
+}
+
+/* ===== DAFTAR TOPIK (CARD STYLE) DENGAN AKSEN KUNING ===== */
+div {
+    background: var(--card-bg);
+    backdrop-filter: blur(5px);
+    border: 2px solid var(--card-border);
+    border-radius: 24px;
+    padding: 18px 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 215, 0, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Ikon-ikon IPS yang berbeda untuk setiap card */
+div::before {
+    content: '🏛️';
+    position: absolute;
+    bottom: 8px;
+    right: 10px;
+    font-size: 2rem;
+    opacity: 0.15;
+    transform: rotate(5deg);
+    transition: all 0.3s ease;
+    z-index: -1;
+}
+
+div:nth-child(even)::before {
+    content: '💰';
+}
+
+div:nth-child(3n)::before {
+    content: '🗺️';
+}
+
+div:nth-child(5n)::before {
+    content: '📊';
+}
+
+div:nth-child(7n)::before {
+    content: '⚖️';
+}
+
+div:nth-child(11n)::before {
+    content: '🏺';
+}
+
+div:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: var(--accent-yellow);
+    box-shadow: 0 20px 30px -8px black, 0 0 40px var(--accent-yellow), 0 0 80px rgba(255, 215, 0, 0.3);
+    background: rgba(15, 15, 15, 0.95);
+}
+
+div:hover::before {
+    opacity: 0.3;
+    transform: rotate(0deg) scale(1.2);
+}
+
+/* Efek garis kuning berkilau saat hover */
+div::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 26px;
+    background: linear-gradient(115deg, 
+        transparent 20%,
+        var(--accent-yellow-light) 40%,
+        var(--accent-yellow) 50%,
+        var(--accent-yellow-light) 60%,
+        transparent 80%
+    );
+    background-size: 250% 100%;
+    opacity: 0;
+    z-index: -2;
+    transition: opacity 0.3s ease;
+}
+
+div:hover::after {
+    opacity: 0.5;
+    animation: yellowShimmer 3s linear infinite;
+}
+
+@keyframes yellowShimmer {
+    0% {
+        background-position: 100% 0%;
+    }
+    100% {
+        background-position: -150% 0%;
+    }
+}
+
+/* ===== BUTTON DENGAN TEMA KUNING EMAS ===== */
+button {
+    background: transparent;
+    color: white;
+    border: 2px solid var(--accent-yellow);
+    padding: 10px 26px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+    transition: left 0.5s ease;
+    z-index: -1;
+}
+
+button:hover {
+    background: rgba(255, 215, 0, 0.15);
+    box-shadow: 0 0 35px var(--accent-yellow), 0 0 70px rgba(204, 172, 0, 0.4);
+    transform: scale(1.08);
+    border-color: var(--accent-yellow-light);
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+/* ===== SCROLL SMOOTH ===== */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===== CUSTOM SCROLLBAR KUNING EMAS ===== */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--primary-black);
+    border: 1px solid var(--accent-yellow-dark);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(145deg, var(--accent-yellow-dark), var(--accent-yellow-light));
+    border-radius: 10px;
+    box-shadow: 0 0 15px var(--accent-yellow);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(145deg, var(--accent-yellow-light), var(--accent-yellow));
+    box-shadow: 0 0 25px var(--accent-yellow);
+}
+
+/* ===== RESPONSIVE DESIGN SUPER LENGKAP ===== */
+/* Untuk layar kecil (handphone portrait) */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+        display: block;
+        text-align: center;
+        width: 100%;
+    }
+    
+    h2::after {
+        display: none;
+    }
+
+    div {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        padding: 16px;
+    }
+
+    h3 {
+        margin-right: 0;
+        margin-bottom: 16px;
+        font-size: 0.95rem;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+
+    input[type="submit"] {
+        width: 100%;
+        padding: 12px 20px;
+    }
+    
+    form {
+        padding: 20px;
+    }
+}
+
+/* Untuk layar sedang (handphone landscape) */
+@media (min-width: 601px) and (max-width: 768px) and (orientation: landscape) {
+    body {
+        padding: 15px;
+    }
+    
+    div {
+        padding: 12px 18px;
+    }
+
+    h3 {
+        font-size: 0.9rem;
+        margin-right: 12px;
+    }
+
+    button {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Untuk layar sedang (tablet portrait) */
+@media (min-width: 601px) and (max-width: 900px) and (orientation: portrait) {
+    body {
+        padding: 18px;
+    }
+    
+    h2 {
+        font-size: 2rem;
+    }
+    
+    div {
+        padding: 18px 22px;
+    }
+
+    h3 {
+        font-size: 1rem;
+        margin-right: 15px;
+    }
+
+    button {
+        padding: 10px 22px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Untuk tablet landscape / laptop kecil */
+@media (min-width: 901px) and (max-width: 1200px) {
+    div {
+        padding: 16px 22px;
+    }
+
+    h3 {
+        font-size: 0.98rem;
+    }
+}
+
+/* Untuk layar sangat lebar (desktop besar) */
+@media (min-width: 1600px) {
+    body {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 30px;
+    }
+    
+    h2 {
+        font-size: 2.5rem;
+    }
+    
+    h3 {
+        font-size: 1.1rem;
+    }
+    
+    button {
+        padding: 12px 32px;
+        font-size: 1rem;
+    }
+}
+
+/* Untuk mode landscape di HP dengan tinggi terbatas */
+@media (orientation: landscape) and (max-height: 500px) {
+    body {
+        padding: 10px;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+        margin-bottom: 12px;
+    }
+    
+    div {
+        padding: 8px 15px;
+        margin-bottom: 12px;
+    }
+
+    h3 {
+        font-size: 0.85rem;
+        margin-bottom: 0;
+        line-height: 1.3;
+    }
+
+    button {
+        padding: 5px 12px;
+        font-size: 0.75rem;
+    }
+    
+    form {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    
+    input[type="text"] {
+        padding: 8px 12px;
+        margin: 8px 0 12px 0;
+    }
+    
+    input[type="submit"] {
+        padding: 8px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Untuk perangkat dengan layar sentuh, optimasi hover */
+@media (hover: hover) {
+    div:hover h3 {
+        color: var(--text-light);
+        text-shadow: 0 0 10px var(--accent-yellow), 0 0 20px rgba(255, 215, 0, 0.7);
+    }
+    
+    button:hover {
+        transform: scale(1.08);
+    }
+}
+
+/* Untuk perangkat touch (mobile) tanpa hover */
+@media (hover: none) {
+    div:active {
+        transform: translateY(-3px) scale(1.01);
+        border-color: var(--accent-yellow);
+        box-shadow: 0 15px 25px -8px black, 0 0 30px var(--accent-yellow);
+    }
+    
+    button:active {
+        transform: scale(1.05);
+        background: rgba(255, 215, 0, 0.1);
+        box-shadow: 0 0 25px var(--accent-yellow);
+    }
+    
+    div:active h3 {
+        color: var(--text-light);
+        text-shadow: 0 0 8px var(--accent-yellow);
+    }
+}
+
+/* Untuk perangkat dengan layar kecil dan resolusi tinggi */
+@media (-webkit-min-device-pixel-ratio: 2) and (max-width: 600px), 
+       (min-resolution: 192dpi) and (max-width: 600px) {
+    body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    
+    h3 {
+        font-weight: 400;
+    }
+}
+
+/* Untuk preferensi dark mode - memastikan konsistensi */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary-black: #000000;
+        --secondary-black: #0f0f0f;
+    }
+}
+
+/* Untuk preferensi reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ===== UTILITY CLASSES UNTUK AKSESIBILITAS ===== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+     </style>
+</head>
+<body>
+     <h2>IPS - Ilmu Pengetahuan Sosial</h2>
+    <form action="" method="GET">
+        <label for="search">Cari:</label><br><br>
+        <input type="text" id="search" name="q" placeholder="Masukkan kata kunci"><br>
+        <input type="submit" value="Search">
+    </form>
+
+    <!-- 1 - Abad Pencerahan (Aufklarung) - Locke, Montesquieu, Voltaire, Rousseau -->
+    <div>
+        <h3>1. Abad Pencerahan (Aufklarung) - Locke, Montesquieu, Voltaire, Rousseau</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 2 - Abad Pertengahan di Eropa - Feodalisme, manorialisme, gereja -->
+    <div>
+        <h3>2. Abad Pertengahan di Eropa - Feodalisme, manorialisme, gereja</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 3 - Adat Istiadat dan Tradisi -->
+    <div>
+        <h3>3. Adat Istiadat dan Tradisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 4 - Administrasi Publik -->
+    <div>
+        <h3>4. Administrasi Publik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 5 - Afiliasi Politik -->
+    <div>
+        <h3>5. Afiliasi Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 6 - Agama dan Filsafat Kuno - Hindu, Buddha, Konghucu, Tao, Yahudi, Zoroaster -->
+    <div>
+        <h3>6. Agama dan Filsafat Kuno - Hindu, Buddha, Konghucu, Tao, Yahudi, Zoroaster</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 7 - Agama dan Kepercayaan di Indonesia -->
+    <div>
+        <h3>7. Agama dan Kepercayaan di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 8 - Agama dan Modernitas -->
+    <div>
+        <h3>8. Agama dan Modernitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 9 - Aglomerasi dan Konurbasi -->
+    <div>
+        <h3>9. Aglomerasi dan Konurbasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 10 - Agresi Militer Belanda I & II - Linggarjati, Renville, Roem-Roijen, serangan umum 1 Maret 1949 -->
+    <div>
+        <h3>10. Agresi Militer Belanda I & II - Linggarjati, Renville, Roem-Roijen, serangan umum 1 Maret 1949</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 11 - Agrikultur dan Pangan -->
+    <div>
+        <h3>11. Agrikultur dan Pangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 12 - Akad-akad dalam Ekonomi Syariah - Mudharabah, musyarakah, murabahah, ijarah, wakalah -->
+    <div>
+        <h3>12. Akad-akad dalam Ekonomi Syariah - Mudharabah, musyarakah, murabahah, ijarah, wakalah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 13 - Akhir Masa Orde Baru -->
+    <div>
+        <h3>13. Akhir Masa Orde Baru</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 14 - Akhir Orde Lama - Tritura, turunnya Sukarno -->
+    <div>
+        <h3>14. Akhir Orde Lama - Tritura, turunnya Sukarno</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 15 - Akulturasi, Asimilasi, Sinkretisme Budaya - Wayang, masjid kuno -->
+    <div>
+        <h3>15. Akulturasi, Asimilasi, Sinkretisme Budaya - Wayang, masjid kuno</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 16 - Akuntansi Dasar - Persamaan akuntansi, siklus akuntansi -->
+    <div>
+        <h3>16. Akuntansi Dasar - Persamaan akuntansi, siklus akuntansi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 17 - Alat Pemuas Kebutuhan - Barang (bebas/ekonomi, konsumsi/produksi, substitusi/komplementer), jasa -->
+    <div>
+        <h3>17. Alat Pemuas Kebutuhan - Barang (bebas/ekonomi, konsumsi/produksi, substitusi/komplementer), jasa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 18 - Aliran dan Ideologi Politik -->
+    <div>
+        <h3>18. Aliran dan Ideologi Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 19 - Alur Laut Kepulauan Indonesia (ALKI) -->
+    <div>
+        <h3>19. Alur Laut Kepulauan Indonesia (ALKI)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 20 - Amerika Latin dan Isu Sosial -->
+    <div>
+        <h3>20. Amerika Latin dan Isu Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 21 - Amerika - Utara, Tengah, Selatan -->
+    <div>
+        <h3>21. Amerika - Utara, Tengah, Selatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 22 - Analisis Biaya-Manfaat -->
+    <div>
+        <h3>22. Analisis Biaya-Manfaat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 23 - Analisis Data Ekonomi -->
+    <div>
+        <h3>23. Analisis Data Ekonomi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 24 - Analisis Data Kualitatif - Reduksi, display, penarikan kesimpulan (Miles & Huberman) -->
+    <div>
+        <h3>24. Analisis Data Kualitatif - Reduksi, display, penarikan kesimpulan (Miles & Huberman)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 25 - Analisis Data Kualitatif dan Kuantitatif Terpadu -->
+    <div>
+        <h3>25. Analisis Data Kualitatif dan Kuantitatif Terpadu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 26 - Analisis Data Kuantitatif - Statistik deskriptif, inferensial, korelasi, regresi -->
+    <div>
+        <h3>26. Analisis Data Kuantitatif - Statistik deskriptif, inferensial, korelasi, regresi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 27 - Analisis Kebijakan Ekonomi -->
+    <div>
+        <h3>27. Analisis Kebijakan Ekonomi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 28 - Analisis Kebijakan Publik -->
+    <div>
+        <h3>28. Analisis Kebijakan Publik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 29 - Analisis Kebijakan Terpadu -->
+    <div>
+        <h3>29. Analisis Kebijakan Terpadu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 30 - Analisis Laporan Keuangan - Rasio, interpretasi -->
+    <div>
+        <h3>30. Analisis Laporan Keuangan - Rasio, interpretasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 31 - Angkatan Kerja dan Kesempatan Kerja - Pengangguran (jenis, penyebab, dampak, solusi) -->
+    <div>
+        <h3>31. Angkatan Kerja dan Kesempatan Kerja - Pengangguran (jenis, penyebab, dampak, solusi)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 32 - Antroposfer - Persebaran penduduk, dinamika kependudukan, kualitas hidup -->
+    <div>
+        <h3>32. Antroposfer - Persebaran penduduk, dinamika kependudukan, kualitas hidup</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 33 - Antropologi Bencana -->
+    <div>
+        <h3>33. Antropologi Bencana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 34 - Antropologi Digital -->
+    <div>
+        <h3>34. Antropologi Digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 35 - Antropologi Ekologi -->
+    <div>
+        <h3>35. Antropologi Ekologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 36 - Antropologi Ekonomi -->
+    <div>
+        <h3>36. Antropologi Ekonomi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 37 - Antropologi Gender -->
+    <div>
+        <h3>37. Antropologi Gender</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 38 - Antropologi Kesehatan -->
+    <div>
+        <h3>38. Antropologi Kesehatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 39 - Antropologi Medis -->
+    <div>
+        <h3>39. Antropologi Medis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 40 - Antropologi Pembangunan di Indonesia -->
+    <div>
+        <h3>40. Antropologi Pembangunan di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 41 - Antropologi Perkotaan -->
+    <div>
+        <h3>41. Antropologi Perkotaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 42 - Antropologi Politik -->
+    <div>
+        <h3>42. Antropologi Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 43 - Antropologi Terapan -->
+    <div>
+        <h3>43. Antropologi Terapan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 44 - Antropologi Visual -->
+    <div>
+        <h3>44. Antropologi Visual</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 45 - APBN dan APBD - Fungsi, struktur pendapatan dan belanja, mekanisme penyusunan, defisit/surplus -->
+    <div>
+        <h3>45. APBN dan APBD - Fungsi, struktur pendapatan dan belanja, mekanisme penyusunan, defisit/surplus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 46 - Aplikasi Geospasial untuk Pembangunan -->
+    <div>
+        <h3>46. Aplikasi Geospasial untuk Pembangunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 47 - Aplikasi Ilmu Sosial untuk Pembangunan -->
+    <div>
+        <h3>47. Aplikasi Ilmu Sosial untuk Pembangunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 48 - Aplikasi IPS dalam Kehidupan Sehari-hari -->
+    <div>
+        <h3>48. Aplikasi IPS dalam Kehidupan Sehari-hari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 49 - Aplikasi Software dalam Analisis Sosial -->
+    <div>
+        <h3>49. Aplikasi Software dalam Analisis Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 50 - Arsitektur Abad Pertengahan - Gotik, kastil -->
+    <div>
+        <h3>50. Arsitektur Abad Pertengahan - Gotik, kastil</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 51 - Arsitektur Tradisional -->
+    <div>
+        <h3>51. Arsitektur Tradisional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 52 - ASEAN dan Komunitas ASEAN - Sejarah, pilar (politik, ekonomi, sosial-budaya), peran Indonesia -->
+    <div>
+        <h3>52. ASEAN dan Komunitas ASEAN - Sejarah, pilar (politik, ekonomi, sosial-budaya), peran Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 53 - ASEAN sebagai Wilayah Kerjasama Regional -->
+    <div>
+        <h3>53. ASEAN sebagai Wilayah Kerjasama Regional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 54 - Asia Barat (Timur Tengah) -->
+    <div>
+        <h3>54. Asia Barat (Timur Tengah)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 55 - Asia Selatan - India, Pakistan, Bangladesh -->
+    <div>
+        <h3>55. Asia Selatan - India, Pakistan, Bangladesh</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 56 - Asia Tenggara - Karakteristik fisik dan sosial-ekonomi -->
+    <div>
+        <h3>56. Asia Tenggara - Karakteristik fisik dan sosial-ekonomi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 57 - Asia Tenggara Kontemporer -->
+    <div>
+        <h3>57. Asia Tenggara Kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 58 - Asia Timur - Jepang, Korea, Cina -->
+    <div>
+        <h3>58. Asia Timur - Jepang, Korea, Cina</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 59 - Asia Timur dan Dinamika Regional -->
+    <div>
+        <h3>59. Asia Timur dan Dinamika Regional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 60 - Asimilasi Budaya -->
+    <div>
+        <h3>60. Asimilasi Budaya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 61 - Atmosfer - Lapisan atmosfer, komposisi, struktur, fungsi -->
+    <div>
+        <h3>61. Atmosfer - Lapisan atmosfer, komposisi, struktur, fungsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 62 - Australia dan Oseania -->
+    <div>
+        <h3>62. Australia dan Oseania</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 63 - Bahasa dan Sistem Komunikasi - Bahasa daerah, aksara tradisional, tradisi lisan -->
+    <div>
+        <h3>63. Bahasa dan Sistem Komunikasi - Bahasa daerah, aksara tradisional, tradisi lisan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 64 - Bahasa Daerah di Indonesia -->
+    <div>
+        <h3>64. Bahasa Daerah di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 65 - Bank dan Lembaga Keuangan - Bank sentral, bank umum, BPR, fintech, koperasi simpan pinjam -->
+    <div>
+        <h3>65. Bank dan Lembaga Keuangan - Bank sentral, bank umum, BPR, fintech, koperasi simpan pinjam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 66 - Bantuan Hukum -->
+    <div>
+        <h3>66. Bantuan Hukum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 67 - Batas Wilayah NKRI -->
+    <div>
+        <h3>67. Batas Wilayah NKRI</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 68 - Bela Negara -->
+    <div>
+        <h3>68. Bela Negara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 69 - Bencana Alam dan Mitigasinya - Jenis bencana, pra-bencana, tanggap darurat, pasca-bencana -->
+    <div>
+        <h3>69. Bencana Alam dan Mitigasinya - Jenis bencana, pra-bencana, tanggap darurat, pasca-bencana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 70 - Bentuk dan Ukuran Bumi - Geoid, dimensi, implikasi geografis -->
+    <div>
+        <h3>70. Bentuk dan Ukuran Bumi - Geoid, dimensi, implikasi geografis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 71 - Bentuk Muka Bumi - Pegunungan, dataran, lembah, perbukitan -->
+    <div>
+        <h3>71. Bentuk Muka Bumi - Pegunungan, dataran, lembah, perbukitan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 72 - Bentuk Pemerintahan - Monarki, republik -->
+    <div>
+        <h3>72. Bentuk Pemerintahan - Monarki, republik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 73 - Biografi Tokoh Dunia -->
+    <div>
+        <h3>73. Biografi Tokoh Dunia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 74 - Birokrasi dan Administrasi Publik -->
+    <div>
+        <h3>74. Birokrasi dan Administrasi Publik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 75 - Biosfer - Persebaran flora fauna dunia dan Indonesia, faktor yang mempengaruhi, konservasi -->
+    <div>
+        <h3>75. Biosfer - Persebaran flora fauna dunia dan Indonesia, faktor yang mempengaruhi, konservasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 76 - Bonus Demografi dan Peluang Indonesia 2045 - Rasio ketergantungan, peningkatan SDM -->
+    <div>
+        <h3>76. Bonus Demografi dan Peluang Indonesia 2045 - Rasio ketergantungan, peningkatan SDM</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 77 - BPUPKI dan PPKI - Rumusan dasar negara, naskah proklamasi -->
+    <div>
+        <h3>77. BPUPKI dan PPKI - Rumusan dasar negara, naskah proklamasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 78 - Budaya dan Kebudayaan - Unsur budaya (universal), wujud (ideal, aktivitas, artefak), perubahan budaya -->
+    <div>
+        <h3>78. Budaya dan Kebudayaan - Unsur budaya (universal), wujud (ideal, aktivitas, artefak), perubahan budaya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 79 - Budaya Lokal dan Nasional -->
+    <div>
+        <h3>79. Budaya Lokal dan Nasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 80 - Budaya Politik -->
+    <div>
+        <h3>80. Budaya Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 81 - Budaya Populer dan Globalisasi -->
+    <div>
+        <h3>81. Budaya Populer dan Globalisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 82 - BUMN dan Swasta -->
+    <div>
+        <h3>82. BUMN dan Swasta</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 83 - Cina di Abad Pertengahan - Ming, Cheng Ho -->
+    <div>
+        <h3>83. Cina di Abad Pertengahan - Ming, Cheng Ho</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 84 - Civil Society di Indonesia - Peran advokasi, pemberdayaan, kontrol sosial -->
+    <div>
+        <h3>84. Civil Society di Indonesia - Peran advokasi, pemberdayaan, kontrol sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 85 - Civil Society dan Demokrasi -->
+    <div>
+        <h3>85. Civil Society dan Demokrasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 86 - Comparative Politics -->
+    <div>
+        <h3>86. Comparative Politics</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 87 - Dampak Kolonialisme - Politik, ekonomi, sosial, budaya, pendidikan -->
+    <div>
+        <h3>87. Dampak Kolonialisme - Politik, ekonomi, sosial, budaya, pendidikan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 88 - Dampak Lingkungan Orde Baru - Deforestasi, asap, HPH -->
+    <div>
+        <h3>88. Dampak Lingkungan Orde Baru - Deforestasi, asap, HPH</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 89 - Dana Darurat dan Pensiun - Besaran, instrumen, strategi -->
+    <div>
+        <h3>89. Dana Darurat dan Pensiun - Besaran, instrumen, strategi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 90 - Daerah Perbatasan -->
+    <div>
+        <h3>90. Daerah Perbatasan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 91 - Daerah Tertinggal -->
+    <div>
+        <h3>91. Daerah Tertinggal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 92 - Data dan Informasi Geospasial -->
+    <div>
+        <h3>92. Data dan Informasi Geospasial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 93 - Dekolonisasi Asia dan Afrika - Kemerdekaan India (Gandhi), Indonesia -->
+    <div>
+        <h3>93. Dekolonisasi Asia dan Afrika - Kemerdekaan India (Gandhi), Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 94 - Dekrit Presiden 5 Juli 1959 dan Demokrasi Terpimpin - Kembali ke UUD 1945, sistem presidensial -->
+    <div>
+        <h3>94. Dekrit Presiden 5 Juli 1959 dan Demokrasi Terpimpin - Kembali ke UUD 1945, sistem presidensial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 95 - Demografi dan Pembangunan -->
+    <div>
+        <h3>95. Demografi dan Pembangunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 96 - Demokrasi dan Demokratisasi - Pengertian, prinsip, sejarah, gelombang demokratisasi -->
+    <div>
+        <h3>96. Demokrasi dan Demokratisasi - Pengertian, prinsip, sejarah, gelombang demokratisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 97 - Demokrasi Indonesia -->
+    <div>
+        <h3>97. Demokrasi Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 98 - Demokrasi Liberal (1950-1959) - Sistem parlementer, pemilu 1955 -->
+    <div>
+        <h3>98. Demokrasi Liberal (1950-1959) - Sistem parlementer, pemilu 1955</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 99 - Demonstrasi 1998 dan Jatuhnya Soeharto - Tragedi Trisakti, Semanggi, aksi mahasiswa, pengunduran diri -->
+    <div>
+        <h3>99. Demonstrasi 1998 dan Jatuhnya Soeharto - Tragedi Trisakti, Semanggi, aksi mahasiswa, pengunduran diri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 100 - Desentralisasi dan Otonomi Daerah - Pemekaran wilayah, pilkada langsung, dinasti politik -->
+    <div>
+        <h3>100. Desentralisasi dan Otonomi Daerah - Pemekaran wilayah, pilkada langsung, dinasti politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 101 - Desentralisasi Fiskal -->
+    <div>
+        <h3>101. Desentralisasi Fiskal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 102 - Detik-detik Menuju Proklamasi -->
+    <div>
+        <h3>102. Detik-detik Menuju Proklamasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 103 - Diakronik dan Sinkronik - Cara berpikir kronologis dan struktural -->
+    <div>
+        <h3>103. Diakronik dan Sinkronik - Cara berpikir kronologis dan struktural</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 104 - Diferensiasi Sosial - Ras, etnis, agama, gender, profesi; potensi integrasi dan konflik -->
+    <div>
+        <h3>104. Diferensiasi Sosial - Ras, etnis, agama, gender, profesi; potensi integrasi dan konflik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 105 - Dinamika dan Perubahan Budaya -->
+    <div>
+        <h3>105. Dinamika dan Perubahan Budaya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 106 - Dinamika Kependudukan Indonesia -->
+    <div>
+        <h3>106. Dinamika Kependudukan Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 107 - Dinamika Politik Global -->
+    <div>
+        <h3>107. Dinamika Politik Global</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 108 - Dinasti di Cina, Jepang, Korea - Samurai, shogun, invasi Mongol -->
+    <div>
+        <h3>108. Dinasti di Cina, Jepang, Korea - Samurai, shogun, invasi Mongol</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 109 - Dinasti Safawi dan Mughal - Syiah Isfahan, Akbar, Taj Mahal -->
+    <div>
+        <h3>109. Dinasti Safawi dan Mughal - Syiah Isfahan, Akbar, Taj Mahal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 110 - Diplomasi dan Negosiasi -->
+    <div>
+        <h3>110. Diplomasi dan Negosiasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 111 - Diplomasi Indonesia di Era Globalisasi - Soft power, diplomasi ekonomi, maritim -->
+    <div>
+        <h3>111. Diplomasi Indonesia di Era Globalisasi - Soft power, diplomasi ekonomi, maritim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 112 - Diplomasi Publik -->
+    <div>
+        <h3>112. Diplomasi Publik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 113 - Diskriminasi dan Eksklusi Sosial -->
+    <div>
+        <h3>113. Diskriminasi dan Eksklusi Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 114 - Dualisme Ekonomi -->
+    <div>
+        <h3>114. Dualisme Ekonomi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 115 - Edukasi Keuangan untuk Anak dan Remaja - Menabung, anggaran -->
+    <div>
+        <h3>115. Edukasi Keuangan untuk Anak dan Remaja - Menabung, anggaran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 116 - Eksistensi dan Hak Masyarakat Adat -->
+    <div>
+        <h3>116. Eksistensi dan Hak Masyarakat Adat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 117 - Eksklusi Sosial dan Marginalisasi - Masyarakat adat, difabel, minoritas, pekerja informal -->
+    <div>
+        <h3>117. Eksklusi Sosial dan Marginalisasi - Masyarakat adat, difabel, minoritas, pekerja informal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 118 - Eksplorasi Samudra dan Imperialisme Kuno - Vasco da Gama, Columbus, Magellan, VOC, kolonisasi -->
+    <div>
+        <h3>118. Eksplorasi Samudra dan Imperialisme Kuno - Vasco da Gama, Columbus, Magellan, VOC, kolonisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 119 - Ekspor Impor -->
+    <div>
+        <h3>119. Ekspor Impor</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 120 - Ekonomi Berbagi (Sharing Economy) - Gojek, Grab, Airbnb -->
+    <div>
+        <h3>120. Ekonomi Berbagi (Sharing Economy) - Gojek, Grab, Airbnb</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 121 - Ekonomi Digital dan E-commerce - Perkembangan, platform, pembayaran digital -->
+    <div>
+        <h3>121. Ekonomi Digital dan E-commerce - Perkembangan, platform, pembayaran digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 122 - Ekonomi Digital di Indonesia -->
+    <div>
+        <h3>122. Ekonomi Digital di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 123 - Ekonomi Evaluasi Proyek -->
+    <div>
+        <h3>123. Ekonomi Evaluasi Proyek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 124 - Ekonomi Hijau -->
+    <div>
+        <h3>124. Ekonomi Hijau</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 125 - Ekonomi Indonesia Modern -->
+    <div>
+        <h3>125. Ekonomi Indonesia Modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 126 - Ekonomi Industri -->
+    <div>
+        <h3>126. Ekonomi Industri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 127 - Ekonomi Informasi -->
+    <div>
+        <h3>127. Ekonomi Informasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 128 - Ekonomi Kelembagaan -->
+    <div>
+        <h3>128. Ekonomi Kelembagaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 129 - Ekonomi Kerakyatan -->
+    <div>
+        <h3>129. Ekonomi Kerakyatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 130 - Ekonomi Kesejahteraan -->
+    <div>
+        <h3>130. Ekonomi Kesejahteraan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 131 - Ekonomi Kreatif dan Industri Kreatif - Subsektor, kontribusi pada PDB -->
+    <div>
+        <h3>131. Ekonomi Kreatif dan Industri Kreatif - Subsektor, kontribusi pada PDB</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 132 - Ekonomi Lingkungan -->
+    <div>
+        <h3>132. Ekonomi Lingkungan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 133 - Ekonomi Makro -->
+    <div>
+        <h3>133. Ekonomi Makro</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 134 - Ekonomi Matematika -->
+    <div>
+        <h3>134. Ekonomi Matematika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 135 - Ekonomi Mikro -->
+    <div>
+        <h3>135. Ekonomi Mikro</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 136 - Ekonomi Moneter -->
+    <div>
+        <h3>136. Ekonomi Moneter</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 137 - Ekonomi Moneter Internasional -->
+    <div>
+        <h3>137. Ekonomi Moneter Internasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 138 - Ekonomi Pariwisata -->
+    <div>
+        <h3>138. Ekonomi Pariwisata</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 139 - Ekonomi Pembangunan -->
+    <div>
+        <h3>139. Ekonomi Pembangunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 140 - Ekonomi Perencanaan -->
+    <div>
+        <h3>140. Ekonomi Perencanaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 141 - Ekonomi Perilaku -->
+    <div>
+        <h3>141. Ekonomi Perilaku</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 142 - Ekonomi Politik Internasional -->
+    <div>
+        <h3>142. Ekonomi Politik Internasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 143 - Ekonomi Publik -->
+    <div>
+        <h3>143. Ekonomi Publik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 144 - Ekonomi Regional -->
+    <div>
+        <h3>144. Ekonomi Regional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 145 - Ekonomi Sirkular dan Hijau - Konsep, implementasi, pengurangan limbah -->
+    <div>
+        <h3>145. Ekonomi Sirkular dan Hijau - Konsep, implementasi, pengurangan limbah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 146 - Ekonomi Sumber Daya Alam -->
+    <div>
+        <h3>146. Ekonomi Sumber Daya Alam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 147 - Ekonomi Sumber Daya Manusia -->
+    <div>
+        <h3>147. Ekonomi Sumber Daya Manusia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 148 - Ekonomi Syariah -->
+    <div>
+        <h3>148. Ekonomi Syariah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 149 - Ekonomi Terbuka - Keseimbangan, kebijakan -->
+    <div>
+        <h3>149. Ekonomi Terbuka - Keseimbangan, kebijakan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 150 - Ekonomi Tradisional -->
+    <div>
+        <h3>150. Ekonomi Tradisional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 151 - Ekonomi untuk Kebijakan Publik -->
+    <div>
+        <h3>151. Ekonomi untuk Kebijakan Publik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 152 - Ekowisata dan Pariwisata Berkelanjutan - Potensi wisata alam, dampak ekonomi dan sosial -->
+    <div>
+        <h3>152. Ekowisata dan Pariwisata Berkelanjutan - Potensi wisata alam, dampak ekonomi dan sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 153 - Elastisitas Permintaan dan Penawaran - Elastis/inelastis, faktor, perhitungan, elastisitas silang, pendapatan -->
+    <div>
+        <h3>153. Elastisitas Permintaan dan Penawaran - Elastis/inelastis, faktor, perhitungan, elastisitas silang, pendapatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 154 - Elit Politik -->
+    <div>
+        <h3>154. Elit Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 155 - Emansipasi Wanita -->
+    <div>
+        <h3>155. Emansipasi Wanita</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 156 - Emisi Karbon -->
+    <div>
+        <h3>156. Emisi Karbon</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 157 - Era Digital dan Masyarakat Informasi - Revolusi 4.0, big data -->
+    <div>
+        <h3>157. Era Digital dan Masyarakat Informasi - Revolusi 4.0, big data</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 158 - Era Globalisasi dan Interdependensi -->
+    <div>
+        <h3>158. Era Globalisasi dan Interdependensi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 159 - Era Reformasi dan Transisi - Habibie, pembebasan tahanan politik, referendum Timor Timur -->
+    <div>
+        <h3>159. Era Reformasi dan Transisi - Habibie, pembebasan tahanan politik, referendum Timor Timur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 160 - Era Transisi 1998-1999 -->
+    <div>
+        <h3>160. Era Transisi 1998-1999</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 161 - Eropa - Karakteristik, perkembangan, permasalahan, integrasi -->
+    <div>
+        <h3>161. Eropa - Karakteristik, perkembangan, permasalahan, integrasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 162 - Eropa Abad Pertengahan Akhir - Perang Seratus Tahun, Black Death (Maut Hitam) -->
+    <div>
+        <h3>162. Eropa Abad Pertengahan Akhir - Perang Seratus Tahun, Black Death (Maut Hitam)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 163 - Etnisitas dan Multikulturalisme - Suku bangsa, potensi konflik, integrasi nasional -->
+    <div>
+        <h3>163. Etnisitas dan Multikulturalisme - Suku bangsa, potensi konflik, integrasi nasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 164 - Etnisitas dan Multikulturalisme di Indonesia -->
+    <div>
+        <h3>164. Etnisitas dan Multikulturalisme di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 165 - Etnografi dan Metode Antropologi -->
+    <div>
+        <h3>165. Etnografi dan Metode Antropologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 166 - Etika Bisnis dan Tanggung Jawab Sosial -->
+    <div>
+        <h3>166. Etika Bisnis dan Tanggung Jawab Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 167 - Etika Global -->
+    <div>
+        <h3>167. Etika Global</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 168 - Etika Penelitian Lintas Disiplin -->
+    <div>
+        <h3>168. Etika Penelitian Lintas Disiplin</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 169 - Etika Penelitian Sosial -->
+    <div>
+        <h3>169. Etika Penelitian Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 170 - Etika Politik -->
+    <div>
+        <h3>170. Etika Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 171 - Evaluasi Program Pembangunan -->
+    <div>
+        <h3>171. Evaluasi Program Pembangunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 172 - Faktor Produksi -->
+    <div>
+        <h3>172. Faktor Produksi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 173 - Falsafah Negara -->
+    <div>
+        <h3>173. Falsafah Negara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 174 - Feodalisme dan Masyarakat Agraris -->
+    <div>
+        <h3>174. Feodalisme dan Masyarakat Agraris</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 175 - Fertilitas, Mortalitas, Migrasi - Faktor, pengukuran (CDR, CBR, TFR), dampak -->
+    <div>
+        <h3>175. Fertilitas, Mortalitas, Migrasi - Faktor, pengukuran (CDR, CBR, TFR), dampak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 176 - Filantropi dan Kedermawanan Sosial - Zakat, infak, sedekah, CSR, crowdfunding sosial -->
+    <div>
+        <h3>176. Filantropi dan Kedermawanan Sosial - Zakat, infak, sedekah, CSR, crowdfunding sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 177 - Filsafat Ilmu Sosial - Paradigma, epistemologi -->
+    <div>
+        <h3>177. Filsafat Ilmu Sosial - Paradigma, epistemologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 178 - Filsafat Sejarah - Makna, determinisme -->
+    <div>
+        <h3>178. Filsafat Sejarah - Makna, determinisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 179 - Filsafat Sosial -->
+    <div>
+        <h3>179. Filsafat Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 180 - Fintech dan Inovasi Keuangan -->
+    <div>
+        <h3>180. Fintech dan Inovasi Keuangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 181 - Fungsi Sosiologi dalam Masyarakat - Perencanaan, pembangunan, penelitian, pemecahan masalah -->
+    <div>
+        <h3>181. Fungsi Sosiologi dalam Masyarakat - Perencanaan, pembangunan, penelitian, pemecahan masalah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 182 - G20, APEC, OKI, Gerakan Non-Blok - Keanggotaan, peran, isu strategis -->
+    <div>
+        <h3>182. G20, APEC, OKI, Gerakan Non-Blok - Keanggotaan, peran, isu strategis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 183 - Gempa Bumi - Penyebab, jenis, pengukuran, mitigasi -->
+    <div>
+        <h3>183. Gempa Bumi - Penyebab, jenis, pengukuran, mitigasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 184 - Generasi Muda Indonesia -->
+    <div>
+        <h3>184. Generasi Muda Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 185 - Geopolitik dan Geoekonomi Kawasan - Laut Cina Selatan, rivalitas AS-China -->
+    <div>
+        <h3>185. Geopolitik dan Geoekonomi Kawasan - Laut Cina Selatan, rivalitas AS-China</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 186 - Geopolitik Indonesia -->
+    <div>
+        <h3>186. Geopolitik Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 187 - Geografi Ekonomi -->
+    <div>
+        <h3>187. Geografi Ekonomi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 188 - Geografi Fisik -->
+    <div>
+        <h3>188. Geografi Fisik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 189 - Geografi Manusia -->
+    <div>
+        <h3>189. Geografi Manusia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 190 - Geografi Politik dan Batas Wilayah NKRI - Batas darat, laut, udara; pulau terluar -->
+    <div>
+        <h3>190. Geografi Politik dan Batas Wilayah NKRI - Batas darat, laut, udara; pulau terluar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 191 - Geografi Regional -->
+    <div>
+        <h3>191. Geografi Regional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 192 - Geografi Sosial -->
+    <div>
+        <h3>192. Geografi Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 193 - Gerakan 30 September 1965 (G30S/PKI) - Versi resmi, kontroversi, dampak politik, transisi kekuasaan -->
+    <div>
+        <h3>193. Gerakan 30 September 1965 (G30S/PKI) - Versi resmi, kontroversi, dampak politik, transisi kekuasaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 194 - Gerakan Buruh dan Serikat Pekerja -->
+    <div>
+        <h3>194. Gerakan Buruh dan Serikat Pekerja</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 195 - Gerakan Mahasiswa Indonesia -->
+    <div>
+        <h3>195. Gerakan Mahasiswa Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 196 - Gerakan Non-Blok -->
+    <div>
+        <h3>196. Gerakan Non-Blok</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 197 - Gerakan Reformasi 1998 -->
+    <div>
+        <h3>197. Gerakan Reformasi 1998</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 198 - Gerakan Separatisme Pasca-Reformasi - GAM (MoU Helsinki), OPM, gerakan Papua -->
+    <div>
+        <h3>198. Gerakan Separatisme Pasca-Reformasi - GAM (MoU Helsinki), OPM, gerakan Papua</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 199 - Gerakan Sosial dan Aktivisme Digital - Petisi online, aksi damai, kampanye perubahan -->
+    <div>
+        <h3>199. Gerakan Sosial dan Aktivisme Digital - Petisi online, aksi damai, kampanye perubahan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 200 - Gerakan Sosial dan Politik -->
+    <div>
+        <h3>200. Gerakan Sosial dan Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 201 - Gerakan Sosial di Indonesia -->
+    <div>
+        <h3>201. Gerakan Sosial di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 202 - Gini Ratio -->
+    <div>
+        <h3>202. Gini Ratio</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 203 - Gletser dan Es Kutub - Pembentukan, pergerakan, dampak pencairan -->
+    <div>
+        <h3>203. Gletser dan Es Kutub - Pembentukan, pergerakan, dampak pencairan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 204 - Global Governance -->
+    <div>
+        <h3>204. Global Governance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 205 - Globalisasi - Dimensi, dampak, respons -->
+    <div>
+        <h3>205. Globalisasi - Dimensi, dampak, respons</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 206 - Globalisasi dan Budaya Lokal -->
+    <div>
+        <h3>206. Globalisasi dan Budaya Lokal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 207 - Globalisasi dan Dampaknya -->
+    <div>
+        <h3>207. Globalisasi dan Dampaknya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 208 - Globalisasi dan Dampaknya terhadap Ruang - Homogenisasi budaya, ketimpangan spasial -->
+    <div>
+        <h3>208. Globalisasi dan Dampaknya terhadap Ruang - Homogenisasi budaya, ketimpangan spasial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 209 - Globalisasi Ekonomi - MEA, Masyarakat Ekonomi ASEAN, pasar bebas, proteksionisme -->
+    <div>
+        <h3>209. Globalisasi Ekonomi - MEA, Masyarakat Ekonomi ASEAN, pasar bebas, proteksionisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 210 - Gotong Royong -->
+    <div>
+        <h3>210. Gotong Royong</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 211 - Gunung Api dan Vulkanisme - Proses, tipe, sebaran, manfaat -->
+    <div>
+        <h3>211. Gunung Api dan Vulkanisme - Proses, tipe, sebaran, manfaat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 212 - Hak Asasi Manusia (HAM) - Sejarah, instrumen HAM internasional, Komnas HAM, isu kontemporer -->
+    <div>
+        <h3>212. Hak Asasi Manusia (HAM) - Sejarah, instrumen HAM internasional, Komnas HAM, isu kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 213 - Hak Asasi Manusia Internasional -->
+    <div>
+        <h3>213. Hak Asasi Manusia Internasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 214 - Hak Asasi Manusia Kontemporer -->
+    <div>
+        <h3>214. Hak Asasi Manusia Kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 215 - Hak Cipta dan Kekayaan Intelektual -->
+    <div>
+        <h3>215. Hak Cipta dan Kekayaan Intelektual</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 216 - Hak dan Kewajiban Warga Negara -->
+    <div>
+        <h3>216. Hak dan Kewajiban Warga Negara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 217 - Hak Kekayaan Intelektual (HKI) -->
+    <div>
+        <h3>217. Hak Kekayaan Intelektual (HKI)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 218 - Hak Ulayat dan Masyarakat Adat -->
+    <div>
+        <h3>218. Hak Ulayat dan Masyarakat Adat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 219 - Hakikat Ilmu Pengetahuan Sosial (IPS) - Definisi, karakteristik, tujuan pembelajaran IPS terpadu -->
+    <div>
+        <h3>219. Hakikat Ilmu Pengetahuan Sosial (IPS) - Definisi, karakteristik, tujuan pembelajaran IPS terpadu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 220 - Hidrosfer - Siklus hidrologi, distribusi air, perairan darat, laut, potensi dan pemanfaatan, konservasi air -->
+    <div>
+        <h3>220. Hidrosfer - Siklus hidrologi, distribusi air, perairan darat, laut, potensi dan pemanfaatan, konservasi air</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 221 - Hipotesis Penelitian - Jenis, karakteristik, pengujian -->
+    <div>
+        <h3>221. Hipotesis Penelitian - Jenis, karakteristik, pengujian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 222 - Historiografi Indonesia -->
+    <div>
+        <h3>222. Historiografi Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 223 - Hoaks dan Literasi Digital - Penyebab penyebaran, dampak, kecakapan digital -->
+    <div>
+        <h3>223. Hoaks dan Literasi Digital - Penyebab penyebaran, dampak, kecakapan digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 224 - Homo Sapiens dan Migrasi Manusia -->
+    <div>
+        <h3>224. Homo Sapiens dan Migrasi Manusia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 225 - Hubungan Indonesia-RRT - Poros Jakarta-Peking -->
+    <div>
+        <h3>225. Hubungan Indonesia-RRT - Poros Jakarta-Peking</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 226 - Hubungan Internasional Indonesia Kontemporer -->
+    <div>
+        <h3>226. Hubungan Internasional Indonesia Kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 227 - Hubungan Internasional - Teori, aktor, isu -->
+    <div>
+        <h3>227. Hubungan Internasional - Teori, aktor, isu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 228 - Hubungan Pusat-Daerah -->
+    <div>
+        <h3>228. Hubungan Pusat-Daerah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 229 - Hukum dan Keadilan Sosial - Sistem hukum Indonesia, peradilan, bantuan hukum -->
+    <div>
+        <h3>229. Hukum dan Keadilan Sosial - Sistem hukum Indonesia, peradilan, bantuan hukum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 230 - Hukum Internasional -->
+    <div>
+        <h3>230. Hukum Internasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 231 - Ibu Kota Nusantara (IKN) -->
+    <div>
+        <h3>231. Ibu Kota Nusantara (IKN)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 232 - Ideologi Politik - Liberalisme, sosialisme, konservatisme, fasisme -->
+    <div>
+        <h3>232. Ideologi Politik - Liberalisme, sosialisme, konservatisme, fasisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 233 - Iklim di Indonesia - Tropis, muson, lokal -->
+    <div>
+        <h3>233. Iklim di Indonesia - Tropis, muson, lokal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 234 - Ilmu Bantu Sejarah (Arkeologi, Epigrafi, Numismatik, Filologi) -->
+    <div>
+        <h3>234. Ilmu Bantu Sejarah (Arkeologi, Epigrafi, Numismatik, Filologi)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 235 - Ilmu Ekonomi -->
+    <div>
+        <h3>235. Ilmu Ekonomi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 236 - Ilmu Politik -->
+    <div>
+        <h3>236. Ilmu Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 237 - Ilmu Sosial Dasar -->
+    <div>
+        <h3>237. Ilmu Sosial Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 238 - Imperialisme dan Kolonialisme Abad 19 - Scramble for Africa -->
+    <div>
+        <h3>238. Imperialisme dan Kolonialisme Abad 19 - Scramble for Africa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 239 - Imperialisme Kuno -->
+    <div>
+        <h3>239. Imperialisme Kuno</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 240 - Indeks Harga -->
+    <div>
+        <h3>240. Indeks Harga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 241 - Indeks Harga Saham Gabungan (IHSG) -->
+    <div>
+        <h3>241. Indeks Harga Saham Gabungan (IHSG)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 242 - Indeks Pembangunan Manusia (IPM) -->
+    <div>
+        <h3>242. Indeks Pembangunan Manusia (IPM)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 243 - India Kuno -->
+    <div>
+        <h3>243. India Kuno</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 244 - Indische Partij dan Pergerakan Radikal - Douwes Dekker -->
+    <div>
+        <h3>244. Indische Partij dan Pergerakan Radikal - Douwes Dekker</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 245 - Indonesia dan Dunia Islam - OKI, Palestina -->
+    <div>
+        <h3>245. Indonesia dan Dunia Islam - OKI, Palestina</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 246 - Indonesia dan Perubahan Iklim -->
+    <div>
+        <h3>246. Indonesia dan Perubahan Iklim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 247 - Indonesia dalam Peta Dunia - Peran di ASEAN, APEC, G20 -->
+    <div>
+        <h3>247. Indonesia dalam Peta Dunia - Peran di ASEAN, APEC, G20</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 248 - Indonesia Emas 2045 -->
+    <div>
+        <h3>248. Indonesia Emas 2045</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 249 - Indonesia Masa Depan -->
+    <div>
+        <h3>249. Indonesia Masa Depan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 250 - Indonesia Menuju 100 Tahun Kemerdekaan (2045) - Visi Indonesia Emas, pilar pembangunan -->
+    <div>
+        <h3>250. Indonesia Menuju 100 Tahun Kemerdekaan (2045) - Visi Indonesia Emas, pilar pembangunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 251 - Indonesia sebagai Negara Maritim -->
+    <div>
+        <h3>251. Indonesia sebagai Negara Maritim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 252 - Industri 4.0 dan Masyarakat 5.0 - Kesiapan SDM, adopsi teknologi, etika AI -->
+    <div>
+        <h3>252. Industri 4.0 dan Masyarakat 5.0 - Kesiapan SDM, adopsi teknologi, etika AI</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 253 - Industri dan Manufaktur -->
+    <div>
+        <h3>253. Industri dan Manufaktur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 254 - Industri dan Perkembangannya - Lokasi, klasifikasi, dampak -->
+    <div>
+        <h3>254. Industri dan Perkembangannya - Lokasi, klasifikasi, dampak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 255 - Industri Budaya dan Ekonomi Kreatif - Fesyen, kuliner, film, musik -->
+    <div>
+        <h3>255. Industri Budaya dan Ekonomi Kreatif - Fesyen, kuliner, film, musik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 256 - Inflasi dan Deflasi - Definisi, jenis, penyebab, dampak, kebijakan moneter -->
+    <div>
+        <h3>256. Inflasi dan Deflasi - Definisi, jenis, penyebab, dampak, kebijakan moneter</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 257 - Inovasi Teknologi -->
+    <div>
+        <h3>257. Inovasi Teknologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 258 - Instrumen Penelitian - Kuesioner, pedoman wawancara, validitas, reliabilitas -->
+    <div>
+        <h3>258. Instrumen Penelitian - Kuesioner, pedoman wawancara, validitas, reliabilitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 259 - Integrasi Nasional dan Identitas -->
+    <div>
+        <h3>259. Integrasi Nasional dan Identitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 260 - Integrasi Sosial - Bentuk, faktor, masalah -->
+    <div>
+        <h3>260. Integrasi Sosial - Bentuk, faktor, masalah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 261 - Interaksi Desa-Kota -->
+    <div>
+        <h3>261. Interaksi Desa-Kota</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 262 - Interaksi Sosial - Syarat (kontak, komunikasi), bentuk (asosiatif/disosiatif) -->
+    <div>
+        <h3>262. Interaksi Sosial - Syarat (kontak, komunikasi), bentuk (asosiatif/disosiatif)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 263 - Interaksi Sosial dan Lembaga Sosial - Syarat, bentuk, proses, tipe-tipe lembaga sosial -->
+    <div>
+        <h3>263. Interaksi Sosial dan Lembaga Sosial - Syarat, bentuk, proses, tipe-tipe lembaga sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 264 - Internet dan Demokrasi -->
+    <div>
+        <h3>264. Internet dan Demokrasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 265 - Intoleransi dan Ujaran Kebencian - Penyebab, bentuk, dampak pada kohesi sosial -->
+    <div>
+        <h3>265. Intoleransi dan Ujaran Kebencian - Penyebab, bentuk, dampak pada kohesi sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 266 - Interpretasi Peta dan Pengolahan Data Spasial - Membaca peta, menghitung jarak, overlay -->
+    <div>
+        <h3>266. Interpretasi Peta dan Pengolahan Data Spasial - Membaca peta, menghitung jarak, overlay</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 267 - Investasi dan Pasar Modal - Saham, obligasi, reksadana, IHSG -->
+    <div>
+        <h3>267. Investasi dan Pasar Modal - Saham, obligasi, reksadana, IHSG</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 268 - Isu Global Abad 21 -->
+    <div>
+        <h3>268. Isu Global Abad 21</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 269 - Isu Global dan Advokasi Indonesia - Perubahan iklim, keadilan iklim, HAM -->
+    <div>
+        <h3>269. Isu Global dan Advokasi Indonesia - Perubahan iklim, keadilan iklim, HAM</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 270 - Isu Global Kontemporer - Terorisme, perubahan iklim, migrasi, hak asasi manusia, pandemi -->
+    <div>
+        <h3>270. Isu Global Kontemporer - Terorisme, perubahan iklim, migrasi, hak asasi manusia, pandemi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 271 - Isu Lingkungan dan Gerakan Hijau - Deforestasi, polusi, aktivisme -->
+    <div>
+        <h3>271. Isu Lingkungan dan Gerakan Hijau - Deforestasi, polusi, aktivisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 272 - Isu-isu Sosial Kontemporer - Kemiskinan, kesenjangan, eksklusi sosial, etika dan tata kelola -->
+    <div>
+        <h3>272. Isu-isu Sosial Kontemporer - Kemiskinan, kesenjangan, eksklusi sosial, etika dan tata kelola</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 273 - Jalur Rempah -->
+    <div>
+        <h3>273. Jalur Rempah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 274 - Jalur Sutra - Jaringan perdagangan, penyebaran agama -->
+    <div>
+        <h3>274. Jalur Sutra - Jaringan perdagangan, penyebaran agama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 275 - Jalur Sutra Maritim -->
+    <div>
+        <h3>275. Jalur Sutra Maritim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 276 - Jaminan Sosial -->
+    <div>
+        <h3>276. Jaminan Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 277 - Jaringan Sosial -->
+    <div>
+        <h3>277. Jaringan Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 278 - Jatuhnya Konstantinopel -->
+    <div>
+        <h3>278. Jatuhnya Konstantinopel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 279 - Jejak Arkeologi dan Situs Sejarah -->
+    <div>
+        <h3>279. Jejak Arkeologi dan Situs Sejarah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 280 - Jejak Peradaban -->
+    <div>
+        <h3>280. Jejak Peradaban</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 281 - Jender dalam Perspektif Sosial -->
+    <div>
+        <h3>281. Jender dalam Perspektif Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 282 - Jepang dan Pendudukan di Asia -->
+    <div>
+        <h3>282. Jepang dan Pendudukan di Asia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 283 - Jepang Kontemporer -->
+    <div>
+        <h3>283. Jepang Kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 284 - KAA 1955 dan Peran Indonesia -->
+    <div>
+        <h3>284. KAA 1955 dan Peran Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 285 - Kaitan Sejarah dengan Ilmu Lain -->
+    <div>
+        <h3>285. Kaitan Sejarah dengan Ilmu Lain</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 286 - Kapitalisme Global -->
+    <div>
+        <h3>286. Kapitalisme Global</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 287 - Karakteristik Wilayah Indonesia - Letak, geologi, iklim, biogeografi -->
+    <div>
+        <h3>287. Karakteristik Wilayah Indonesia - Letak, geologi, iklim, biogeografi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 288 - Kartografi Digital -->
+    <div>
+        <h3>288. Kartografi Digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 289 - Kartografi dan Pemetaan -->
+    <div>
+        <h3>289. Kartografi dan Pemetaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 290 - Kawasan Asia Pasifik -->
+    <div>
+        <h3>290. Kawasan Asia Pasifik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 291 - Kawasan Ekonomi Khusus (KEK) -->
+    <div>
+        <h3>291. Kawasan Ekonomi Khusus (KEK)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 292 - Kawasan Industri dan Ekonomi Khusus -->
+    <div>
+        <h3>292. Kawasan Industri dan Ekonomi Khusus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 293 - Kawasan Kutub - Arktik dan Antartika -->
+    <div>
+        <h3>293. Kawasan Kutub - Arktik dan Antartika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 294 - Kawasan Pasifik -->
+    <div>
+        <h3>294. Kawasan Pasifik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 295 - Kawasan Pedesaan dan Agraria -->
+    <div>
+        <h3>295. Kawasan Pedesaan dan Agraria</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 296 - Kawasan Perkotaan dan Perdesaan -->
+    <div>
+        <h3>296. Kawasan Perkotaan dan Perdesaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 297 - Kawasan Perkotaan Global -->
+    <div>
+        <h3>297. Kawasan Perkotaan Global</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 298 - Kawasan Pesisir dan Maritim -->
+    <div>
+        <h3>298. Kawasan Pesisir dan Maritim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 299 - Kearifan Lokal -->
+    <div>
+        <h3>299. Kearifan Lokal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 300 - Kearifan Lokal dan Pengetahuan Ekologi Tradisional - Pengelolaan alam, mitigasi bencana -->
+    <div>
+        <h3>300. Kearifan Lokal dan Pengetahuan Ekologi Tradisional - Pengelolaan alam, mitigasi bencana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 301 - Kearifan Lokal dalam Pengelolaan Lingkungan - Subak, sasi, lubuk larangan, hutan adat -->
+    <div>
+        <h3>301. Kearifan Lokal dalam Pengelolaan Lingkungan - Subak, sasi, lubuk larangan, hutan adat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 302 - Kebangkitan Nasional dan Nasionalisme -->
+    <div>
+        <h3>302. Kebangkitan Nasional dan Nasionalisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 303 - Kebebasan Beragama -->
+    <div>
+        <h3>303. Kebebasan Beragama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 304 - Kebebasan Pers -->
+    <div>
+        <h3>304. Kebebasan Pers</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 305 - Kebijakan Agraria dan Hak Tanah - Domein Verklaring -->
+    <div>
+        <h3>305. Kebijakan Agraria dan Hak Tanah - Domein Verklaring</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 306 - Kebijakan Ekonomi Pemerintah -->
+    <div>
+        <h3>306. Kebijakan Ekonomi Pemerintah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 307 - Kebijakan Fiskal - Pajak, pengeluaran pemerintah, defisit -->
+    <div>
+        <h3>307. Kebijakan Fiskal - Pajak, pengeluaran pemerintah, defisit</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 308 - Kebijakan Fiskal dan Moneter dalam Perspektif Syariah -->
+    <div>
+        <h3>308. Kebijakan Fiskal dan Moneter dalam Perspektif Syariah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 309 - Kebijakan Kependudukan - Program pemerintah, bonus demografi, Indonesia Emas 2045 -->
+    <div>
+        <h3>309. Kebijakan Kependudukan - Program pemerintah, bonus demografi, Indonesia Emas 2045</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 310 - Kebijakan Luar Negeri Indonesia - Bebas aktif -->
+    <div>
+        <h3>310. Kebijakan Luar Negeri Indonesia - Bebas aktif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 311 - Kebijakan Luar Negeri Orde Baru - ASEAN, non-blok, normalisasi hubungan -->
+    <div>
+        <h3>311. Kebijakan Luar Negeri Orde Baru - ASEAN, non-blok, normalisasi hubungan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 312 - Kebijakan Moneter - Instrumen, tujuan, efektivitas -->
+    <div>
+        <h3>312. Kebijakan Moneter - Instrumen, tujuan, efektivitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 313 - Kebijakan Moneter dan Fiskal - Tujuan, instrumen, peran Bank Indonesia dan pemerintah -->
+    <div>
+        <h3>313. Kebijakan Moneter dan Fiskal - Tujuan, instrumen, peran Bank Indonesia dan pemerintah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 314 - Kebijakan Pendidikan Orde Baru - Normalisasi kampus, P4, Ebtanas, wajib belajar -->
+    <div>
+        <h3>314. Kebijakan Pendidikan Orde Baru - Normalisasi kampus, P4, Ebtanas, wajib belajar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 315 - Kebijakan Pembangunan Orde Baru -->
+    <div>
+        <h3>315. Kebijakan Pembangunan Orde Baru</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 316 - Kebijakan Pers dan Kebebasan Berekspresi - Pembreidelan pers, SIT, sensor -->
+    <div>
+        <h3>316. Kebijakan Pers dan Kebebasan Berekspresi - Pembreidelan pers, SIT, sensor</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 317 - Kebijakan Publik di Indonesia -->
+    <div>
+        <h3>317. Kebijakan Publik di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 318 - Kebijakan Sosial di Indonesia -->
+    <div>
+        <h3>318. Kebijakan Sosial di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 319 - Kebudayaan dan Unsur-Unsurnya - 7 unsur universal -->
+    <div>
+        <h3>319. Kebudayaan dan Unsur-Unsurnya - 7 unsur universal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 320 - Kebutuhan Manusia - Jenis (primer, sekunder, tersier), intensitas, sifat -->
+    <div>
+        <h3>320. Kebutuhan Manusia - Jenis (primer, sekunder, tersier), intensitas, sifat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 321 - Keberlanjutan dan Pembangunan Berkelanjutan -->
+    <div>
+        <h3>321. Keberlanjutan dan Pembangunan Berkelanjutan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 322 - Kedaulatan dan Legitimasi -->
+    <div>
+        <h3>322. Kedaulatan dan Legitimasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 323 - Kedatangan Bangsa Barat - Portugis, Spanyol, Inggris, Belanda (gold, glory, gospel) -->
+    <div>
+        <h3>323. Kedatangan Bangsa Barat - Portugis, Spanyol, Inggris, Belanda (gold, glory, gospel)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 324 - Kekaisaran Arab dan Perluasan Islam - Khulafaur Rasyidin, Umayyah, Abbasiyah -->
+    <div>
+        <h3>324. Kekaisaran Arab dan Perluasan Islam - Khulafaur Rasyidin, Umayyah, Abbasiyah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 325 - Kekaisaran Bizantium - Konstantinopel, Yustinianus, Hagia Sophia -->
+    <div>
+        <h3>325. Kekaisaran Bizantium - Konstantinopel, Yustinianus, Hagia Sophia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 326 - Kekaisaran Mongol - Jenghis Khan, Kubilai Khan, Pax Mongolica -->
+    <div>
+        <h3>326. Kekaisaran Mongol - Jenghis Khan, Kubilai Khan, Pax Mongolica</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 327 - Kekaisaran Ottoman - Penaklukan Konstantinopel (1453), Suleiman Agung -->
+    <div>
+        <h3>327. Kekaisaran Ottoman - Penaklukan Konstantinopel (1453), Suleiman Agung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 328 - Kekerasan Berbasis Gender - KDRT, pelecehan seksual, trafficking, perlindungan perempuan dan anak -->
+    <div>
+        <h3>328. Kekerasan Berbasis Gender - KDRT, pelecehan seksual, trafficking, perlindungan perempuan dan anak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 329 - Kekuasaan dan Otoritas -->
+    <div>
+        <h3>329. Kekuasaan dan Otoritas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 330 - Kelangkaan dan Pilihan - Biaya peluang, kurva kemungkinan produksi -->
+    <div>
+        <h3>330. Kelangkaan dan Pilihan - Biaya peluang, kurva kemungkinan produksi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 331 - Kelas Sosial -->
+    <div>
+        <h3>331. Kelas Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 332 - Keluarga Berencana (KB) -->
+    <div>
+        <h3>332. Keluarga Berencana (KB)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 333 - Keluarga Indonesia - Pola, fungsi, perubahan -->
+    <div>
+        <h3>333. Keluarga Indonesia - Pola, fungsi, perubahan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 334 - Keluarga dan Kekerabatan -->
+    <div>
+        <h3>334. Keluarga dan Kekerabatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 335 - Kemajuan Iptek dan Dampak Sosial -->
+    <div>
+        <h3>335. Kemajuan Iptek dan Dampak Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 336 - Kemiskinan dan Kesenjangan di Indonesia -->
+    <div>
+        <h3>336. Kemiskinan dan Kesenjangan di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 337 - Kemiskinan dan Kesenjangan Ekonomi - Penyebab, ukuran (Gini ratio), kebijakan pengentasan -->
+    <div>
+        <h3>337. Kemiskinan dan Kesenjangan Ekonomi - Penyebab, ukuran (Gini ratio), kebijakan pengentasan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 338 - Kemiskinan Global dan Kesenjangan -->
+    <div>
+        <h3>338. Kemiskinan Global dan Kesenjangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 339 - Kemitraan Global Indonesia -->
+    <div>
+        <h3>339. Kemitraan Global Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 340 - Kenakalan Remaja - Bentuk, faktor, upaya pencegahan dan penanganan -->
+    <div>
+        <h3>340. Kenakalan Remaja - Bentuk, faktor, upaya pencegahan dan penanganan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 341 - Kependudukan - Sensus, registrasi, survei penduduk, komposisi penduduk -->
+    <div>
+        <h3>341. Kependudukan - Sensus, registrasi, survei penduduk, komposisi penduduk</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 342 - Kependudukan Indonesia -->
+    <div>
+        <h3>342. Kependudukan Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 343 - Kepulauan dan Negara Maritim -->
+    <div>
+        <h3>343. Kepulauan dan Negara Maritim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 344 - Kerajaan Hindu-Buddha Awal - Kutai, Tarumanagara -->
+    <div>
+        <h3>344. Kerajaan Hindu-Buddha Awal - Kutai, Tarumanagara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 345 - Kerajaan Islam di Indonesia Timur - Gowa-Tallo, Ternate, Tidore -->
+    <div>
+        <h3>345. Kerajaan Islam di Indonesia Timur - Gowa-Tallo, Ternate, Tidore</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 346 - Kerajaan Islam di Jawa - Demak, Pajang, Mataram -->
+    <div>
+        <h3>346. Kerajaan Islam di Jawa - Demak, Pajang, Mataram</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 347 - Kerajaan Islam di Maluku - Ternate, Tidore -->
+    <div>
+        <h3>347. Kerajaan Islam di Maluku - Ternate, Tidore</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 348 - Kerajaan Islam di Sulawesi - Gowa-Tallo, Bone -->
+    <div>
+        <h3>348. Kerajaan Islam di Sulawesi - Gowa-Tallo, Bone</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 349 - Kerajaan Islam di Sumatera - Samudera Pasai, Aceh -->
+    <div>
+        <h3>349. Kerajaan Islam di Sumatera - Samudera Pasai, Aceh</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 350 - Kerajaan Kediri, Singasari, Majapahit - Airlangga, Ken Arok, Gajah Mada, Hayam Wuruk, Sumpah Palapa -->
+    <div>
+        <h3>350. Kerajaan Kediri, Singasari, Majapahit - Airlangga, Ken Arok, Gajah Mada, Hayam Wuruk, Sumpah Palapa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 351 - Kerajaan Kutai dan Tarumanagara - Prasasti Yupa, Ciaruteun -->
+    <div>
+        <h3>351. Kerajaan Kutai dan Tarumanagara - Prasasti Yupa, Ciaruteun</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 352 - Kerajaan Mataram Kuno - Wangsa Sanjaya dan Syailendra, Borobudur, Prambanan -->
+    <div>
+        <h3>352. Kerajaan Mataram Kuno - Wangsa Sanjaya dan Syailendra, Borobudur, Prambanan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 353 - Kerajaan Sriwijaya - Kejayaan, pengaruh, peninggalan, talasokrasi -->
+    <div>
+        <h3>353. Kerajaan Sriwijaya - Kejayaan, pengaruh, peninggalan, talasokrasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 354 - Kerajaan-kerajaan Islam Awal - Samudera Pasai, Malaka, Demak, Banten, Cirebon, Mataram Islam -->
+    <div>
+        <h3>354. Kerajaan-kerajaan Islam Awal - Samudera Pasai, Malaka, Demak, Banten, Cirebon, Mataram Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 355 - Kerja Sama, Akomodasi, Asimilasi, Akulturasi - Definisi, contoh, proses integrasi sosial -->
+    <div>
+        <h3>355. Kerja Sama, Akomodasi, Asimilasi, Akulturasi - Definisi, contoh, proses integrasi sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 356 - Kerjasama Bilateral, Regional, Multilateral - Definisi, contoh, manfaat -->
+    <div>
+        <h3>356. Kerjasama Bilateral, Regional, Multilateral - Definisi, contoh, manfaat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 357 - Kerjasama Ekonomi Internasional - Bilateral, regional, multilateral; IMF, World Bank, ADB, WTO -->
+    <div>
+        <h3>357. Kerjasama Ekonomi Internasional - Bilateral, regional, multilateral; IMF, World Bank, ADB, WTO</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 358 - Kerjasama Internasional dan Regional -->
+    <div>
+        <h3>358. Kerjasama Internasional dan Regional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 359 - Kerjasama Selatan-Selatan dan Triangular - Bantuan teknis, solidaritas -->
+    <div>
+        <h3>359. Kerjasama Selatan-Selatan dan Triangular - Bantuan teknis, solidaritas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 360 - Keruntuhan VOC dan Pemerintahan Hindia Belanda -->
+    <div>
+        <h3>360. Keruntuhan VOC dan Pemerintahan Hindia Belanda</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 361 - Kerusakan Lingkungan Hidup - Deforestasi, pencemaran, abrasi, banjir, longsor, degradasi -->
+    <div>
+        <h3>361. Kerusakan Lingkungan Hidup - Deforestasi, pencemaran, abrasi, banjir, longsor, degradasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 362 - Kesadaran Hukum -->
+    <div>
+        <h3>362. Kesadaran Hukum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 363 - Kesadaran Sejarah -->
+    <div>
+        <h3>363. Kesadaran Sejarah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 364 - Keseimbangan Pasar (Ekuilibrium) - Harga dan kuantitas keseimbangan, excess demand, excess supply -->
+    <div>
+        <h3>364. Keseimbangan Pasar (Ekuilibrium) - Harga dan kuantitas keseimbangan, excess demand, excess supply</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 365 - Kesenian dan Ekspresi Budaya -->
+    <div>
+        <h3>365. Kesenian dan Ekspresi Budaya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 366 - Kesenian dan Kreativitas Budaya - Seni rupa, musik, tari, teater, sastra, kriya -->
+    <div>
+        <h3>366. Kesenian dan Kreativitas Budaya - Seni rupa, musik, tari, teater, sastra, kriya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 367 - Kesenjangan Digital -->
+    <div>
+        <h3>367. Kesenjangan Digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 368 - Kesenjangan Wilayah - Penyebab, dampak, upaya pengurangan -->
+    <div>
+        <h3>368. Kesenjangan Wilayah - Penyebab, dampak, upaya pengurangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 369 - Kesetaraan Gender dan Pemberdayaan Perempuan - Indeks ketimpangan gender, kebijakan afirmasi -->
+    <div>
+        <h3>369. Kesetaraan Gender dan Pemberdayaan Perempuan - Indeks ketimpangan gender, kebijakan afirmasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 370 - Kesiapan Indonesia Menghadapi Perubahan Iklim - NDC, transisi energi -->
+    <div>
+        <h3>370. Kesiapan Indonesia Menghadapi Perubahan Iklim - NDC, transisi energi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 371 - Kesehatan Global dan Ketahanan Kesehatan - Pembelajaran dari pandemi -->
+    <div>
+        <h3>371. Kesehatan Global dan Ketahanan Kesehatan - Pembelajaran dari pandemi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 372 - Kesehatan Mental di Masyarakat - Stigma, akses layanan, dukungan sosial -->
+    <div>
+        <h3>372. Kesehatan Mental di Masyarakat - Stigma, akses layanan, dukungan sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 373 - Ketenagakerjaan dan Pasar Kerja - Upah minimum, hubungan industrial, PHK -->
+    <div>
+        <h3>373. Ketenagakerjaan dan Pasar Kerja - Upah minimum, hubungan industrial, PHK</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 374 - Ketenagakerjaan Indonesia -->
+    <div>
+        <h3>374. Ketenagakerjaan Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 375 - Ketimpangan Sosial - Definisi, teori (fungsional, konflik), bentuk, dampak -->
+    <div>
+        <h3>375. Ketimpangan Sosial - Definisi, teori (fungsional, konflik), bentuk, dampak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 376 - Keuangan Digital dan Fintech - Dompet digital, pinjaman online, risiko keamanan -->
+    <div>
+        <h3>376. Keuangan Digital dan Fintech - Dompet digital, pinjaman online, risiko keamanan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 377 - Keuangan Sosial Islam dan Pengentasan Kemiskinan -->
+    <div>
+        <h3>377. Keuangan Sosial Islam dan Pengentasan Kemiskinan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 378 - Kewarganegaraan Digital -->
+    <div>
+        <h3>378. Kewarganegaraan Digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 379 - Kewarganegaraan dan Identitas Nasional -->
+    <div>
+        <h3>379. Kewarganegaraan dan Identitas Nasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 380 - Kewirausahaan - Karakter, proses, perencanaan bisnis -->
+    <div>
+        <h3>380. Kewirausahaan - Karakter, proses, perencanaan bisnis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 381 - Klasifikasi Iklim - Koppen, Schmidt-Ferguson, Oldeman -->
+    <div>
+        <h3>381. Klasifikasi Iklim - Koppen, Schmidt-Ferguson, Oldeman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 382 - Kolonialisme dan Imperialisme -->
+    <div>
+        <h3>382. Kolonialisme dan Imperialisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 383 - Kolonialisme di Indonesia -->
+    <div>
+        <h3>383. Kolonialisme di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 384 - Komisi Pemberantasan Korupsi (KPK) -->
+    <div>
+        <h3>384. Komisi Pemberantasan Korupsi (KPK)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 385 - Komoditas dan Perdagangan -->
+    <div>
+        <h3>385. Komoditas dan Perdagangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 386 - Komunikasi - Perkembangan, dampak sosial -->
+    <div>
+        <h3>386. Komunikasi - Perkembangan, dampak sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 387 - Komunikasi Politik -->
+    <div>
+        <h3>387. Komunikasi Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 388 - Komunitas Adat dan Hak Ulayat - Pengakuan negara, konflik agraria, revitalisasi adat -->
+    <div>
+        <h3>388. Komunitas Adat dan Hak Ulayat - Pengakuan negara, konflik agraria, revitalisasi adat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 389 - Komunitas dan Ruang Publik - Fungsi ruang publik, privatisasi -->
+    <div>
+        <h3>389. Komunitas dan Ruang Publik - Fungsi ruang publik, privatisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 390 - Konferensi Meja Bundar (1949) - Pengakuan kedaulatan, RIS -->
+    <div>
+        <h3>390. Konferensi Meja Bundar (1949) - Pengakuan kedaulatan, RIS</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 391 - Konflik dan Resolusi Konflik Internasional -->
+    <div>
+        <h3>391. Konflik dan Resolusi Konflik Internasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 392 - Konflik Komunal di Era Reformasi - Poso, Ambon, Sambas, Sampit, resolusi damai -->
+    <div>
+        <h3>392. Konflik Komunal di Era Reformasi - Poso, Ambon, Sambas, Sampit, resolusi damai</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 393 - Konflik SARA -->
+    <div>
+        <h3>393. Konflik SARA</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 394 - Konflik Sosial - Sumber, jenis, resolusi -->
+    <div>
+        <h3>394. Konflik Sosial - Sumber, jenis, resolusi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 395 - Konflik Sosial di Indonesia - SARA, sumber daya -->
+    <div>
+        <h3>395. Konflik Sosial di Indonesia - SARA, sumber daya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 396 - Konflik Sumber Daya -->
+    <div>
+        <h3>396. Konflik Sumber Daya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 397 - Konfrontasi Malaysia - Ganyang Malaysia, Dwikora -->
+    <div>
+        <h3>397. Konfrontasi Malaysia - Ganyang Malaysia, Dwikora</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 398 - Kongsi Dagang (VOC, EIC) -->
+    <div>
+        <h3>398. Kongsi Dagang (VOC, EIC)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 399 - Konservasi Sumber Daya Alam - Prinsip, metode, implementasi -->
+    <div>
+        <h3>399. Konservasi Sumber Daya Alam - Prinsip, metode, implementasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 400 - Konsolidasi Demokrasi -->
+    <div>
+        <h3>400. Konsolidasi Demokrasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 401 - Konstitusi dan UUD -->
+    <div>
+        <h3>401. Konstitusi dan UUD</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 402 - Konstitusi Indonesia -->
+    <div>
+        <h3>402. Konstitusi Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 403 - Konstruksi Sosial -->
+    <div>
+        <h3>403. Konstruksi Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 404 - Kontrol Sosial - Bentuk, fungsi, efektivitas -->
+    <div>
+        <h3>404. Kontrol Sosial - Bentuk, fungsi, efektivitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 405 - Kontroversi dan Mitos dalam Sejarah - Revisi sejarah, debat akademik -->
+    <div>
+        <h3>405. Kontroversi dan Mitos dalam Sejarah - Revisi sejarah, debat akademik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 406 - Koperasi dan UMKM - Peran, permasalahan, pemberdayaan, kemitraan -->
+    <div>
+        <h3>406. Koperasi dan UMKM - Peran, permasalahan, pemberdayaan, kemitraan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 407 - Korupsi dan Politik Uang -->
+    <div>
+        <h3>407. Korupsi dan Politik Uang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 408 - Korupsi dan Upaya Pemberantasannya - Definisi, jenis, KPK -->
+    <div>
+        <h3>408. Korupsi dan Upaya Pemberantasannya - Definisi, jenis, KPK</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 409 - Korupsi, Kolusi, Nepotisme (KKN) - Praktek, kritik -->
+    <div>
+        <h3>409. Korupsi, Kolusi, Nepotisme (KKN) - Praktek, kritik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 410 - Kota dan Perkembangannya -->
+    <div>
+        <h3>410. Kota dan Perkembangannya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 411 - Kredit Usaha Rakyat (KUR) -->
+    <div>
+        <h3>411. Kredit Usaha Rakyat (KUR)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 412 - Kriminalitas - Kejahatan kerah putih, kerah biru, kejahatan terorganisir, kejahatan dunia maya -->
+    <div>
+        <h3>412. Kriminalitas - Kejahatan kerah putih, kerah biru, kejahatan terorganisir, kejahatan dunia maya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 413 - Kriminalitas Transnasional - Narkoba, human trafficking, cyber crime -->
+    <div>
+        <h3>413. Kriminalitas Transnasional - Narkoba, human trafficking, cyber crime</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 414 - Krisis Moneter 1997-1998 - Jatuhnya rupiah, IMF, PHK massal -->
+    <div>
+        <h3>414. Krisis Moneter 1997-1998 - Jatuhnya rupiah, IMF, PHK massal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 415 - Kualitas Penduduk - Indeks Pembangunan Manusia (IPM), pendidikan, kesehatan, pendapatan -->
+    <div>
+        <h3>415. Kualitas Penduduk - Indeks Pembangunan Manusia (IPM), pendidikan, kesehatan, pendapatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 416 - Lahan dan Pertanian -->
+    <div>
+        <h3>416. Lahan dan Pertanian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 417 - Lahirnya Orde Baru - Dualisme kepemimpinan, ABRI, stabilisasi -->
+    <div>
+        <h3>417. Lahirnya Orde Baru - Dualisme kepemimpinan, ABRI, stabilisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 418 - Lambang Negara -->
+    <div>
+        <h3>418. Lambang Negara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 419 - Laporan Keuangan - Neraca, laba rugi, arus kas -->
+    <div>
+        <h3>419. Laporan Keuangan - Neraca, laba rugi, arus kas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 420 - Laut dan Samudera - Morfologi, sifat fisika-kimia, arus -->
+    <div>
+        <h3>420. Laut dan Samudera - Morfologi, sifat fisika-kimia, arus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 421 - Ledakan Penduduk dan Pengendaliannya - Program KB, keluarga berencana -->
+    <div>
+        <h3>421. Ledakan Penduduk dan Pengendaliannya - Program KB, keluarga berencana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 422 - Lembaga Eksekutif - Fungsi, struktur, kinerja -->
+    <div>
+        <h3>422. Lembaga Eksekutif - Fungsi, struktur, kinerja</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 423 - Lembaga Keuangan Non-Bank Syariah - Asuransi syariah, pegadaian syariah, pasar modal syariah -->
+    <div>
+        <h3>423. Lembaga Keuangan Non-Bank Syariah - Asuransi syariah, pegadaian syariah, pasar modal syariah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 424 - Lembaga Legislatif - Fungsi, struktur, kinerja -->
+    <div>
+        <h3>424. Lembaga Legislatif - Fungsi, struktur, kinerja</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 425 - Lembaga Sosial - Keluarga, pendidikan, ekonomi, agama, politik - fungsi dan peran -->
+    <div>
+        <h3>425. Lembaga Sosial - Keluarga, pendidikan, ekonomi, agama, politik - fungsi dan peran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 426 - Lembaga Tinggi Negara Indonesia -->
+    <div>
+        <h3>426. Lembaga Tinggi Negara Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 427 - Lembaga Yudikatif - Fungsi, struktur, kinerja -->
+    <div>
+        <h3>427. Lembaga Yudikatif - Fungsi, struktur, kinerja</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 428 - Lembur dan Aspek Ketenagakerjaan (Upah, Produktivitas, Kesejahteraan, Kesehatan, Keselamatan, Regulasi, Serikat Pekerja, PHK, Jaminan Sosial, Pensiun, dll.) -->
+    <div>
+        <h3>428. Lembur dan Aspek Ketenagakerjaan (Upah, Produktivitas, Kesejahteraan, Kesehatan, Keselamatan, Regulasi, Serikat Pekerja, PHK, Jaminan Sosial, Pensiun, dll.)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 429 - Letak Astronomis, Geografis, dan Geologis Indonesia - Pengaruh terhadap iklim, waktu, kondisi alam -->
+    <div>
+        <h3>429. Letak Astronomis, Geografis, dan Geologis Indonesia - Pengaruh terhadap iklim, waktu, kondisi alam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 430 - Liberalisme dan Politik Etis - Liberalisme ekonomi, edukasi, irigasi, transmigrasi -->
+    <div>
+        <h3>430. Liberalisme dan Politik Etis - Liberalisme ekonomi, edukasi, irigasi, transmigrasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 431 - Lingkungan dan Politik Global -->
+    <div>
+        <h3>431. Lingkungan dan Politik Global</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 432 - Lingkungan Hidup dan Ekosistem - Komponen, interaksi, keseimbangan -->
+    <div>
+        <h3>432. Lingkungan Hidup dan Ekosistem - Komponen, interaksi, keseimbangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 433 - Literasi dan Inklusi Keuangan - Pentingnya, survei OJK, strategi nasional -->
+    <div>
+        <h3>433. Literasi dan Inklusi Keuangan - Pentingnya, survei OJK, strategi nasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 434 - Literasi Kewarganegaraan dan Pendidikan Demokrasi - Pendidikan pemilih, civic engagement -->
+    <div>
+        <h3>434. Literasi Kewarganegaraan dan Pendidikan Demokrasi - Pendidikan pemilih, civic engagement</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 435 - Litosfer - Batuan, tektonik lempeng, gempa, gunung api, persebaran -->
+    <div>
+        <h3>435. Litosfer - Batuan, tektonik lempeng, gempa, gunung api, persebaran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 436 - Manajemen - Fungsi, tingkat, keterampilan -->
+    <div>
+        <h3>436. Manajemen - Fungsi, tingkat, keterampilan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 437 - Manajemen Keuangan -->
+    <div>
+        <h3>437. Manajemen Keuangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 438 - Manajemen Pemasaran - Bauran pemasaran, segmentasi -->
+    <div>
+        <h3>438. Manajemen Pemasaran - Bauran pemasaran, segmentasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 439 - Manajemen Risiko dan Asuransi - Prinsip, jenis asuransi, premi, klaim -->
+    <div>
+        <h3>439. Manajemen Risiko dan Asuransi - Prinsip, jenis asuransi, premi, klaim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 440 - Manajemen Sumber Daya Manusia -->
+    <div>
+        <h3>440. Manajemen Sumber Daya Manusia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 441 - Manusia dan Sejarah - Subjek dan objek, peran individu -->
+    <div>
+        <h3>441. Manusia dan Sejarah - Subjek dan objek, peran individu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 442 - Manusia sebagai Makhluk Sosial dan Ekonomi - Homo socius, homo economicus, kebutuhan dan keinginan -->
+    <div>
+        <h3>442. Manusia sebagai Makhluk Sosial dan Ekonomi - Homo socius, homo economicus, kebutuhan dan keinginan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 443 - Manusia Purba dan Asal-usul Manusia - Australopithecus, Homo erectus, Homo sapiens, persebaran -->
+    <div>
+        <h3>443. Manusia Purba dan Asal-usul Manusia - Australopithecus, Homo erectus, Homo sapiens, persebaran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 444 - Masa Demokrasi Liberal 1950-1959 -->
+    <div>
+        <h3>444. Masa Demokrasi Liberal 1950-1959</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 445 - Masa Demokrasi Terpimpin 1959-1965 -->
+    <div>
+        <h3>445. Masa Demokrasi Terpimpin 1959-1965</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 446 - Masa Depan Demokrasi Indonesia - Tantangan digitalisasi, populisme -->
+    <div>
+        <h3>446. Masa Depan Demokrasi Indonesia - Tantangan digitalisasi, populisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 447 - Masa Depan Indonesia -->
+    <div>
+        <h3>447. Masa Depan Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 448 - Masa Depan Politik Global -->
+    <div>
+        <h3>448. Masa Depan Politik Global</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 449 - Masa Orde Baru 1966-1998 -->
+    <div>
+        <h3>449. Masa Orde Baru 1966-1998</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 450 - Masa Reformasi 1998-Sekarang -->
+    <div>
+        <h3>450. Masa Reformasi 1998-Sekarang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 451 - Masalah, Rumusan, Tujuan, Manfaat Penelitian - Karakteristik, perumusan -->
+    <div>
+        <h3>451. Masalah, Rumusan, Tujuan, Manfaat Penelitian - Karakteristik, perumusan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 452 - Masyarakat - Pengertian, tipe, perkembangan -->
+    <div>
+        <h3>452. Masyarakat - Pengertian, tipe, perkembangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 453 - Masyarakat Adat di Indonesia -->
+    <div>
+        <h3>453. Masyarakat Adat di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 454 - Masyarakat Adat dan Komunitas Lokal - Baduy, Samin, Dayak, Toraja, Anak Dalam -->
+    <div>
+        <h3>454. Masyarakat Adat dan Komunitas Lokal - Baduy, Samin, Dayak, Toraja, Anak Dalam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 455 - Masyarakat Digital dan Era Disrupsi - Media sosial, komunitas virtual, perubahan interaksi -->
+    <div>
+        <h3>455. Masyarakat Digital dan Era Disrupsi - Media sosial, komunitas virtual, perubahan interaksi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 456 - Masyarakat Indonesia - Karakteristik, keanekaragaman -->
+    <div>
+        <h3>456. Masyarakat Indonesia - Karakteristik, keanekaragaman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 457 - Masyarakat Multikultural - Ciri, faktor pembentuk, tantangan, integrasi nasional -->
+    <div>
+        <h3>457. Masyarakat Multikultural - Ciri, faktor pembentuk, tantangan, integrasi nasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 458 - Masyarakat Sipil dan Organisasi Non-Pemerintah -->
+    <div>
+        <h3>458. Masyarakat Sipil dan Organisasi Non-Pemerintah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 459 - Media dan Politik di Indonesia -->
+    <div>
+        <h3>459. Media dan Politik di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 460 - Media Massa Perjuangan - Medan Prijaji, pers pergerakan -->
+    <div>
+        <h3>460. Media Massa Perjuangan - Medan Prijaji, pers pergerakan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 461 - Metode Kualitatif - Wawancara, observasi, FGD -->
+    <div>
+        <h3>461. Metode Kualitatif - Wawancara, observasi, FGD</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 462 - Metode Kuantitatif - Survei, eksperimen -->
+    <div>
+        <h3>462. Metode Kuantitatif - Survei, eksperimen</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 463 - Metode Penelitian Sosial - Kualitatif, kuantitatif, etnografi -->
+    <div>
+        <h3>463. Metode Penelitian Sosial - Kualitatif, kuantitatif, etnografi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 464 - Metode Penelitian Sosial Sederhana - Observasi, wawancara, angket, studi dokumen -->
+    <div>
+        <h3>464. Metode Penelitian Sosial Sederhana - Observasi, wawancara, angket, studi dokumen</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 465 - Metode Sejarah dan Penelitian Sejarah - Heuristik, kritik (ekstern/internal), interpretasi, historiografi -->
+    <div>
+        <h3>465. Metode Sejarah dan Penelitian Sejarah - Heuristik, kritik (ekstern/internal), interpretasi, historiografi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 466 - Metodologi Penelitian Ekonomi -->
+    <div>
+        <h3>466. Metodologi Penelitian Ekonomi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 467 - Metodologi Penelitian Politik -->
+    <div>
+        <h3>467. Metodologi Penelitian Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 468 - Migrasi Internasional - TKI/TKW, migran dan pengungsi -->
+    <div>
+        <h3>468. Migrasi Internasional - TKI/TKW, migran dan pengungsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 469 - Migrasi Tenaga Kerja Terampil dan Brain Drain - Fenomena, penyebab, dampak -->
+    <div>
+        <h3>469. Migrasi Tenaga Kerja Terampil dan Brain Drain - Fenomena, penyebab, dampak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 470 - Migrasi Austronesia dan Perkembangan Teknologi - Perahu cadik, bercocok tanam, perundagian -->
+    <div>
+        <h3>470. Migrasi Austronesia dan Perkembangan Teknologi - Perahu cadik, bercocok tanam, perundagian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 471 - Migrant dan Pengungsi -->
+    <div>
+        <h3>471. Migrant dan Pengungsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 472 - Mineral dan Sumber Daya Geologi - Jenis, persebaran, pemanfaatan -->
+    <div>
+        <h3>472. Mineral dan Sumber Daya Geologi - Jenis, persebaran, pemanfaatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 473 - Mobilitas Penduduk - Urbanisasi, transmigrasi, sirkuler, komuter, faktor pendorong-penarik -->
+    <div>
+        <h3>473. Mobilitas Penduduk - Urbanisasi, transmigrasi, sirkuler, komuter, faktor pendorong-penarik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 474 - Mobilitas Sosial - Vertikal (naik/turun), horizontal, antargenerasi, faktor penghambat -->
+    <div>
+        <h3>474. Mobilitas Sosial - Vertikal (naik/turun), horizontal, antargenerasi, faktor penghambat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 475 - Modal Sosial di Indonesia -->
+    <div>
+        <h3>475. Modal Sosial di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 476 - Modernisasi dan Westernisasi - Dampak positif dan negatif, sikap selektif -->
+    <div>
+        <h3>476. Modernisasi dan Westernisasi - Dampak positif dan negatif, sikap selektif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 477 - Nasionalisme dan Unifikasi Italia/Jerman - Cavour, Garibaldi, Bismarck -->
+    <div>
+        <h3>477. Nasionalisme dan Unifikasi Italia/Jerman - Cavour, Garibaldi, Bismarck</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 478 - Negara Berkembang dan Isu Pembangunan -->
+    <div>
+        <h3>478. Negara Berkembang dan Isu Pembangunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 479 - Negara Maju dan Negara Berkembang - Kriteria, sebaran, ciri-ciri, kerjasama pembangunan -->
+    <div>
+        <h3>479. Negara Maju dan Negara Berkembang - Kriteria, sebaran, ciri-ciri, kerjasama pembangunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 480 - Negara Maju dan Tantangan Post-Industrial -->
+    <div>
+        <h3>480. Negara Maju dan Tantangan Post-Industrial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 481 - Neraca Pembayaran dan Devisa - Komponen, surplus/defisit, cadangan devisa, kurs valuta asing -->
+    <div>
+        <h3>481. Neraca Pembayaran dan Devisa - Komponen, surplus/defisit, cadangan devisa, kurs valuta asing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 482 - Nilai dan Norma Sosial - Definisi, fungsi, macam-macam nilai dan norma, sanksi -->
+    <div>
+        <h3>482. Nilai dan Norma Sosial - Definisi, fungsi, macam-macam nilai dan norma, sanksi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 483 - Nilai Budaya dan Kearifan Lokal - Eksistensi, revitalisasi, pelestarian di era global -->
+    <div>
+        <h3>483. Nilai Budaya dan Kearifan Lokal - Eksistensi, revitalisasi, pelestarian di era global</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 484 - Opini Publik dan Komunikasi Politik -->
+    <div>
+        <h3>484. Opini Publik dan Komunikasi Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 485 - Organisasi Internasional - PBB, ASEAN, Uni Eropa -->
+    <div>
+        <h3>485. Organisasi Internasional - PBB, ASEAN, Uni Eropa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 486 - Organisasi Pergerakan - Sarekat Islam, Indische Partij, PKI, PNI, Perhimpunan Indonesia -->
+    <div>
+        <h3>486. Organisasi Pergerakan - Sarekat Islam, Indische Partij, PKI, PNI, Perhimpunan Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 487 - Organisasi Pergerakan Nasional Awal - Budi Utomo (1908), Sarekat Islam -->
+    <div>
+        <h3>487. Organisasi Pergerakan Nasional Awal - Budi Utomo (1908), Sarekat Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 488 - Otoritas Jasa Keuangan (OJK) dan LPS - Fungsi, peran, perlindungan konsumen -->
+    <div>
+        <h3>488. Otoritas Jasa Keuangan (OJK) dan LPS - Fungsi, peran, perlindungan konsumen</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 489 - Otonomi Daerah dan Desentralisasi Fiskal -->
+    <div>
+        <h3>489. Otonomi Daerah dan Desentralisasi Fiskal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 490 - Otonomi Daerah dan Tata Ruang - Desentralisasi, perencanaan tata ruang, konflik lahan -->
+    <div>
+        <h3>490. Otonomi Daerah dan Tata Ruang - Desentralisasi, perencanaan tata ruang, konflik lahan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 491 - Pajak - Fungsi, jenis (langsung/tidak langsung, PPh, PPN, PBB), asas pemungutan, tarif -->
+    <div>
+        <h3>491. Pajak - Fungsi, jenis (langsung/tidak langsung, PPh, PPN, PBB), asas pemungutan, tarif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 492 - Pangan, Energi, dan Air - Krisis global, ketahanan nasional -->
+    <div>
+        <h3>492. Pangan, Energi, dan Air - Krisis global, ketahanan nasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 493 - Pariwisata - Potensi, jenis, pengembangan -->
+    <div>
+        <h3>493. Pariwisata - Potensi, jenis, pengembangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 494 - Pariwisata Budaya -->
+    <div>
+        <h3>494. Pariwisata Budaya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 495 - Partai Nasional Indonesia (1927) - Soekarno -->
+    <div>
+        <h3>495. Partai Nasional Indonesia (1927) - Soekarno</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 496 - Partai Politik dan Sistem Kepartaian -->
+    <div>
+        <h3>496. Partai Politik dan Sistem Kepartaian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 497 - Partai Politik di Indonesia -->
+    <div>
+        <h3>497. Partai Politik di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 498 - Partisipasi Masyarakat dalam Pembangunan -->
+    <div>
+        <h3>498. Partisipasi Masyarakat dalam Pembangunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 499 - Pasar Input - Tenaga kerja, modal, tanah -->
+    <div>
+        <h3>499. Pasar Input - Tenaga kerja, modal, tanah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 500 - Pasar Modal Indonesia -->
+    <div>
+        <h3>500. Pasar Modal Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 501 - Pasar Persaingan Sempurna - Ciri, kebaikan, kelemahan, keuntungan normal -->
+    <div>
+        <h3>501. Pasar Persaingan Sempurna - Ciri, kebaikan, kelemahan, keuntungan normal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 502 - Pasar Persaingan Tidak Sempurna - Monopoli, oligopoli, monopolistik - ciri, contoh, dampak -->
+    <div>
+        <h3>502. Pasar Persaingan Tidak Sempurna - Monopoli, oligopoli, monopolistik - ciri, contoh, dampak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 503 - PBB dan Badan-badan Khusus - UNESCO, WHO, ILO, FAO, UNICEF -->
+    <div>
+        <h3>503. PBB dan Badan-badan Khusus - UNESCO, WHO, ILO, FAO, UNICEF</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 504 - Pedosfer - Proses pembentukan tanah, jenis tanah di Indonesia, kesuburan, konservasi -->
+    <div>
+        <h3>504. Pedosfer - Proses pembentukan tanah, jenis tanah di Indonesia, kesuburan, konservasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 505 - Pelaporan dan Publikasi Hasil Penelitian - Sistematika laporan, etika publikasi -->
+    <div>
+        <h3>505. Pelaporan dan Publikasi Hasil Penelitian - Sistematika laporan, etika publikasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 506 - Pelestarian Budaya -->
+    <div>
+        <h3>506. Pelestarian Budaya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 507 - Pemanasan Global dan Perubahan Iklim - Penyebab, dampak, upaya adaptasi dan mitigasi -->
+    <div>
+        <h3>507. Pemanasan Global dan Perubahan Iklim - Penyebab, dampak, upaya adaptasi dan mitigasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 508 - Pembagian Wilayah Indonesia - Waktu, administratif, geografis -->
+    <div>
+        <h3>508. Pembagian Wilayah Indonesia - Waktu, administratif, geografis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 509 - Pembangunan Berkelanjutan dan Ekogreen - Konsep, indikator, peran masyarakat, kebijakan -->
+    <div>
+        <h3>509. Pembangunan Berkelanjutan dan Ekogreen - Konsep, indikator, peran masyarakat, kebijakan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 510 - Pembangunan Berkelanjutan di Indonesia -->
+    <div>
+        <h3>510. Pembangunan Berkelanjutan di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 511 - Pembangunan Ekonomi - Indikator, strategi, masalah -->
+    <div>
+        <h3>511. Pembangunan Ekonomi - Indikator, strategi, masalah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 512 - Pembangunan Internasional -->
+    <div>
+        <h3>512. Pembangunan Internasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 513 - Pembangunan Lima Tahun (Pelita) - Repelita, swasembada beras, industrialisasi -->
+    <div>
+        <h3>513. Pembangunan Lima Tahun (Pelita) - Repelita, swasembada beras, industrialisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 514 - Pembangunan Nasional dan Ketahanan Nasional -->
+    <div>
+        <h3>514. Pembangunan Nasional dan Ketahanan Nasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 515 - Pembangunan Sosial di Indonesia -->
+    <div>
+        <h3>515. Pembangunan Sosial di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 516 - Pembangunan Wilayah - Konsep, indikator, perencanaan -->
+    <div>
+        <h3>516. Pembangunan Wilayah - Konsep, indikator, perencanaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 517 - Pembentukan Negara Kesatuan - RIS ke NKRI -->
+    <div>
+        <h3>517. Pembentukan Negara Kesatuan - RIS ke NKRI</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 518 - Pembentukan Pemerintahan Awal Republik - PPKI, UUD 1945, KNIP -->
+    <div>
+        <h3>518. Pembentukan Pemerintahan Awal Republik - PPKI, UUD 1945, KNIP</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 519 - Pemberdayaan Ekonomi Masyarakat -->
+    <div>
+        <h3>519. Pemberdayaan Ekonomi Masyarakat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 520 - Pemberontakan DI/TII - Kartosuwiryo, Daud Beureueh -->
+    <div>
+        <h3>520. Pemberontakan DI/TII - Kartosuwiryo, Daud Beureueh</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 521 - Pemberontakan PKI Madiun 1948 - Musso, Amir Syarifuddin -->
+    <div>
+        <h3>521. Pemberontakan PKI Madiun 1948 - Musso, Amir Syarifuddin</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 522 - Pemberontakan RMS, PRRI, Permesta - Konflik pusat-daerah, Soumokil -->
+    <div>
+        <h3>522. Pemberontakan RMS, PRRI, Permesta - Konflik pusat-daerah, Soumokil</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 523 - Pemekaran Wilayah dan Daerah Otonom Baru - Syarat, proses, dampak -->
+    <div>
+        <h3>523. Pemekaran Wilayah dan Daerah Otonom Baru - Syarat, proses, dampak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 524 - Pemetaan Sosial-Ekonomi -->
+    <div>
+        <h3>524. Pemetaan Sosial-Ekonomi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 525 - Pemilihan Umum dan Partai Politik -->
+    <div>
+        <h3>525. Pemilihan Umum dan Partai Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 526 - Pemilihan Umum di Indonesia - Sejarah, sistem, perkembangan, fungsi partai -->
+    <div>
+        <h3>526. Pemilihan Umum di Indonesia - Sejarah, sistem, perkembangan, fungsi partai</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 527 - Pemuda dan Partisipasi Politik -->
+    <div>
+        <h3>527. Pemuda dan Partisipasi Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 528 - Pemuda dan Perubahan Sosial -->
+    <div>
+        <h3>528. Pemuda dan Perubahan Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 529 - Penataan Politik Orde Baru - PPP, Golkar, PDI, asas tunggal Pancasila, Pemilu -->
+    <div>
+        <h3>529. Penataan Politik Orde Baru - PPP, Golkar, PDI, asas tunggal Pancasila, Pemilu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 530 - Penawaran (Supply) - Hukum penawaran, kurva, fungsi, faktor yang mempengaruhi -->
+    <div>
+        <h3>530. Penawaran (Supply) - Hukum penawaran, kurva, fungsi, faktor yang mempengaruhi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 531 - Pendapatan Nasional - PDB per kapita, metode penghitungan -->
+    <div>
+        <h3>531. Pendapatan Nasional - PDB per kapita, metode penghitungan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 532 - Pendekatan Interdisipliner dalam IPS - Geografi, sosiologi, ekonomi, sejarah, antropologi, politik -->
+    <div>
+        <h3>532. Pendekatan Interdisipliner dalam IPS - Geografi, sosiologi, ekonomi, sejarah, antropologi, politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 533 - Pendekatan Penelitian Sosial - Mixed method -->
+    <div>
+        <h3>533. Pendekatan Penelitian Sosial - Mixed method</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 534 - Pendirian Batavia - Jan Pieterszoon Coen, Jayakarta -->
+    <div>
+        <h3>534. Pendirian Batavia - Jan Pieterszoon Coen, Jayakarta</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 535 - Pendidikan Nasional - Taman Siswa (Ki Hajar Dewantara) -->
+    <div>
+        <h3>535. Pendidikan Nasional - Taman Siswa (Ki Hajar Dewantara)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 536 - Pendidikan untuk Pembangunan Berkelanjutan -->
+    <div>
+        <h3>536. Pendidikan untuk Pembangunan Berkelanjutan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 537 - Pendudukan Jepang di Indonesia - Masuknya Jepang, propaganda, pemerintahan militer -->
+    <div>
+        <h3>537. Pendudukan Jepang di Indonesia - Masuknya Jepang, propaganda, pemerintahan militer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 538 - Pengangguran - Friksi, struktural, siklis, teknologi -->
+    <div>
+        <h3>538. Pengangguran - Friksi, struktural, siklis, teknologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 539 - Pengangguran dan Setengah Pengangguran - Penyebab, dampak, kebijakan -->
+    <div>
+        <h3>539. Pengangguran dan Setengah Pengangguran - Penyebab, dampak, kebijakan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 540 - Pengaruh Hindu-Buddha di Indonesia - Hipotesis masuknya -->
+    <div>
+        <h3>540. Pengaruh Hindu-Buddha di Indonesia - Hipotesis masuknya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 541 - Pengaruh Kolonial pada Masyarakat -->
+    <div>
+        <h3>541. Pengaruh Kolonial pada Masyarakat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 542 - Pengendalian Sosial - Preventif, represif, kuratif; agen pengendalian sosial -->
+    <div>
+        <h3>542. Pengendalian Sosial - Preventif, represif, kuratif; agen pengendalian sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 543 - Pengertian dan Kegunaan Sejarah - Etimologi, definisi ahli, sejarah sebagai peristiwa, kisah, ilmu, seni -->
+    <div>
+        <h3>543. Pengertian dan Kegunaan Sejarah - Etimologi, definisi ahli, sejarah sebagai peristiwa, kisah, ilmu, seni</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 544 - Pengertian dan Ruang Lingkup Antropologi - Antropologi fisik, budaya, arkeologi, linguistik -->
+    <div>
+        <h3>544. Pengertian dan Ruang Lingkup Antropologi - Antropologi fisik, budaya, arkeologi, linguistik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 545 - Pengertian dan Ruang Lingkup Geografi - Konsep, objek studi, pendekatan (keruangan, ekologi, kompleks wilayah) -->
+    <div>
+        <h3>545. Pengertian dan Ruang Lingkup Geografi - Konsep, objek studi, pendekatan (keruangan, ekologi, kompleks wilayah)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 546 - Pengertian dan Ruang Lingkup Ilmu Politik -->
+    <div>
+        <h3>546. Pengertian dan Ruang Lingkup Ilmu Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 547 - Pengertian dan Ruang Lingkup Sosiologi - Auguste Comte, Emile Durkheim, Max Weber, objek studi -->
+    <div>
+        <h3>547. Pengertian dan Ruang Lingkup Sosiologi - Auguste Comte, Emile Durkheim, Max Weber, objek studi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 548 - Pengertian Ilmu Ekonomi - Definisi, metode, ruang lingkup -->
+    <div>
+        <h3>548. Pengertian Ilmu Ekonomi - Definisi, metode, ruang lingkup</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 549 - Penginderaan Jauh - Prinsip, citra satelit, foto udara, interpretasi -->
+    <div>
+        <h3>549. Penginderaan Jauh - Prinsip, citra satelit, foto udara, interpretasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 550 - Pengolahan Data Kependudukan -->
+    <div>
+        <h3>550. Pengolahan Data Kependudukan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 551 - Penjelajahan Samudra -->
+    <div>
+        <h3>551. Penjelajahan Samudra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 552 - Penelitian Lintas Disiplin -->
+    <div>
+        <h3>552. Penelitian Lintas Disiplin</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 553 - Peninggalan Hindu-Buddha - Candi, prasasti, sastra -->
+    <div>
+        <h3>553. Peninggalan Hindu-Buddha - Candi, prasasti, sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 554 - Peninggalan Islam - Masjid, naskah, tradisi -->
+    <div>
+        <h3>554. Peninggalan Islam - Masjid, naskah, tradisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 555 - Penulisan Karya Ilmiah Sosial/Terpadu -->
+    <div>
+        <h3>555. Penulisan Karya Ilmiah Sosial/Terpadu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 556 - Penyimpangan Sosial - Teori (labeling, differential association, anomie), jenis, faktor penyebab -->
+    <div>
+        <h3>556. Penyimpangan Sosial - Teori (labeling, differential association, anomie), jenis, faktor penyebab</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 557 - Peradaban Afrika Kuno (Ghana, Mali, Songhai) - Trans-Sahara, Mansa Musa -->
+    <div>
+        <h3>557. Peradaban Afrika Kuno (Ghana, Mali, Songhai) - Trans-Sahara, Mansa Musa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 558 - Peradaban Amerika Kuno (Maya, Aztek, Inka) - Kalender, piramida, Quipu -->
+    <div>
+        <h3>558. Peradaban Amerika Kuno (Maya, Aztek, Inka) - Kalender, piramida, Quipu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 559 - Peradaban Cina Klasik - Qin, Han, Tang, Song, jalur sutra -->
+    <div>
+        <h3>559. Peradaban Cina Klasik - Qin, Han, Tang, Song, jalur sutra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 560 - Peradaban India Kuno - Bangsa Arya, kasta, Maurya, Gupta -->
+    <div>
+        <h3>560. Peradaban India Kuno - Bangsa Arya, kasta, Maurya, Gupta</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 561 - Peradaban Lembah Indus - Mohenjo-Daro, Harappa, tata kota -->
+    <div>
+        <h3>561. Peradaban Lembah Indus - Mohenjo-Daro, Harappa, tata kota</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 562 - Peradaban Mesopotamia - Sumeria, Babilonia, Asyur, irigasi, tulisan paku, kodeks Hammurabi -->
+    <div>
+        <h3>562. Peradaban Mesopotamia - Sumeria, Babilonia, Asyur, irigasi, tulisan paku, kodeks Hammurabi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 563 - Peradaban Mesir Kuno - Sungai Nil, Firaun, piramida, hieroglif -->
+    <div>
+        <h3>563. Peradaban Mesir Kuno - Sungai Nil, Firaun, piramida, hieroglif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 564 - Peradaban Persia - Kekaisaran Akhemeniyah, Cyrus Agung -->
+    <div>
+        <h3>564. Peradaban Persia - Kekaisaran Akhemeniyah, Cyrus Agung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 565 - Peradaban Romawi - Republik, Kekaisaran, hukum Romawi -->
+    <div>
+        <h3>565. Peradaban Romawi - Republik, Kekaisaran, hukum Romawi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 566 - Peradaban Sungai Kuning (Huang He) - Dinasti Xia, Shang, Zhou, tulisan Cina kuno -->
+    <div>
+        <h3>566. Peradaban Sungai Kuning (Huang He) - Dinasti Xia, Shang, Zhou, tulisan Cina kuno</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 567 - Peradaban Yunani dan Romawi - Hukum, Pax Romana, keruntuhan -->
+    <div>
+        <h3>567. Peradaban Yunani dan Romawi - Hukum, Pax Romana, keruntuhan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 568 - Peradaban Yunani Kuno - Polis (Athena, Sparta), demokrasi, filsafat -->
+    <div>
+        <h3>568. Peradaban Yunani Kuno - Polis (Athena, Sparta), demokrasi, filsafat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 569 - Perairan Darat - Sungai, danau, rawa, air tanah -->
+    <div>
+        <h3>569. Perairan Darat - Sungai, danau, rawa, air tanah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 570 - Peranan Ulama dalam Perlawanan - Fatwa jihad, pesantren -->
+    <div>
+        <h3>570. Peranan Ulama dalam Perlawanan - Fatwa jihad, pesantren</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 571 - Perang Aceh - Teuku Umar, Cut Nyak Dien, Cut Meutia -->
+    <div>
+        <h3>571. Perang Aceh - Teuku Umar, Cut Nyak Dien, Cut Meutia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 572 - Perang Bali - Puputan Badung, Puputan Klungkung -->
+    <div>
+        <h3>572. Perang Bali - Puputan Badung, Puputan Klungkung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 573 - Perang Banjar - Pangeran Antasari -->
+    <div>
+        <h3>573. Perang Banjar - Pangeran Antasari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 574 - Perang Batak - Sisingamangaraja XII -->
+    <div>
+        <h3>574. Perang Batak - Sisingamangaraja XII</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 575 - Perang Dingin - NATO-Pakta Warsawa, lomba senjata, lomba antariksa -->
+    <div>
+        <h3>575. Perang Dingin - NATO-Pakta Warsawa, lomba senjata, lomba antariksa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 576 - Perang Diponegoro (1825-1830) - Penyebab, strategi, penangkapan, dampak -->
+    <div>
+        <h3>576. Perang Diponegoro (1825-1830) - Penyebab, strategi, penangkapan, dampak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 577 - Perang Dunia I - Penyebab, jalannya perang, dampak -->
+    <div>
+        <h3>577. Perang Dunia I - Penyebab, jalannya perang, dampak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 578 - Perang Dunia II - Blok Poros vs Sekutu, Holocaust, bom atom (Hiroshima-Nagasaki) -->
+    <div>
+        <h3>578. Perang Dunia II - Blok Poros vs Sekutu, Holocaust, bom atom (Hiroshima-Nagasaki)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 579 - Perang Gerilya - Jenderal Soedirman -->
+    <div>
+        <h3>579. Perang Gerilya - Jenderal Soedirman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 580 - Perang Padri - Tuanku Imam Bonjol, Kaum Padri vs Adat -->
+    <div>
+        <h3>580. Perang Padri - Tuanku Imam Bonjol, Kaum Padri vs Adat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 581 - Perang Salib - Penyebab, Salahuddin, dampak -->
+    <div>
+        <h3>581. Perang Salib - Penyebab, Salahuddin, dampak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 582 - Perbatasan dan Daerah Tertinggal -->
+    <div>
+        <h3>582. Perbatasan dan Daerah Tertinggal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 583 - Perbankan Syariah - Prinsip, akad, produk -->
+    <div>
+        <h3>583. Perbankan Syariah - Prinsip, akad, produk</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 584 - Perdagangan - Lokasi, pola, perkembangan -->
+    <div>
+        <h3>584. Perdagangan - Lokasi, pola, perkembangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 585 - Perdagangan Internasional - Manfaat, teori (Adam Smith, Ricardo, Heckscher-Ohlin), hambatan (tarif, kuota) -->
+    <div>
+        <h3>585. Perdagangan Internasional - Manfaat, teori (Adam Smith, Ricardo, Heckscher-Ohlin), hambatan (tarif, kuota)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 586 - Perdamaian Dunia dan Pasukan Garuda - Misi pemeliharaan perdamaian -->
+    <div>
+        <h3>586. Perdamaian Dunia dan Pasukan Garuda - Misi pemeliharaan perdamaian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 587 - Perempuan dan Pemberdayaan -->
+    <div>
+        <h3>587. Perempuan dan Pemberdayaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 588 - Perempuan dan Politik -->
+    <div>
+        <h3>588. Perempuan dan Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 589 - Perencanaan Kota Berkelanjutan -->
+    <div>
+        <h3>589. Perencanaan Kota Berkelanjutan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 590 - Perencanaan Partisipatif -->
+    <div>
+        <h3>590. Perencanaan Partisipatif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 591 - Perencanaan Pajak Pribadi - NPWP, SPT Tahunan, pajak penghasilan -->
+    <div>
+        <h3>591. Perencanaan Pajak Pribadi - NPWP, SPT Tahunan, pajak penghasilan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 592 - Perencanaan Keuangan Pribadi dan Keluarga - Tujuan, langkah-langkah, anggaran -->
+    <div>
+        <h3>592. Perencanaan Keuangan Pribadi dan Keluarga - Tujuan, langkah-langkah, anggaran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 593 - Perilaku Pemilih -->
+    <div>
+        <h3>593. Perilaku Pemilih</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 594 - Periode Antar Perang - Depresi Besar 1929 -->
+    <div>
+        <h3>594. Periode Antar Perang - Depresi Besar 1929</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 595 - Periodisasi, Kronologi, dan Historiografi - Pembabakan waktu, urutan kejadian, perkembangan penulisan sejarah -->
+    <div>
+        <h3>595. Periodisasi, Kronologi, dan Historiografi - Pembabakan waktu, urutan kejadian, perkembangan penulisan sejarah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 596 - Peristiwa Malari, Tanjung Priok, Lampung - Protes mahasiswa, kerusuhan -->
+    <div>
+        <h3>596. Peristiwa Malari, Tanjung Priok, Lampung - Protes mahasiswa, kerusuhan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 597 - Peristiwa Trikora dan Pembebasan Irian Barat - Komando Mandala, New York Agreement -->
+    <div>
+        <h3>597. Peristiwa Trikora dan Pembebasan Irian Barat - Komando Mandala, New York Agreement</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 598 - Perjanjian Perdagangan Bebas dan Tantangannya - CEPA, IJEPA, dampak -->
+    <div>
+        <h3>598. Perjanjian Perdagangan Bebas dan Tantangannya - CEPA, IJEPA, dampak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 599 - Perjuangan Diplomasi -->
+    <div>
+        <h3>599. Perjuangan Diplomasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 600 - Perjuangan Mempertahankan Kemerdekaan - NICA, Sekutu, perjuangan fisik dan diplomasi -->
+    <div>
+        <h3>600. Perjuangan Mempertahankan Kemerdekaan - NICA, Sekutu, perjuangan fisik dan diplomasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 601 - Perkebunan, Perikanan, Peternakan -->
+    <div>
+        <h3>601. Perkebunan, Perikanan, Peternakan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 602 - Perkembangan Demokrasi di Indonesia -->
+    <div>
+        <h3>602. Perkembangan Demokrasi di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 603 - Perkembangan Pendidikan Barat dan Islam -->
+    <div>
+        <h3>603. Perkembangan Pendidikan Barat dan Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 604 - Perkembangan Tulisan dan Angka - Alfabet Fenisia, angka Arab -->
+    <div>
+        <h3>604. Perkembangan Tulisan dan Angka - Alfabet Fenisia, angka Arab</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 605 - Perlawanan terhadap Kolonialisme -->
+    <div>
+        <h3>605. Perlawanan terhadap Kolonialisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 606 - Perlawanan terhadap VOC - Trunojoyo, Sultan Agung, Sultan Ageng Tirtayasa, Sultan Hasanuddin -->
+    <div>
+        <h3>606. Perlawanan terhadap VOC - Trunojoyo, Sultan Agung, Sultan Ageng Tirtayasa, Sultan Hasanuddin</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 607 - Perlawanan Rakyat Abad 19 - Diponegoro, Imam Bonjol, Pattimura -->
+    <div>
+        <h3>607. Perlawanan Rakyat Abad 19 - Diponegoro, Imam Bonjol, Pattimura</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 608 - Perlawanan Rakyat Jambi, Palembang - Sultan Thaha, Mahmud Badaruddin II -->
+    <div>
+        <h3>608. Perlawanan Rakyat Jambi, Palembang - Sultan Thaha, Mahmud Badaruddin II</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 609 - Perlawanan Rakyat Lombok, Sulawesi Selatan -->
+    <div>
+        <h3>609. Perlawanan Rakyat Lombok, Sulawesi Selatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 610 - Perlawanan Rakyat Maluku - Pattimura, Thomas Matulessy -->
+    <div>
+        <h3>610. Perlawanan Rakyat Maluku - Pattimura, Thomas Matulessy</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 611 - Perlindungan Konsumen di Sektor Jasa Keuangan - OJK, LAPS -->
+    <div>
+        <h3>611. Perlindungan Konsumen di Sektor Jasa Keuangan - OJK, LAPS</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 612 - Perlindungan Sosial dan Jaminan Sosial - BPJS Kesehatan, BPJS Ketenagakerjaan, PKH -->
+    <div>
+        <h3>612. Perlindungan Sosial dan Jaminan Sosial - BPJS Kesehatan, BPJS Ketenagakerjaan, PKH</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 613 - Permasalahan Penduduk di Negara Berkembang - Kemiskinan, kepadatan, kriminalitas, permukiman kumuh -->
+    <div>
+        <h3>613. Permasalahan Penduduk di Negara Berkembang - Kemiskinan, kepadatan, kriminalitas, permukiman kumuh</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 614 - Permintaan (Demand) - Hukum permintaan, kurva, fungsi, faktor yang mempengaruhi -->
+    <div>
+        <h3>614. Permintaan (Demand) - Hukum permintaan, kurva, fungsi, faktor yang mempengaruhi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 615 - Permukiman - Pola, jenis, perkembangan -->
+    <div>
+        <h3>615. Permukiman - Pola, jenis, perkembangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 616 - Pers dan Jurnalisme Kolonial -->
+    <div>
+        <h3>616. Pers dan Jurnalisme Kolonial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 617 - Persaingan, Kontravensi, Pertentangan (Konflik) - Penyebab, jenis, dampak, resolusi konflik -->
+    <div>
+        <h3>617. Persaingan, Kontravensi, Pertentangan (Konflik) - Penyebab, jenis, dampak, resolusi konflik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 618 - Pertahanan dan Keamanan Nasional -->
+    <div>
+        <h3>618. Pertahanan dan Keamanan Nasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 619 - Pertanian - Sistem, pola, intensifikasi, ekstensifikasi, komoditas -->
+    <div>
+        <h3>619. Pertanian - Sistem, pola, intensifikasi, ekstensifikasi, komoditas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 620 - Pertanian di Indonesia - Komoditas, masalah, kebijakan -->
+    <div>
+        <h3>620. Pertanian di Indonesia - Komoditas, masalah, kebijakan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 621 - Pertempuran Ambarawa, Medan Area, Bandung Lautan Api -->
+    <div>
+        <h3>621. Pertempuran Ambarawa, Medan Area, Bandung Lautan Api</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 622 - Pertempuran Mempertahankan Kemerdekaan -->
+    <div>
+        <h3>622. Pertempuran Mempertahankan Kemerdekaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 623 - Pertempuran Surabaya (10 November 1945) - Bung Tomo, Resolusi Jihad, arek-arek Suroboyo -->
+    <div>
+        <h3>623. Pertempuran Surabaya (10 November 1945) - Bung Tomo, Resolusi Jihad, arek-arek Suroboyo</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 624 - Pertumbuhan dan Pembangunan Ekonomi - Perbedaan, indikator, teori pertumbuhan -->
+    <div>
+        <h3>624. Pertumbuhan dan Pembangunan Ekonomi - Perbedaan, indikator, teori pertumbuhan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 625 - Peta dan Komponennya - Jenis peta, skala, simbol, proyeksi, inset, legenda, orientasi -->
+    <div>
+        <h3>625. Peta dan Komponennya - Jenis peta, skala, simbol, proyeksi, inset, legenda, orientasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 626 - Petisi 50 dan Kritik terhadap Orde Baru - Kelompok kritis -->
+    <div>
+        <h3>626. Petisi 50 dan Kritik terhadap Orde Baru - Kelompok kritis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 627 - Piramida Penduduk - Jenis (ekspansif, konstruktif, stasioner), interpretasi, bonus demografi -->
+    <div>
+        <h3>627. Piramida Penduduk - Jenis (ekspansif, konstruktif, stasioner), interpretasi, bonus demografi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 628 - Planet Bumi dalam Tata Surya - Posisi, karakteristik, pergerakan -->
+    <div>
+        <h3>628. Planet Bumi dalam Tata Surya - Posisi, karakteristik, pergerakan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 629 - Politik Etis -->
+    <div>
+        <h3>629. Politik Etis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 630 - Politik Identitas di Indonesia -->
+    <div>
+        <h3>630. Politik Identitas di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 631 - Politik Luar Negeri Bebas Aktif - KAA 1955, Gerakan Non-Blok -->
+    <div>
+        <h3>631. Politik Luar Negeri Bebas Aktif - KAA 1955, Gerakan Non-Blok</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 632 - Politik Luar Negeri Indonesia - Bebas aktif -->
+    <div>
+        <h3>632. Politik Luar Negeri Indonesia - Bebas aktif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 633 - Politik Mercusuar dan Konfrontasi - GANEFO, CONEFO, keluar dari PBB -->
+    <div>
+        <h3>633. Politik Mercusuar dan Konfrontasi - GANEFO, CONEFO, keluar dari PBB</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 634 - Politik Uang (Money Politics) dan Jual Beli Suara - Modus, penyebab, sanksi -->
+    <div>
+        <h3>634. Politik Uang (Money Politics) dan Jual Beli Suara - Modus, penyebab, sanksi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 635 - Political Economy -->
+    <div>
+        <h3>635. Political Economy</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 636 - Political Psychology -->
+    <div>
+        <h3>636. Political Psychology</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 637 - Politik dan Pembangunan -->
+    <div>
+        <h3>637. Politik dan Pembangunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 638 - Politik Lokal dan Pilkada -->
+    <div>
+        <h3>638. Politik Lokal dan Pilkada</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 639 - Populasi, Sampel, dan Teknik Sampling - Random, purposive, snowball, quota -->
+    <div>
+        <h3>639. Populasi, Sampel, dan Teknik Sampling - Random, purposive, snowball, quota</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 640 - Portugis di Indonesia - Malaka, Maluku, penyebaran Kristen -->
+    <div>
+        <h3>640. Portugis di Indonesia - Malaka, Maluku, penyebaran Kristen</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 641 - Posisi Strategis Indonesia - Cross position, jalur perdagangan dunia, dampak positif dan negatif -->
+    <div>
+        <h3>641. Posisi Strategis Indonesia - Cross position, jalur perdagangan dunia, dampak positif dan negatif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 642 - Potensi dan Permasalahan Wilayah Indonesia -->
+    <div>
+        <h3>642. Potensi dan Permasalahan Wilayah Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 643 - Prinsip-Prinsip Geografi - Distribusi, interelasi, deskripsi, korologi -->
+    <div>
+        <h3>643. Prinsip-Prinsip Geografi - Distribusi, interelasi, deskripsi, korologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 644 - Proklamasi Kemerdekaan 17 Agustus 1945 - Rengasdengklok, Soekarno-Hatta, teks proklamasi, detik-detik proklamasi -->
+    <div>
+        <h3>644. Proklamasi Kemerdekaan 17 Agustus 1945 - Rengasdengklok, Soekarno-Hatta, teks proklamasi, detik-detik proklamasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 645 - Prospek Masyarakat Indonesia -->
+    <div>
+        <h3>645. Prospek Masyarakat Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 646 - Prospek Perekonomian Indonesia -->
+    <div>
+        <h3>646. Prospek Perekonomian Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 647 - Pulau-pulau Kecil dan Negara Kepulauan -->
+    <div>
+        <h3>647. Pulau-pulau Kecil dan Negara Kepulauan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 648 - Radikalisme dan Deradikalisasi - Akar sosial, counter-terrorism -->
+    <div>
+        <h3>648. Radikalisme dan Deradikalisasi - Akar sosial, counter-terrorism</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 649 - Radikalisme dan Ekstremisme - Akar sosial, proses radikalisasi, deradikalisasi -->
+    <div>
+        <h3>649. Radikalisme dan Ekstremisme - Akar sosial, proses radikalisasi, deradikalisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 650 - Reformasi Birokrasi -->
+    <div>
+        <h3>650. Reformasi Birokrasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 651 - Reformasi Gereja dan Kontra-Reformasi - Martin Luther, Calvin -->
+    <div>
+        <h3>651. Reformasi Gereja dan Kontra-Reformasi - Martin Luther, Calvin</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 652 - Regionalisme dan Integrasi Regional -->
+    <div>
+        <h3>652. Regionalisme dan Integrasi Regional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 653 - Renaisans - Humanisme, seni (Leonardo, Michelangelo), sains -->
+    <div>
+        <h3>653. Renaisans - Humanisme, seni (Leonardo, Michelangelo), sains</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 654 - Revolusi Amerika - 13 koloni, deklarasi kemerdekaan, konstitusi -->
+    <div>
+        <h3>654. Revolusi Amerika - 13 koloni, deklarasi kemerdekaan, konstitusi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 655 - Revolusi Besar Dunia -->
+    <div>
+        <h3>655. Revolusi Besar Dunia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 656 - Revolusi Digital dan Masyarakat Informasi -->
+    <div>
+        <h3>656. Revolusi Digital dan Masyarakat Informasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 657 - Revolusi Ilmiah - Metode ilmiah, Newton -->
+    <div>
+        <h3>657. Revolusi Ilmiah - Metode ilmiah, Newton</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 658 - Revolusi Industri - Inovasi teknologi, kapitalisme, urbanisasi, buruh anak -->
+    <div>
+        <h3>658. Revolusi Industri - Inovasi teknologi, kapitalisme, urbanisasi, buruh anak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 659 - Revolusi Industri 4.0 dan Masa Depan Pekerjaan - Otomatisasi, gig economy, reskilling -->
+    <div>
+        <h3>659. Revolusi Industri 4.0 dan Masa Depan Pekerjaan - Otomatisasi, gig economy, reskilling</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 660 - Revolusi Neolitik dan Peradaban Awal - Food gathering ke food producing, permukiman tetap, sistem irigasi -->
+    <div>
+        <h3>660. Revolusi Neolitik dan Peradaban Awal - Food gathering ke food producing, permukiman tetap, sistem irigasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 661 - Revolusi Prancis - Ancien regime, Terror, Napoleon -->
+    <div>
+        <h3>661. Revolusi Prancis - Ancien regime, Terror, Napoleon</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 662 - Revolusi Rusia 1917 - Bolshevik, Lenin, Stalin -->
+    <div>
+        <h3>662. Revolusi Rusia 1917 - Bolshevik, Lenin, Stalin</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 663 - Revolusi Teknologi dan Informasi -->
+    <div>
+        <h3>663. Revolusi Teknologi dan Informasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 664 - Romusha dan PETA - Penderitaan, Soedirman, Supriyadi -->
+    <div>
+        <h3>664. Romusha dan PETA - Penderitaan, Soedirman, Supriyadi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 665 - Ruang dan Waktu dalam Sejarah - Dimensi spasial dan temporal -->
+    <div>
+        <h3>665. Ruang dan Waktu dalam Sejarah - Dimensi spasial dan temporal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 666 - Runtuhnya Kerajaan Hindu-Buddha -->
+    <div>
+        <h3>666. Runtuhnya Kerajaan Hindu-Buddha</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 667 - Runtuhnya Komunisme - Gorbachev, keruntuhan Tembok Berlin -->
+    <div>
+        <h3>667. Runtuhnya Komunisme - Gorbachev, keruntuhan Tembok Berlin</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 668 - Sejarah dan Ilmu Sosial - Hubungan dengan antropologi, sosiologi, ekonomi -->
+    <div>
+        <h3>668. Sejarah dan Ilmu Sosial - Hubungan dengan antropologi, sosiologi, ekonomi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 669 - Sejarah sebagai Ilmu - Objektifitas, metode ilmiah -->
+    <div>
+        <h3>669. Sejarah sebagai Ilmu - Objektifitas, metode ilmiah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 670 - Sejarah Pemikiran dan Ideologi Dunia -->
+    <div>
+        <h3>670. Sejarah Pemikiran dan Ideologi Dunia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 671 - Sejarah Pemikiran Ekonomi Islam - Ibnu Khaldun, Al-Ghazali, Abu Yusuf -->
+    <div>
+        <h3>671. Sejarah Pemikiran Ekonomi Islam - Ibnu Khaldun, Al-Ghazali, Abu Yusuf</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 672 - Sejarah Pemilu Era Reformasi - 1999, 2004, 2009, 2014, 2019, 2024; dinamika politik -->
+    <div>
+        <h3>672. Sejarah Pemilu Era Reformasi - 1999, 2004, 2009, 2014, 2019, 2024; dinamika politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 673 - Sejarah Perekonomian Indonesia - Pra-kemerdekaan hingga reformasi -->
+    <div>
+        <h3>673. Sejarah Perekonomian Indonesia - Pra-kemerdekaan hingga reformasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 674 - Sejarah Perkembangan Antropologi -->
+    <div>
+        <h3>674. Sejarah Perkembangan Antropologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 675 - Sejarah Perkembangan Ilmu Politik -->
+    <div>
+        <h3>675. Sejarah Perkembangan Ilmu Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 676 - Sejarah Perkembangan Sosiologi - Tokoh klasik, perkembangan ilmu -->
+    <div>
+        <h3>676. Sejarah Perkembangan Sosiologi - Tokoh klasik, perkembangan ilmu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 677 - Sejarah Politik Indonesia - Pra-kemerdekaan hingga reformasi -->
+    <div>
+        <h3>677. Sejarah Politik Indonesia - Pra-kemerdekaan hingga reformasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 678 - Sejarah Publik (Public History) - Museum, film, heritage -->
+    <div>
+        <h3>678. Sejarah Publik (Public History) - Museum, film, heritage</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 679 - Sejarah Sumpah Pemuda 1928 -->
+    <div>
+        <h3>679. Sejarah Sumpah Pemuda 1928</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 680 - Sistem Ekonomi - Tradisional, komando, pasar, campuran, syariah, Pancasila -->
+    <div>
+        <h3>680. Sistem Ekonomi - Tradisional, komando, pasar, campuran, syariah, Pancasila</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 681 - Sistem Informasi Geografis (SIG) - Komponen, analisis spasial, aplikasi SIG -->
+    <div>
+        <h3>681. Sistem Informasi Geografis (SIG) - Komponen, analisis spasial, aplikasi SIG</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 682 - Sistem Informasi untuk Pembangunan -->
+    <div>
+        <h3>682. Sistem Informasi untuk Pembangunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 683 - Sistem Kekerabatan dan Perkawinan - Keluarga inti/luas, garis keturunan -->
+    <div>
+        <h3>683. Sistem Kekerabatan dan Perkawinan - Keluarga inti/luas, garis keturunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 684 - Sistem Kerja Paksa dan Romusha -->
+    <div>
+        <h3>684. Sistem Kerja Paksa dan Romusha</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 685 - Sistem Pemerintahan dan Politik Tradisional -->
+    <div>
+        <h3>685. Sistem Pemerintahan dan Politik Tradisional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 686 - Sistem Pemerintahan di Indonesia -->
+    <div>
+        <h3>686. Sistem Pemerintahan di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 687 - Sistem Pendidikan Kolonial - ELS, HIS, MULO, diskriminasi -->
+    <div>
+        <h3>687. Sistem Pendidikan Kolonial - ELS, HIS, MULO, diskriminasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 688 - Sistem Pengetahuan dan Teknologi Tradisional - Pengobatan, pertanian, arsitektur -->
+    <div>
+        <h3>688. Sistem Pengetahuan dan Teknologi Tradisional - Pengobatan, pertanian, arsitektur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 689 - Sistem Perekonomian Indonesia - Pasal 33 UUD 1945, demokrasi ekonomi -->
+    <div>
+        <h3>689. Sistem Perekonomian Indonesia - Pasal 33 UUD 1945, demokrasi ekonomi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 690 - Sistem Politik - Demokrasi, otoriter, totaliter -->
+    <div>
+        <h3>690. Sistem Politik - Demokrasi, otoriter, totaliter</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 691 - Sistem Politik Indonesia - UUD 1945, checks and balances, lembaga negara, pembagian kekuasaan -->
+    <div>
+        <h3>691. Sistem Politik Indonesia - UUD 1945, checks and balances, lembaga negara, pembagian kekuasaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 692 - Sistem Religi dan Kepercayaan -->
+    <div>
+        <h3>692. Sistem Religi dan Kepercayaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 693 - Sistem Tanam Paksa (Cultuurstelsel) - Van den Bosch, dampak -->
+    <div>
+        <h3>693. Sistem Tanam Paksa (Cultuurstelsel) - Van den Bosch, dampak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 694 - Sosial Budaya Indonesia Modern -->
+    <div>
+        <h3>694. Sosial Budaya Indonesia Modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 695 - Sosialisasi dan Disiplin - Perilaku patuh, menyimpang, pengendalian sosial -->
+    <div>
+        <h3>695. Sosialisasi dan Disiplin - Perilaku patuh, menyimpang, pengendalian sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 696 - Sosialisasi dan Pembentukan Kepribadian - Teori (George Herbert Mead, Charles Cooley, Sigmund Freud) -->
+    <div>
+        <h3>696. Sosialisasi dan Pembentukan Kepribadian - Teori (George Herbert Mead, Charles Cooley, Sigmund Freud)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 697 - Sosiologi Agama - Agama dan modernitas, sekularisasi, fundamentalisme, dialog antaragama -->
+    <div>
+        <h3>697. Sosiologi Agama - Agama dan modernitas, sekularisasi, fundamentalisme, dialog antaragama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 698 - Sosiologi Bencana -->
+    <div>
+        <h3>698. Sosiologi Bencana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 699 - Sosiologi Ekonomi - Perilaku ekonomi dalam konteks sosial -->
+    <div>
+        <h3>699. Sosiologi Ekonomi - Perilaku ekonomi dalam konteks sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 700 - Sosiologi Gender - Konstruksi sosial gender -->
+    <div>
+        <h3>700. Sosiologi Gender - Konstruksi sosial gender</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 701 - Sosiologi Hukum - Hukum sebagai kontrol sosial -->
+    <div>
+        <h3>701. Sosiologi Hukum - Hukum sebagai kontrol sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 702 - Sosiologi Industri -->
+    <div>
+        <h3>702. Sosiologi Industri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 703 - Sosiologi Keluarga - Struktur, fungsi, perubahan -->
+    <div>
+        <h3>703. Sosiologi Keluarga - Struktur, fungsi, perubahan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 704 - Sosiologi Keluarga Kontemporer - Keluarga single parent, pernikahan dini, perceraian, kesetaraan gender -->
+    <div>
+        <h3>704. Sosiologi Keluarga Kontemporer - Keluarga single parent, pernikahan dini, perceraian, kesetaraan gender</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 705 - Sosiologi Kesehatan - Determinan sosial kesehatan -->
+    <div>
+        <h3>705. Sosiologi Kesehatan - Determinan sosial kesehatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 706 - Sosiologi Lingkungan - Hubungan masyarakat dan lingkungan -->
+    <div>
+        <h3>706. Sosiologi Lingkungan - Hubungan masyarakat dan lingkungan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 707 - Sosiologi Media - Pengaruh media terhadap masyarakat -->
+    <div>
+        <h3>707. Sosiologi Media - Pengaruh media terhadap masyarakat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 708 - Sosiologi Olahraga -->
+    <div>
+        <h3>708. Sosiologi Olahraga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 709 - Sosiologi Organisasi -->
+    <div>
+        <h3>709. Sosiologi Organisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 710 - Sosiologi Pangan -->
+    <div>
+        <h3>710. Sosiologi Pangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 711 - Sosiologi Pedesaan - Karakteristik, masalah, perkembangan -->
+    <div>
+        <h3>711. Sosiologi Pedesaan - Karakteristik, masalah, perkembangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 712 - Sosiologi Pendidikan - Fungsi laten/manifes, kesenjangan pendidikan, kebijakan zonasi -->
+    <div>
+        <h3>712. Sosiologi Pendidikan - Fungsi laten/manifes, kesenjangan pendidikan, kebijakan zonasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 713 - Sosiologi Perkotaan - Karakteristik, masalah, perkembangan -->
+    <div>
+        <h3>713. Sosiologi Perkotaan - Karakteristik, masalah, perkembangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 714 - Sosiologi Politik - Kekuasaan, otoritas, partisipasi -->
+    <div>
+        <h3>714. Sosiologi Politik - Kekuasaan, otoritas, partisipasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 715 - Sosiologi Teknologi -->
+    <div>
+        <h3>715. Sosiologi Teknologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 716 - Statistik dan Analisis Data Spasial -->
+    <div>
+        <h3>716. Statistik dan Analisis Data Spasial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 717 - Statistik Sosial-Ekonomi -->
+    <div>
+        <h3>717. Statistik Sosial-Ekonomi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 718 - Status dan Peran Sosial - Ascribed, achieved, assigned status; peran ganda, konflik peran -->
+    <div>
+        <h3>718. Status dan Peran Sosial - Ascribed, achieved, assigned status; peran ganda, konflik peran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 719 - Stratifikasi Sosial - Terbuka, tertutup, campuran; kelas sosial, kekuasaan, prestise; dasar, sifat, konsekuensi -->
+    <div>
+        <h3>719. Stratifikasi Sosial - Terbuka, tertutup, campuran; kelas sosial, kekuasaan, prestise; dasar, sifat, konsekuensi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 720 - Struktur Keruangan Kota - Model konsentris, sektoral, inti berganda -->
+    <div>
+        <h3>720. Struktur Keruangan Kota - Model konsentris, sektoral, inti berganda</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 721 - Struktur Lapisan Bumi - Inti, mantel, kerak bumi -->
+    <div>
+        <h3>721. Struktur Lapisan Bumi - Inti, mantel, kerak bumi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 722 - Struktur Perekonomian Indonesia - Sektor primer, sekunder, tersier -->
+    <div>
+        <h3>722. Struktur Perekonomian Indonesia - Sektor primer, sekunder, tersier</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 723 - Struktur Sosial Indonesia - Stratifikasi, diferensiasi -->
+    <div>
+        <h3>723. Struktur Sosial Indonesia - Stratifikasi, diferensiasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 724 - Studi Kelayakan dan Evaluasi Program -->
+    <div>
+        <h3>724. Studi Kelayakan dan Evaluasi Program</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 725 - Studi Kasus Isu Spesifik -->
+    <div>
+        <h3>725. Studi Kasus Isu Spesifik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 726 - Suku Bangsa di Indonesia - Karakteristik, persebaran -->
+    <div>
+        <h3>726. Suku Bangsa di Indonesia - Karakteristik, persebaran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 727 - Sumber, Bukti, dan Fakta Sejarah - Primer, sekunder, tersier; benda, tulisan, lisan, audiovisual -->
+    <div>
+        <h3>727. Sumber, Bukti, dan Fakta Sejarah - Primer, sekunder, tersier; benda, tulisan, lisan, audiovisual</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 728 - Sumber Daya Alam - Klasifikasi (hayati/non-hayati, terbarukan/tak terbarukan), sebaran, pengelolaan berkelanjutan -->
+    <div>
+        <h3>728. Sumber Daya Alam - Klasifikasi (hayati/non-hayati, terbarukan/tak terbarukan), sebaran, pengelolaan berkelanjutan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 729 - Sumpah Pemuda 1928 -->
+    <div>
+        <h3>729. Sumpah Pemuda 1928</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 730 - Supersemar dan Transisi - 11 Maret 1966, Soeharto, pembubaran PKI -->
+    <div>
+        <h3>730. Supersemar dan Transisi - 11 Maret 1966, Soeharto, pembubaran PKI</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 731 - Tabungan dan Investasi - Tujuan, instrumen (emas, properti, saham, obligasi, reksadana) -->
+    <div>
+        <h3>731. Tabungan dan Investasi - Tujuan, instrumen (emas, properti, saham, obligasi, reksadana)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 732 - Tantangan Budaya Kontemporer -->
+    <div>
+        <h3>732. Tantangan Budaya Kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 733 - Tantangan Ekonomi Syariah di Era Digital - Fintech syariah, cryptocurrency -->
+    <div>
+        <h3>733. Tantangan Ekonomi Syariah di Era Digital - Fintech syariah, cryptocurrency</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 734 - Tantangan Politik Indonesia Kontemporer -->
+    <div>
+        <h3>734. Tantangan Politik Indonesia Kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 735 - Tantangan Sosial Indonesia Kontemporer -->
+    <div>
+        <h3>735. Tantangan Sosial Indonesia Kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 736 - Tata Ruang - RTRW, RDTR, permasalahan -->
+    <div>
+        <h3>736. Tata Ruang - RTRW, RDTR, permasalahan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 737 - Teknik Pengumpulan Data - Angket, wawancara, observasi, studi dokumentasi, FGD -->
+    <div>
+        <h3>737. Teknik Pengumpulan Data - Angket, wawancara, observasi, studi dokumentasi, FGD</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 738 - Tenaga Eksogen - Pelapukan, erosi, sedimentasi -->
+    <div>
+        <h3>738. Tenaga Eksogen - Pelapukan, erosi, sedimentasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 739 - Teori Etno-metodologi - Garfinkel -->
+    <div>
+        <h3>739. Teori Etno-metodologi - Garfinkel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 740 - Teori Feminisme - Liberal, radikal, sosialis -->
+    <div>
+        <h3>740. Teori Feminisme - Liberal, radikal, sosialis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 741 - Teori Fenomenologi - Schutz, Berger -->
+    <div>
+        <h3>741. Teori Fenomenologi - Schutz, Berger</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 742 - Teori Globalisasi -->
+    <div>
+        <h3>742. Teori Globalisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 743 - Teori Interaksionisme Simbolik - Mead, Blumer, Goffman -->
+    <div>
+        <h3>743. Teori Interaksionisme Simbolik - Mead, Blumer, Goffman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 744 - Teori Jaringan Sosial -->
+    <div>
+        <h3>744. Teori Jaringan Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 745 - Teori Kependudukan - Malthus, Marx, Neo-Malthusian -->
+    <div>
+        <h3>745. Teori Kependudukan - Malthus, Marx, Neo-Malthusian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 746 - Teori Konflik - Marx, Dahrendorf, Mills -->
+    <div>
+        <h3>746. Teori Konflik - Marx, Dahrendorf, Mills</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 747 - Teori Kritis - Mazhab Frankfurt -->
+    <div>
+        <h3>747. Teori Kritis - Mazhab Frankfurt</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 748 - Teori Modernisasi, Ketergantungan, dan Sistem Dunia - Penjelasan keterbelakangan -->
+    <div>
+        <h3>748. Teori Modernisasi, Ketergantungan, dan Sistem Dunia - Penjelasan keterbelakangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 749 - Teori Negara - Asal usul, fungsi, bentuk -->
+    <div>
+        <h3>749. Teori Negara - Asal usul, fungsi, bentuk</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 750 - Teori Pertukaran Sosial - Homans, Blau -->
+    <div>
+        <h3>750. Teori Pertukaran Sosial - Homans, Blau</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 751 - Teori Politik Klasik - Plato, Aristoteles, Machiavelli -->
+    <div>
+        <h3>751. Teori Politik Klasik - Plato, Aristoteles, Machiavelli</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 752 - Teori Politik Kontemporer -->
+    <div>
+        <h3>752. Teori Politik Kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 753 - Teori Politik Modern - Hobbes, Locke, Rousseau -->
+    <div>
+        <h3>753. Teori Politik Modern - Hobbes, Locke, Rousseau</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 754 - Teori Post-strukturalisme dan Post-modernisme -->
+    <div>
+        <h3>754. Teori Post-strukturalisme dan Post-modernisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 755 - Teori Sosiologi Klasik - Comte, Spencer, Durkheim, Marx, Weber -->
+    <div>
+        <h3>755. Teori Sosiologi Klasik - Comte, Spencer, Durkheim, Marx, Weber</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 756 - Teori Sosiologi Kontemporer - Strukturalisme, post-modern, feminisme -->
+    <div>
+        <h3>756. Teori Sosiologi Kontemporer - Strukturalisme, post-modern, feminisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 757 - Teori Sosiologi Modern - Fungsionalisme, konflik, interaksionisme -->
+    <div>
+        <h3>757. Teori Sosiologi Modern - Fungsionalisme, konflik, interaksionisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 758 - Teori Struktural Fungsional - Parsons, Merton -->
+    <div>
+        <h3>758. Teori Struktural Fungsional - Parsons, Merton</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 759 - Teori Strukturalisme - Levi-Strauss -->
+    <div>
+        <h3>759. Teori Strukturalisme - Levi-Strauss</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 760 - Teori Tektonik Lempeng - Pembentukan, pergerakan, batas lempeng -->
+    <div>
+        <h3>760. Teori Tektonik Lempeng - Pembentukan, pergerakan, batas lempeng</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 761 - Terrorisme Global -->
+    <div>
+        <h3>761. Terrorisme Global</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 762 - Terrorisme Internasional -->
+    <div>
+        <h3>762. Terrorisme Internasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 763 - Timor Timur dan Integrasi - Operasi Seroja, referendum 1999, kontroversi HAM -->
+    <div>
+        <h3>763. Timor Timur dan Integrasi - Operasi Seroja, referendum 1999, kontroversi HAM</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 764 - Timur Tengah dan Konflik -->
+    <div>
+        <h3>764. Timur Tengah dan Konflik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 765 - Tinjauan Pustaka dan Kerangka Berpikir - Sumber pustaka, penyusunan kerangka teoritis -->
+    <div>
+        <h3>765. Tinjauan Pustaka dan Kerangka Berpikir - Sumber pustaka, penyusunan kerangka teoritis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 766 - Tokoh Ilmuwan dan Filsuf Kuno - Archimedes, Galenus -->
+    <div>
+        <h3>766. Tokoh Ilmuwan dan Filsuf Kuno - Archimedes, Galenus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 767 - Tokoh-tokoh Pergerakan Nasional -->
+    <div>
+        <h3>767. Tokoh-tokoh Pergerakan Nasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 768 - Transformasi Digital dan Kesenjangan Digital - Infrastruktur, literasi, perlindungan data -->
+    <div>
+        <h3>768. Transformasi Digital dan Kesenjangan Digital - Infrastruktur, literasi, perlindungan data</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 769 - Transisi ke Zaman Modern - Runtuhnya Konstantinopel -->
+    <div>
+        <h3>769. Transisi ke Zaman Modern - Runtuhnya Konstantinopel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 770 - Transmigrasi dan Pemerataan - Kebijakan, dampak sosial dan lingkungan -->
+    <div>
+        <h3>770. Transmigrasi dan Pemerataan - Kebijakan, dampak sosial dan lingkungan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 771 - Transmigrasi, Urbanisasi - Kebijakan, dampak -->
+    <div>
+        <h3>771. Transmigrasi, Urbanisasi - Kebijakan, dampak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 772 - Transportasi - Moda, jaringan, perkembangan -->
+    <div>
+        <h3>772. Transportasi - Moda, jaringan, perkembangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 773 - Uang - Sejarah, fungsi, jenis, syarat, nilai uang, teori kuantitas -->
+    <div>
+        <h3>773. Uang - Sejarah, fungsi, jenis, syarat, nilai uang, teori kuantitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 774 - Uang dan Perbankan - Penciptaan uang, bank sentral -->
+    <div>
+        <h3>774. Uang dan Perbankan - Penciptaan uang, bank sentral</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 775 - Urbanisasi dan Perkotaan - Faktor, dampak, masalah perkotaan -->
+    <div>
+        <h3>775. Urbanisasi dan Perkotaan - Faktor, dampak, masalah perkotaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 776 - Urbanisasi dan Permukiman Kumuh - Push-pull factors, kebijakan perumahan -->
+    <div>
+        <h3>776. Urbanisasi dan Permukiman Kumuh - Push-pull factors, kebijakan perumahan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 777 - Urbanisasi Global -->
+    <div>
+        <h3>777. Urbanisasi Global</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 778 - Utang dan Pinjaman - Utang produktif/konsumtif, bunga, rasio utang -->
+    <div>
+        <h3>778. Utang dan Pinjaman - Utang produktif/konsumtif, bunga, rasio utang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 779 - VOC di Indonesia - Pembentukan, kebijakan, kejayaan, hak oktroi, monopoli -->
+    <div>
+        <h3>779. VOC di Indonesia - Pembentukan, kebijakan, kejayaan, hak oktroi, monopoli</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 780 - Warisan Budaya dan Diplomasi Budaya - Batik, wayang, gamelan, keris, UNESCO -->
+    <div>
+        <h3>780. Warisan Budaya dan Diplomasi Budaya - Batik, wayang, gamelan, keris, UNESCO</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 781 - Warisan Budaya Nusantara -->
+    <div>
+        <h3>781. Warisan Budaya Nusantara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 782 - Warisan Hindu-Buddha dan Islam dalam Budaya Indonesia -->
+    <div>
+        <h3>782. Warisan Hindu-Buddha dan Islam dalam Budaya Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 783 - Warisan Kolonial di Indonesia -->
+    <div>
+        <h3>783. Warisan Kolonial di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 784 - Warisan Perjuangan Kemerdekaan -->
+    <div>
+        <h3>784. Warisan Perjuangan Kemerdekaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 785 - WTO, IMF, World Bank, ADB - Peran dalam perdagangan dan pembangunan -->
+    <div>
+        <h3>785. WTO, IMF, World Bank, ADB - Peran dalam perdagangan dan pembangunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 786 - Zakat, Infak, Sedekah, Wakaf (ZISWAF) - Peran dalam ekonomi, pengelolaan -->
+    <div>
+        <h3>786. Zakat, Infak, Sedekah, Wakaf (ZISWAF) - Peran dalam ekonomi, pengelolaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 787 - Zaman Keemasan Islam - Baitul Hikmah, ilmuwan Muslim, kontribusi pada sains -->
+    <div>
+        <h3>787. Zaman Keemasan Islam - Baitul Hikmah, ilmuwan Muslim, kontribusi pada sains</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 788 - Zaman Pendudukan Jepang -->
+    <div>
+        <h3>788. Zaman Pendudukan Jepang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 789 - Zona Waktu dan Garis Tanggal Internasional - Perhitungan, pembagian, aplikasi -->
+    <div>
+        <h3>789. Zona Waktu dan Garis Tanggal Internasional - Perhitungan, pembagian, aplikasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+
+    <script>
+        // ==================== IPS ====================
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('search');
+    const topicCards = document.querySelectorAll('div');
+    const searchForm = document.querySelector('form');
+    
+    if (searchForm) {
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            performSearch();
+        });
+    }
+    
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            performSearch();
+        });
+    }
+    
+    function performSearch() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        
+        topicCards.forEach(card => {
+            const h3 = card.querySelector('h3');
+            if (!h3) return;
+            
+            const topicText = h3.textContent.toLowerCase();
+            const link = card.querySelector('a');
+            const button = card.querySelector('button');
+            
+            // Cek apakah link tersedia
+            const hasLink = link && link.getAttribute('href') && link.getAttribute('href') !== '';
+            
+            // Terapkan efek gelap jika tidak ada link
+            if (!hasLink) {
+                card.style.opacity = '0.4';
+                card.style.filter = 'grayscale(80%) sepia(50%)';
+                card.style.pointerEvents = 'none';
+                if (button) {
+                    button.style.opacity = '0.2';
+                    button.style.cursor = 'not-allowed';
+                    button.style.borderColor = '#886644';
+                    button.style.color = '#886644';
+                }
+            } else {
+                card.style.opacity = '1';
+                card.style.filter = 'none';
+                card.style.pointerEvents = 'auto';
+                if (button) {
+                    button.style.opacity = '1';
+                    button.style.cursor = 'pointer';
+                    button.style.borderColor = 'var(--accent-yellow)';
+                }
+            }
+            
+            // Filter dengan pencarian untuk IPS (lebih kontekstual)
+            if (searchTerm === '') {
+                card.style.display = 'flex';
+                card.style.animation = 'pageFlip 0.6s ease';
+            } else {
+                // Sistem skor untuk IPS
+                let totalScore = 0;
+                
+                // Exact match
+                if (topicText.includes(searchTerm)) {
+                    totalScore += 100;
+                }
+                
+                // Cek kecocokan pada setiap kata
+                const searchWords = searchTerm.split(' ');
+                const topicWords = topicText.split(' ');
+                
+                searchWords.forEach(sWord => {
+                    topicWords.forEach(tWord => {
+                        if (tWord.includes(sWord) && sWord.length > 2) {
+                            totalScore += 20;
+                        }
+                        if (tWord === sWord) {
+                            totalScore += 30;
+                        }
+                    });
+                });
+                
+                // Cek untuk istilah geografi/sejarah spesifik
+                const geographyTerms = ['ekonomi', 'sosial', 'budaya', 'politik', 'sejarah', 'geografi', 'antropologi'];
+                geographyTerms.forEach(term => {
+                    if (searchTerm.includes(term) && topicText.includes(term)) {
+                        totalScore += 40;
+                    }
+                });
+                
+                // Tampilkan jika cukup relevan
+                if (totalScore > 25) {
+                    card.style.display = 'flex';
+                    card.style.animation = 'goldenGlow 1s ease';
+                    
+                    highlightText(card, searchTerm);
+                    
+                    setTimeout(() => {
+                        card.style.animation = '';
+                    }, 1000);
+                } else {
+                    card.style.display = 'none';
+                }
+            }
+        });
+    }
+    
+    function highlightText(card, term) {
+        const h3 = card.querySelector('h3');
+        if (!h3) return;
+        
+        const originalText = h3.textContent;
+        const regex = new RegExp(`(${term})`, 'gi');
+        const highlightedText = originalText.replace(regex, '<span style="background: linear-gradient(135deg, #ffd700, #ccac00); color: black; font-weight: bold; padding: 2px 6px; border-radius: 8px; text-shadow: 0 0 10px rgba(255,215,0,0.5); box-shadow: 0 0 20px #ffd700;">$1</span>');
+        
+        h3.innerHTML = highlightedText;
+        
+        setTimeout(() => {
+            h3.innerHTML = originalText;
+        }, 3000);
+    }
+    
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes pageFlip {
+            from { 
+                opacity: 0; 
+                transform: perspective(400px) rotateX(10deg) translateY(20px);
+                filter: blur(5px);
+            }
+            to { 
+                opacity: 1; 
+                transform: perspective(400px) rotateX(0) translateY(0);
+                filter: blur(0);
+            }
+        }
+        
+        @keyframes goldenGlow {
+            0% { border-color: #ffd700; box-shadow: 0 0 0 0 #ffd700; }
+            25% { border-color: #ffd700; box-shadow: 0 0 30px 10px #ffd700, 0 0 60px 20px #ccac00; }
+            50% { border-color: #fff0b5; box-shadow: 0 0 50px 20px #ffd700, 0 0 90px 30px #fff0b5; }
+            75% { border-color: #ffd700; box-shadow: 0 0 30px 10px #ffd700, 0 0 60px 20px #ccac00; }
+            100% { border-color: #ffd700; box-shadow: 0 0 0 0 #ffd700; }
+        }
+        
+        div {
+            transition: all 0.5s cubic-bezier(0.215, 0.61, 0.355, 1);
+            will-change: transform, opacity, filter;
+        }
+    `;
+    document.head.appendChild(style);
+    
+    // Inisialisasi
+    topicCards.forEach(card => {
+        const link = card.querySelector('a');
+        const button = card.querySelector('button');
+        
+        if (!link || !link.getAttribute('href') || link.getAttribute('href') === '') {
+            card.style.opacity = '0.4';
+            card.style.filter = 'grayscale(80%) sepia(50%)';
+            card.style.pointerEvents = 'none';
+            if (button) {
+                button.style.opacity = '0.2';
+                button.style.cursor = 'not-allowed';
+            }
+        }
+    });
+});
+    </script>
+</body>
+</html>

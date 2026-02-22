@@ -1,0 +1,3379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Topik - Bahasa Inggris</title>
+    <!-- tanpa CSS dan JS, hanya HTML struktural -->
+     <style>
+        /* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-black: #000000;      /* Hitam pekat */
+    --secondary-black: #0a0a0a;     /* Hitam sedikit lebih terang */
+    --accent-white: #ffffff;        /* Putih neon */
+    --accent-silver: #f0f0f0;       /* Silver/putih metalik */
+    --accent-glow: rgba(255, 255, 255, 0.9); /* Putih glow terang */
+    --text-light: #ffffff;          /* Putih untuk teks */
+    --text-dim: #cccccc;            /* Abu-abu terang */
+    --card-bg: rgba(0, 0, 0, 0.85); /* Hitam transparan */
+    --card-border: rgba(255, 255, 255, 0.2); /* Putih transparan */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(145deg, var(--primary-black) 0%, var(--secondary-black) 100%);
+    color: var(--text-light);
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Efek Aura Putih Neon pada Background - Lebih dramatis */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.2) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 30% 80%, rgba(255, 255, 255, 0.18) 0%, transparent 35%),
+        radial-gradient(circle at 70% 20%, rgba(255, 255, 255, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+    animation: auraPulseWhite 8s infinite alternate ease-in-out;
+}
+
+/* Animasi untuk efek aura putih yang berdenyut dengan lebih halus */
+@keyframes auraPulseWhite {
+    0% {
+        opacity: 0.3;
+        filter: blur(2px);
+        background-size: 100% 100%;
+    }
+    50% {
+        opacity: 0.7;
+        filter: blur(6px);
+        background-size: 130% 130%;
+    }
+    100% {
+        opacity: 1;
+        filter: blur(10px);
+        background-size: 160% 160%;
+        background-position: 10% 10%;
+    }
+}
+
+/* Efek grid halus untuk menambah dimensi - lebih subtle */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ===== TYPOGRAPHY DENGAN GLOW PUTIH YANG ELEGAN ===== */
+h2, h3, label {
+    color: var(--text-light);
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.6), 0 0 15px rgba(255, 255, 255, 0.4);
+    animation: textGlowWhite 4s infinite alternate ease-in-out;
+}
+
+h2 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--accent-white);
+    display: inline-block;
+    padding-bottom: 8px;
+    letter-spacing: 2px;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, white, transparent);
+    animation: borderGlow 3s infinite;
+}
+
+@keyframes borderGlow {
+    0% { opacity: 0.3; }
+    50% { opacity: 1; }
+    100% { opacity: 0.3; }
+}
+
+h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    flex: 1;
+    margin-right: 15px;
+    color: var(--text-dim);
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.3);
+    transition: all 0.4s ease;
+    line-height: 1.5;
+}
+
+div:hover h3 {
+    color: var(--text-light);
+    text-shadow: 0 0 10px white, 0 0 20px rgba(255, 255, 255, 0.7);
+}
+
+label {
+    font-size: 1.2rem;
+}
+
+@keyframes textGlowWhite {
+    0% {
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.5), 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+    50% {
+        text-shadow: 0 0 15px rgba(255, 255, 255, 0.9), 0 0 30px rgba(255, 255, 255, 0.6), 0 0 45px rgba(255, 255, 255, 0.4);
+    }
+    100% {
+        text-shadow: 0 0 20px white, 0 0 40px rgba(255, 255, 255, 0.8), 0 0 60px rgba(255, 255, 255, 0.5);
+    }
+}
+
+/* ===== FORM PENCARIAN DENGAN GLOW PUTIH ===== */
+form {
+    background: rgba(15, 15, 15, 0.9);
+    backdrop-filter: blur(8px);
+    border: 2px solid var(--accent-white);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 35px;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.2), 0 0 60px rgba(255, 255, 255, 0.1);
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+form:hover {
+    box-shadow: 0 0 50px rgba(255, 255, 255, 0.4), 0 0 90px rgba(255, 255, 255, 0.2);
+    border-color: var(--accent-silver);
+    transform: translateY(-2px);
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid var(--accent-white);
+    border-radius: 10px;
+    color: var(--text-light);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    margin: 12px 0 18px 0;
+}
+
+input[type="text"]:focus {
+    border-color: var(--accent-silver);
+    box-shadow: 0 0 30px white, 0 0 60px rgba(255, 255, 255, 0.4);
+    background: rgba(25, 25, 25, 0.9);
+}
+
+input[type="submit"] {
+    background: transparent;
+    color: white;
+    border: 2px solid var(--accent-white);
+    padding: 12px 35px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+input[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s ease;
+    z-index: -1;
+}
+
+input[type="submit"]::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 50px;
+    background: linear-gradient(45deg, transparent, white, transparent);
+    opacity: 0;
+    z-index: -2;
+    transition: opacity 0.4s ease;
+}
+
+input[type="submit"]:hover {
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 40px white, 0 0 80px rgba(255, 255, 255, 0.4);
+    transform: scale(1.05);
+    border-color: var(--accent-silver);
+}
+
+input[type="submit"]:hover::before {
+    left: 100%;
+}
+
+input[type="submit"]:hover::after {
+    opacity: 0.5;
+    animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ===== DAFTAR TOPIK (CARD STYLE) DENGAN EFEK NEON PUTIH ===== */
+div {
+    background: var(--card-bg);
+    backdrop-filter: blur(5px);
+    border: 2px solid var(--card-border);
+    border-radius: 20px;
+    padding: 18px 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.9), 0 0 15px rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Efek partikel putih halus di dalam card */
+div::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 70% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 20%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    z-index: -1;
+}
+
+div:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: var(--accent-white);
+    box-shadow: 0 25px 35px -10px black, 0 0 40px white, 0 0 80px rgba(255, 255, 255, 0.3);
+    background: rgba(5, 5, 5, 0.9);
+}
+
+div:hover::before {
+    opacity: 0.3;
+    animation: particleFloat 8s infinite linear;
+}
+
+@keyframes particleFloat {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(-10%, -10%) rotate(5deg); }
+}
+
+/* Efek garis putih berkilau yang lebih dramatis saat hover */
+div::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 22px;
+    background: linear-gradient(115deg, 
+        transparent 20%,
+        rgba(255, 255, 255, 0.4) 40%,
+        white 50%,
+        rgba(255, 255, 255, 0.4) 60%,
+        transparent 80%
+    );
+    background-size: 250% 100%;
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.3s ease;
+}
+
+div:hover::after {
+    opacity: 0.7;
+    animation: whiteShimmer 3s linear infinite;
+}
+
+@keyframes whiteShimmer {
+    0% {
+        background-position: 100% 0%;
+    }
+    100% {
+        background-position: -150% 0%;
+    }
+}
+
+/* ===== BUTTON DENGAN EFEK NEON PUTIH ===== */
+button {
+    background: transparent;
+    color: white;
+    border: 2px solid var(--accent-white);
+    padding: 10px 26px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.5s ease;
+    z-index: -1;
+}
+
+button::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 50px;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    opacity: 0;
+    z-index: -2;
+    transition: opacity 0.3s ease;
+}
+
+button:hover {
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 35px white, 0 0 70px rgba(255, 255, 255, 0.4);
+    transform: scale(1.08);
+    border-color: var(--accent-silver);
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:hover::after {
+    opacity: 0.5;
+    animation: rotate 4s linear infinite;
+}
+
+/* ===== SCROLL SMOOTH ===== */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===== CUSTOM SCROLLBAR MONOKROM ELEGAN ===== */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--primary-black);
+    border: 1px solid var(--accent-white);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(145deg, #666666, #ffffff);
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(145deg, #ffffff, #cccccc);
+    box-shadow: 0 0 25px white;
+}
+
+/* ===== ANIMASI TAMBAHAN UNTUK AURA ===== */
+@keyframes whitePulse {
+    0% {
+        opacity: 0.2;
+    }
+    50% {
+        opacity: 0.6;
+    }
+    100% {
+        opacity: 0.2;
+    }
+}
+
+/* ===== RESPONSIVE DESIGN SUPER LENGKAP ===== */
+/* Untuk layar kecil (handphone portrait) */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+        display: block;
+        text-align: center;
+        width: 100%;
+    }
+
+    div {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        padding: 16px;
+    }
+
+    h3 {
+        margin-right: 0;
+        margin-bottom: 16px;
+        font-size: 0.95rem;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+
+    input[type="submit"] {
+        width: 100%;
+        padding: 12px 20px;
+    }
+    
+    form {
+        padding: 20px;
+    }
+}
+
+/* Untuk layar sedang (handphone landscape) */
+@media (min-width: 601px) and (max-width: 768px) and (orientation: landscape) {
+    body {
+        padding: 15px;
+    }
+    
+    div {
+        padding: 12px 18px;
+    }
+
+    h3 {
+        font-size: 0.9rem;
+        margin-right: 12px;
+    }
+
+    button {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Untuk layar sedang (tablet portrait) */
+@media (min-width: 601px) and (max-width: 900px) and (orientation: portrait) {
+    body {
+        padding: 18px;
+    }
+    
+    h2 {
+        font-size: 1.9rem;
+    }
+    
+    div {
+        padding: 18px 22px;
+    }
+
+    h3 {
+        font-size: 1rem;
+        margin-right: 15px;
+    }
+
+    button {
+        padding: 10px 22px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Untuk tablet landscape / laptop kecil */
+@media (min-width: 901px) and (max-width: 1200px) {
+    div {
+        padding: 16px 22px;
+    }
+
+    h3 {
+        font-size: 0.98rem;
+    }
+}
+
+/* Untuk layar sangat lebar (desktop besar) */
+@media (min-width: 1600px) {
+    body {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 30px;
+    }
+    
+    h2 {
+        font-size: 2.5rem;
+    }
+    
+    h3 {
+        font-size: 1.1rem;
+    }
+    
+    button {
+        padding: 12px 32px;
+        font-size: 1rem;
+    }
+}
+
+/* Untuk mode landscape di HP dengan tinggi terbatas */
+@media (orientation: landscape) and (max-height: 500px) {
+    body {
+        padding: 10px;
+    }
+    
+    h2 {
+        font-size: 1.4rem;
+        margin-bottom: 12px;
+    }
+    
+    div {
+        padding: 8px 15px;
+        margin-bottom: 12px;
+    }
+
+    h3 {
+        font-size: 0.85rem;
+        margin-bottom: 0;
+        line-height: 1.3;
+    }
+
+    button {
+        padding: 5px 12px;
+        font-size: 0.75rem;
+    }
+    
+    form {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    
+    input[type="text"] {
+        padding: 8px 12px;
+        margin: 8px 0 12px 0;
+    }
+    
+    input[type="submit"] {
+        padding: 8px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Untuk perangkat dengan layar sentuh, optimasi hover */
+@media (hover: hover) {
+    div:hover h3 {
+        color: var(--text-light);
+        text-shadow: 0 0 10px white, 0 0 20px rgba(255, 255, 255, 0.7);
+    }
+    
+    button:hover {
+        transform: scale(1.08);
+    }
+}
+
+/* Untuk perangkat touch (mobile) tanpa hover */
+@media (hover: none) {
+    div:active {
+        transform: translateY(-3px) scale(1.01);
+        border-color: var(--accent-white);
+        box-shadow: 0 15px 25px -8px black, 0 0 30px white;
+    }
+    
+    button:active {
+        transform: scale(1.05);
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 0 25px white;
+    }
+    
+    div:active h3 {
+        color: var(--text-light);
+        text-shadow: 0 0 8px white;
+    }
+}
+
+/* Untuk perangkat dengan layar kecil dan resolusi tinggi */
+@media (-webkit-min-device-pixel-ratio: 2) and (max-width: 600px), 
+       (min-resolution: 192dpi) and (max-width: 600px) {
+    body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    
+    h3 {
+        font-weight: 400;
+    }
+}
+
+/* Untuk preferensi dark mode (memastikan tetap konsisten) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary-black: #000000;
+        --secondary-black: #0c0c0c;
+    }
+}
+
+/* Untuk preferensi reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ===== UTILITY CLASSES UNTUK AKSESIBILITAS ===== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+     </style>
+</head>
+<body>
+    <h2>Bahasa Inggris - English Language</h2>
+    <form action="" method="GET">
+        <label for="search">Cari:</label><br><br>
+        <input type="text" id="search" name="q" placeholder="Masukkan kata kunci"><br>
+        <input type="submit" value="Search">
+    </form>
+    <div>
+        <h3>1. 18th Century Literature</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>2. A1 (Beginner)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>3. A2 (Elementary)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>4. Academic and Formal Listening</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>5. Academic Counseling English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>6. Academic English Communication</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>7. Academic English for Different Levels</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>8. Academic Reading Skills</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>9. Academic Reports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>10. Academic Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>11. Academic Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>12. Academic Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>13. Accent and Dialect Recognition</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>14. Accounting English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>15. Action Research</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>16. Action Verbs</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>17. Active and Passive Voice</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>18. Active vs Passive Voice</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>19. Adjectives for Describing People</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>20. Adjectives for Describing Places</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>21. Adjectives for Describing Things</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>22. Advanced Grammar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>23. Advanced Oral Skills</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>24. Advanced Vocabulary Acquisition Through Reading</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>25. Adverbs of Frequency</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>26. Adverbs of Manner</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>27. Adverbs of Time and Place</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>28. Advertisements</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>29. Advertising Language</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>30. African Literature in English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>31. American Literature Overview</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>32. Analytical Exposition Text</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>33. Analytical Reading Techniques</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>34. Analyzing Text Organization</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>35. Anecdote Text</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>36. Animal Idioms</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>37. Animals Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>38. Announcements</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>39. Art Criticism Language</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>40. Art Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>41. Article Usage (A, An, The)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>42. Asking and Giving Information</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>43. Asking for, Giving, and Refusing Permission</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>44. Asking for, Giving, and Refusing Permission</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>45. Assessment Design</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>46. Audio Document Analysis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>47. Audio-Lingual Method</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>48. Australian Literature</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>49. B1 (Intermediate)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>50. B2 (Upper Intermediate)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>51. Banking English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>52. Basic Classroom Language</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>53. Basic Listening Comprehension</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>54. Basic Oral Communication</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>55. Basic Reading Comprehension</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>56. Basic Sentence Structures</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>57. Basic Vocabulary: Colors</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>58. Basic Vocabulary: Days of the Week</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>59. Basic Vocabulary: Months of the Year</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>60. Basic Vocabulary: Numbers 1-100</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>61. Basic Vocabulary: Seasons</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>62. Basic Vocabulary: Weather</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>63. Behaviorism in Language Learning</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>64. Beowulf</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>65. Blended Learning</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>66. Body Part Idioms</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>67. Body Parts Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>68. Brand Communication</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>69. Building Reading Stamina</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>70. Building Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>71. Business and Professional Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>72. Business Email Etiquette</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>73. Business English Communication</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>74. Business English for Different Levels</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>75. Business Proposals</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>76. Business Reports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>77. Business Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>78. C1 (Advanced)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>79. C2 (Proficient)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>80. Cabin Crew English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>81. Call Center English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>82. Cambridge English Levels</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>83. Caribbean Literature in English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>84. CEFR Levels</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>85. Changing Pronouns in Reported Speech</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>86. Changing Tenses in Reported Speech</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>87. Changing Time Expressions</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>88. Character Development</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>89. Charles Dickens</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>90. Children's Literature</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>91. Chinua Achebe</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>92. Classroom Management</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>93. Classroom Objects Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>94. Clothing Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>95. Coaching Language</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>96. Cognitivism in Language Learning</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>97. Collocations</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>98. Colonial American Literature</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>99. Common English Idioms</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>100. Common Interjections</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>101. Common Phrasal Verbs</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>102. Common Proverbs</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>103. Communicative Approach</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>104. Comparative Adjectives</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>105. Competency-Based Teaching</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>106. Complaint Handling</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>107. Complex Grammar Structures</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>108. Compound Words</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>109. Computer Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>110. Conditional Sentences</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>111. Conducting a Mini Survey and Reporting Results</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>112. Conservation Language</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>113. Constructivism in Language Learning</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>114. Contemporary American Writers</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>115. Contemporary Literature</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>116. Content-Based Instruction</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>117. Contextual Meaning</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>118. Contract Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>119. Conversation Skills</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>120. Coordinating Conjunctions</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>121. Countable and Uncountable Nouns</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>122. Courtroom Language</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>123. Creating a Poster or Infographic</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>124. Creating a Short Video/Vlog</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>125. Creative Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>126. Creative Writing in English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>127. Critical Listening and Inference</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>128. Critical Reading</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>129. Critical Reading</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>130. Critical Reading and Analysis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>131. Cross-cultural Communication</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>132. Cross-cultural Communication Skills</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>133. Cultural Awareness</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>134. Cultural Differences and Similarities</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>135. Cultural Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>136. Curriculum Design</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>137. Customs and Traditions</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>138. D.H. Lawrence</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>139. Daily Expressions and Social Functions</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>140. Debate and Argumentation</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>141. Decoding Skills</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>142. Derek Walcott</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>143. Describing People, Places, and Things</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>144. Descriptive Adjectives</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>145. Descriptive Speaking</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>146. Descriptive Text</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>147. Determiners</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>148. Developing Intercultural Competence</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>149. Diagnostic Assessment</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>150. Dialogue Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>151. Differentiated Instruction</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>152. Digital Learning Tools</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>153. Direct and Indirect Speech</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>154. Direct Method</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>155. Direct vs Indirect Speech</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>156. Discussion and Debate Skills</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>157. Discussion Text</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>158. Doctor-Patient Communication</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>159. Documentation</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>160. Drama Analysis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>161. Drama Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>162. Drama/Plays (Excerpts)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>163. Drawing Conclusions from Texts</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>164. Edgar Allan Poe</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>165. Editorial Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>166. Educational Administration English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>167. Educational Apps</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>168. Elements of Drama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>169. Email Writing in English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>170. Employee Relations Communication</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>171. Engineering Reports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>172. English for Academic Purposes</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>173. English for Arts</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>174. English for Aviation</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>175. English for Aviation Professionals</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>176. English for Business and Office</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>177. English for Customer Service</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>178. English for Education</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>179. English for Engineering</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>180. English for Environment</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>181. English for Finance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>182. English for Hospitality</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>183. English for Hospitality Industry</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>184. English for Human Resources</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>185. English for Information Technology</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>186. English for Interviews</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>187. English for Maritime</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>188. English for Marketing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>189. English for Meetings</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>190. English for Negotiations</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>191. English for Presentations</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>192. English for Science and Technology</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>193. English for Specific Academic Purposes</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>194. English for Sports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>195. English for Tourism and Hospitality</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>196. English for Tourism Professionals</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>197. English for University</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>198. English Learning Websites and Apps</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>199. Enrichment Activities</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>200. Environmental Reports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>201. Environmental Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>202. Ernest Hemingway</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>203. Error Correction Techniques</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>204. Essay Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>205. Essay Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>206. Evaluating Credibility of Spoken Information</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>207. Event Management English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>208. Expanded Grammar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>209. Explanation Text</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>210. Expressing Ability and Willingness</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>211. Expressing Certainty and Uncertainty</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>212. Expressing Certainty and Uncertainty</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>213. Expressing Feelings and Emotions</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>214. Expressing Gratitude and Apologizing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>215. Expressing Hope and Wish</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>216. Expressing Hope and Wish</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>217. Expressing Invitations and Offers</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>218. Expressing Likes, Dislikes, and Preferences</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>219. Expressing Opinions and Thoughts</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>220. Expressing Opinions and Thoughts</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>221. Expressing Prohibition and Obligation</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>222. Expressing Satisfaction and Dissatisfaction</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>223. F. Scott Fitzgerald</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>224. Fables, Folktales, and Legends from English-speaking Countries</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>225. Family Members Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>226. Famous Authors and Works</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>227. Fashion Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>228. FCE (First Certificate English)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>229. Feature Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>230. Feedback Strategies</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>231. Feelings and Emotions Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>232. Finding Specific Information (Scanning)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>233. Flipped Classroom</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>234. Flyers Level</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>235. Following Classroom Commands and Procedures</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>236. Following One-Step and Multi-Step Directions</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>237. Food and Drinks Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>238. Food Idioms</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>239. Formal Email Structure</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>240. Formal Presentations</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>241. Formative Assessment</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>242. Foundational Reading Skills</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>243. Front Desk English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>244. Fruits and Vegetables Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>245. Future Continuous Tense</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>246. Future Perfect Continuous Tense</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>247. Future Perfect Tense</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>248. Genre and Text Type Recognition</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>249. Geoffrey Chaucer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>250. Geography Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>251. Gerunds and Infinitives</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>252. Getting the Gist of a Text (Skimming)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>253. Global English Usage</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>254. Grammar Fundamentals</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>255. Grammar-Translation Method</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>256. Greeting Cards</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>257. Ground Staff English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>258. Health Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>259. Helping Verbs</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>260. Henry David Thoreau</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>261. Henry James</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>262. Herman Melville</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>263. History Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>264. Hobbies and Activities Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>265. Homonyms Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>266. Homophones Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>267. Hortatory Exposition Text</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>268. Hotel English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>269. Hotel Service English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>270. House and Furniture Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>271. Identifying Main Ideas and Supporting Details</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>272. Identifying Numbers, Colors, Animals and Common Objects</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>273. Idioms and Fixed Expressions</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>274. Informal Email Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>275. Information Processing Through Listening</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>276. Informational Reading</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>277. Inseparable Phrasal Verbs</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>278. Instructional Speaking</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>279. Intensive vs. Extensive Reading</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>280. Intercultural Competence</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>281. Internet Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>282. Interpreting Speaker Intentions</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>283. Interview Follow-up</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>284. Interview Questions and Answers</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>285. Interview Skills</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>286. Introduction to English Literature</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>287. Investment English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>288. Invitation Cards</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>289. IT Support English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>290. J.K. Rowling</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>291. James Joyce</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>292. Jane Austen</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>293. Job Interview Preparation</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>294. John Keats</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>295. John Updike</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>296. Journalism English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>297. John Keats</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>298. John Updike</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>299. Journalism English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>300. KET (Key English Test)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>301. Lab Report Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>302. Labels</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>303. Language Functions in Daily Life</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>304. Learning English through Songs</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>305. Learning Styles Accommodation</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>306. Learning Styles and Strategies</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>307. Learning Theories Application</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>308. Legal Correspondence</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>309. Legal English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>310. Legal English for Law Students</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>311. Legal Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>312. Lesson Planning</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>313. Lewis Carroll</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>314. Linking Verbs</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>315. Listening for Gist and Specific Information</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>316. Listening for Pleasure and Appreciation</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>317. Listening to Announcements and Public Information</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>318. Listening to Daily Conversations</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>319. Listening to Instructions and Procedures</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>320. Listening to Lectures and Talks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>321. Listening to News and Reports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>322. Listening to Songs</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>323. Listening to Stories and Narratives</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>324. Literary Analysis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>325. Literary Criticism</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>326. Literary Devices</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>327. Literary Theory Approaches</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>328. Lord Byron</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>329. Making a Class Magazine or Newsletter</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>330. Making and Responding to Suggestions and Offers</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>331. Making Appointments and Plans</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>332. Making Inferences While Reading</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>333. Making Requests and Responding</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>334. Making Requests and Responding</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>335. Manuals and Instructions</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>336. Maritime Documentation</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>337. Mark Twain</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>338. Marketing Copywriting</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>339. Marketing Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>340. Material Development</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>341. Math Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>342. Media Literacy Through Listening</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>343. Medical Documentation</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>344. Medical English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>345. Medical English for Healthcare Professionals</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>346. Medical Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>347. Middle English Literature</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>348. Mixed Conditionals</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>349. Modal Auxiliaries Usage</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>350. Modal Verbs: Can/Could</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>351. Modal Verbs: May/Might</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>352. Modal Verbs: Must/Have to</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>353. Modal Verbs: Shall/Should</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>354. Modal Verbs: Will/Would</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>355. Modern American Literature</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>356. Modernist Literature</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>357. Motivation in Language Learning</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>358. Movers Level</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>359. Multiple Intelligences in ELT</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>360. Museum Guide English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>361. Music Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>362. Musical and Rhythmic Listening</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>363. Narrative Listening</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>364. Narrative Techniques</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>365. Narrative Text</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>366. Nathaniel Hawthorne</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>367. Nature Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>368. News Item Text</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>369. News Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>370. Note-taking from Spoken Sources</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>371. Notices and Warnings</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>372. Novel Analysis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>373. Novels (Excerpts)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>374. Occupations Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>375. Old English Literature</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>376. Online Dictionaries and Translation Tools</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>377. Online Resources</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>378. Opposites Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>379. Oral Reading and Presentation</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>380. Paragraph Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>381. Paragraph Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>382. Parts of Speech: Adjectives</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>383. Parts of Speech: Adverbs</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>384. Parts of Speech: Conjunctions</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>385. Parts of Speech: Interjections</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>386. Parts of Speech: Nouns</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>387. Parts of Speech: Prepositions</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>388. Parts of Speech: Pronouns</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>389. Parts of Speech: Verbs</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>390. Past Continuous Tense</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>391. Past Future Continuous Tense</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>392. Past Future Perfect Continuous Tense</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>393. Past Future Perfect Tense</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>394. Past Future Tense</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>395. Past Perfect Continuous Tense</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>396. Past Perfect Tense</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>397. Patrick White</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>398. Peer Assessment</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>399. Percy Bysshe Shelley</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>400. Performance Arts English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>401. Performing a Short Drama or Role-Play</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>402. Personal Narrative Speaking</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>403. Personal Pronouns</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>404. Persuasive and Negotiation Speaking</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>405. PET (Preliminary English Test)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>406. Pets Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>407. Pharmaceutical English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>408. Phonics and Pronunciation</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>409. Phonological Awareness</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>410. Phrasal Verbs</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>411. Pilot-Controller Communication</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>412. Plot Construction</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>413. Podcasts and Audiobooks for Listening Practice</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>414. Poetic Devices</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>415. Poetic Forms</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>416. Poetry</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>417. Poetry Analysis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>418. Poetry Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>419. Poetry Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>420. Point of View Selection</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>421. Port Operations English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>422. Portfolio Assessment</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>423. Possessive Pronouns</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>424. Postmodern American Literature</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>425. Postmodern Literature</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>426. Practice Tests</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>427. Prepositional Phrases</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>428. Prepositions of Place</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>429. Prepositions of Time</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>430. Present Continuous Tense</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>431. Present Perfect Continuous Tense</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>432. Present Perfect Tense</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>433. Procedure Text</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>434. Professional Communication</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>435. Professional Communication</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>436. Professional Development</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>437. Professions Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>438. Programming Documentation</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>439. Project Management English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>440. Project Proposals</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>441. Project-Based Learning</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>442. Pronunciation Practice</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>443. Proposal Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>444. Prose Fiction Analysis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>445. Proverbs and Sayings</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>446. Public Speaking and Presentation Skills</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>447. Public Speaking and Rhetoric</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>448. Punctuation and Capitalization</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>449. Question Formation and Response</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>450. Question Forms</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>451. Ralph Waldo Emerson</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>452. Reading Aloud and Silent Reading</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>453. Reading Authentic Materials</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>454. Reading Comprehension</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>455. Reading Comprehension Questions</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>456. Reading Confidence Development</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>457. Reading for Enjoyment and Fluency</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>458. Reading for Pleasure</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>459. Reading Graphs, Charts, and Tables</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>460. Reading Speed Development</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>461. Reading Strategies and Techniques</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>462. Realism in American Literature</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>463. Recognizing Author's Perspective</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>464. Recognizing Rhythm and Rhyme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>465. Recount Text</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>466. Recruitment Language</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>467. Reflective Practice</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>468. Reflexive Pronouns</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>469. Register and Style</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>470. Relative Clauses</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>471. Remedial Teaching</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>472. Renaissance Literature</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>473. Report Text</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>474. Report Writing in English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>475. Research Article Comprehension</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>476. Research Paper Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>477. Research Paper Writing in Science</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>478. Research Proposals</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>479. Research Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>480. Restaurant English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>481. Restaurant Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>482. Restoration Literature</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>483. Review Text</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>484. Roald Dahl</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>485. Role-playing and Situational Speaking</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>486. Romantic American Literature</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>487. Romantic Period Literature</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>488. Rooms in a House Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>489. Salman Rushdie</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>490. Samuel Taylor Coleridge</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>491. Schedules</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>492. School Supplies Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>493. Science Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>494. Scientific Presentation</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>495. Script Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>496. Self-Assessment</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>497. Self-Assessment and Reflection</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>498. Self-Introduction</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>499. Sentence Structure</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>500. Separable Phrasal Verbs</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>501. Setting Creation</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>502. Shakespeare's Comedies</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>503. Shakespeare's Histories</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>504. Shakespeare's Sonnets</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>505. Shakespeare's Tragedies</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>506. Ship Communication</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>507. Shopping Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>508. Short Messages and Notes</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>509. Short Stories</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>510. Short Story Elements</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>511. Short Story Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>512. Short Story Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>513. Simple Future Tense</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>514. Simple Past Tense</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>515. Simple Present Tense</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>516. Simple Vocabulary Building</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>517. Simple Writing Tasks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>518. Singular and Plural Nouns</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>519. Skill Development</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>520. Social and Conversational Listening</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>521. Social English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>522. Social Media for Language Learning</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>523. Sociocultural Theory</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>524. Software Development English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>525. South Asian Literature in English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>526. Space Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>527. Specifications Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>528. Speech Writing and Delivery</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>529. Spelling and Word Formation</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>530. Sports Commentary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>531. Sports Journalism</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>532. Sports Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>533. Standardized Testing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>534. Starters Level</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>535. Stereotypes and Prejudices</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>536. Storytelling and Narrative Development</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>537. Subject and Object Questions</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>538. Subordinating Conjunctions</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>539. Summative Assessment</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>540. Superlative Adjectives</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>541. Sustainability Communication</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>542. Suzanne Collins</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>543. Syllabus Design</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>544. Synonyms and Antonyms</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>545. Synthesizing Information from Multiple Sources</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>546. T.S. Eliot</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>547. Tag Questions</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>548. Task-Based Learning</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>549. Teacher Development</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>550. Teaching English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>551. Teaching Methodology</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>552. Technical English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>553. Technical Reports</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>554. Technical Specifications</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>555. Technical Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>556. Technology and Internet Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>557. Technology Integration in Teaching</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>558. Telephone Conversations</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>559. Telling Stories and Narrating Events</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>560. Test Sections in English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>561. Test Strategies</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>562. The Brontë Sisters</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>563. The Canterbury Tales</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>564. The Importance of English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>565. The Nature of Listening</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>566. The Nature of Reading</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>567. The Nature of Speaking</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>568. The Nature of Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>569. Theme Exploration</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>570. Thesis and Dissertation Writing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>571. Thomas Hardy</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>572. Time Proverbs</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>573. Tips for Taking English Tests</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>574. TOEFL/IELTS Preparation</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>575. Toni Morrison</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>576. Tour Guide English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>577. Tourism Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>578. Training and Development English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>579. Transcendentalism</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>580. Transportation Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>581. Travel Agency English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>582. Travel Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>583. Type 1 Conditional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>584. Type 2 Conditional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>585. Type 3 Conditional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>586. Types of Assessment</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>587. Understanding Context and Subtext</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>588. Understanding Text Structure</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>589. Understanding Transitions and Connectors</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>590. Using Movies and TV Series for Learning</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>591. Varieties of English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>592. Vehicles Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>593. Verb to Be: Future</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>594. Verb to Be: Past</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>595. Verb to Be: Present</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>596. Verb to Have: Future</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>597. Verb to Have: Past</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>598. Verb to Have: Present</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>599. Verbal and Non-Verbal Communication Across Cultures</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>600. Victorian Literature</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>601. Virginia Woolf</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>602. Visual Literacy and Picture Comprehension</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>603. Vocabulary Building from Context</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>604. Vocabulary Recognition Through Listening</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>605. Weather Proverbs</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>606. WH- Questions</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>607. What is Culture?</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>608. Whole Language Approach</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>609. Wild Animals Vocabulary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>610. William Faulkner</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>611. William Shakespeare</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>612. William Wordsworth</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>613. Word Formation</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>614. Word Recognition Strategies</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>615. World Literature in English</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>616. Writing Analytical and Hortatory Exposition Texts</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>617. Writing Correspondence</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>618. Writing Descriptive Texts</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>619. Writing Narrative Texts</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>620. Writing Procedure Texts</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>621. Writing Process and Revision Strategies</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>622. Writing Recount Texts</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>623. Writing Report Texts</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>624. Yes/No Questions</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>625. Young Adult Literature</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+
+    <script>
+        // ==================== BAHASA INGGRIS ====================
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('search');
+    const topicCards = document.querySelectorAll('div');
+    const searchForm = document.querySelector('form');
+    
+    if (searchForm) {
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            performSearch();
+        });
+    }
+    
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            performSearch();
+        });
+    }
+    
+    function performSearch() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        
+        topicCards.forEach(card => {
+            const h3 = card.querySelector('h3');
+            if (!h3) return;
+            
+            const topicText = h3.textContent.toLowerCase();
+            const link = card.querySelector('a');
+            const button = card.querySelector('button');
+            
+            // Cek apakah link tersedia
+            const hasLink = link && link.getAttribute('href') && link.getAttribute('href') !== '';
+            
+            // Terapkan efek gelap jika tidak ada link
+            if (!hasLink) {
+                card.style.opacity = '0.35';
+                card.style.filter = 'grayscale(100%) brightness(0.5)';
+                card.style.pointerEvents = 'none';
+                if (button) {
+                    button.style.opacity = '0.15';
+                    button.style.cursor = 'not-allowed';
+                    button.style.border = '2px solid #666';
+                }
+            } else {
+                card.style.opacity = '1';
+                card.style.filter = 'none';
+                card.style.pointerEvents = 'auto';
+                if (button) {
+                    button.style.opacity = '1';
+                    button.style.cursor = 'pointer';
+                    button.style.border = '2px solid var(--accent-white)';
+                }
+            }
+            
+            // Filter dengan pencarian cerdas
+            if (searchTerm === '') {
+                card.style.display = 'flex';
+                card.style.animation = 'zoomIn 0.6s ease';
+            } else {
+                // Algoritma pencocokan
+                const exactMatch = topicText.includes(searchTerm);
+                
+                // Pencarian kata per kata
+                const words = searchTerm.split(' ');
+                let matchCount = 0;
+                words.forEach(word => {
+                    if (word.length > 1 && topicText.includes(word)) {
+                        matchCount++;
+                    }
+                });
+                
+                const wordMatchPercentage = words.length > 0 ? (matchCount / words.length) * 100 : 0;
+                
+                // Pencarian huruf awal kata
+                const firstLetters = searchTerm.split('').filter(c => c !== ' ');
+                let letterMatchCount = 0;
+                firstLetters.forEach(letter => {
+                    if (topicText.includes(letter)) {
+                        letterMatchCount++;
+                    }
+                });
+                
+                const letterMatchPercentage = firstLetters.length > 0 ? (letterMatchCount / firstLetters.length) * 100 : 0;
+                
+                // Tampilkan jika cukup relevan
+                if (exactMatch || wordMatchPercentage > 60 || letterMatchPercentage > 80) {
+                    card.style.display = 'flex';
+                    card.style.animation = 'whitePulse 1s ease';
+                    
+                    // Highlight dengan efek putih
+                    highlightText(card, searchTerm);
+                    
+                    setTimeout(() => {
+                        card.style.animation = '';
+                    }, 1000);
+                } else {
+                    card.style.display = 'none';
+                }
+            }
+        });
+    }
+    
+    function highlightText(card, term) {
+        const h3 = card.querySelector('h3');
+        if (!h3) return;
+        
+        const originalText = h3.textContent;
+        const regex = new RegExp(`(${term})`, 'gi');
+        const highlightedText = originalText.replace(regex, '<span style="background: white; color: black; font-weight: bold; padding: 2px 6px; border-radius: 6px; box-shadow: 0 0 20px white, 0 0 40px rgba(255,255,255,0.5); text-shadow: 0 0 5px black;">$1</span>');
+        
+        h3.innerHTML = highlightedText;
+        
+        setTimeout(() => {
+            h3.innerHTML = originalText;
+        }, 3000);
+    }
+    
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes zoomIn {
+            from { 
+                opacity: 0; 
+                transform: scale(0.8);
+                filter: blur(10px);
+            }
+            to { 
+                opacity: 1; 
+                transform: scale(1);
+                filter: blur(0);
+            }
+        }
+        
+        @keyframes whitePulse {
+            0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.8); }
+            50% { box-shadow: 0 0 60px 30px rgba(255,255,255,0.5), 0 0 100px 50px rgba(255,255,255,0.3); }
+            100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+        }
+        
+        div {
+            transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+            will-change: transform, opacity, filter;
+        }
+        
+        div[style*="opacity: 0.35"] {
+            transform: scale(0.95);
+        }
+    `;
+    document.head.appendChild(style);
+    
+    // Inisialisasi
+    topicCards.forEach(card => {
+        const link = card.querySelector('a');
+        const button = card.querySelector('button');
+        
+        if (!link || !link.getAttribute('href') || link.getAttribute('href') === '') {
+            card.style.opacity = '0.35';
+            card.style.filter = 'grayscale(100%) brightness(0.5)';
+            card.style.pointerEvents = 'none';
+            if (button) {
+                button.style.opacity = '0.15';
+                button.style.cursor = 'not-allowed';
+            }
+        }
+    });
+});
+    </script>
+</body>
+</html>

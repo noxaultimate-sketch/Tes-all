@@ -1,0 +1,3405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Topik - Materi Seni</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-black: #121212;      /* Hitam pekat */
+    --secondary-black: #1e1e1e;     /* Hitam sedikit lebih terang */
+    --accent-orange: #ff8c42;       /* Oranye cerah */
+    --accent-yellow: #ffd966;       /* Kuning pastel */
+    --accent-gold: #ffb347;         /* Oranye kekuningan (gradasi) */
+    --accent-gradient: linear-gradient(135deg, #ff8c42, #ffd966, #ffb347);
+    --text-light: #fffaf2;          /* Putih hangat */
+    --text-dim: #ffe6cc;             /* Krem */
+    --card-bg: rgba(20, 20, 20, 0.9); /* Hitam transparan */
+    --card-border: rgba(255, 140, 66, 0.4); /* Oranye transparan */
+    --art-font: 'Verdana', 'Helvetica', 'Arial', sans-serif;
+}
+
+body {
+    font-family: var(--art-font);
+    background: linear-gradient(145deg, var(--primary-black) 0%, var(--secondary-black) 100%);
+    color: var(--text-light);
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Efek Aura Gradasi Oranye-Kuning */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(255, 140, 66, 0.25) 0%, transparent 35%),
+        radial-gradient(circle at 80% 70%, rgba(255, 217, 102, 0.2) 0%, transparent 40%),
+        radial-gradient(circle at 30% 80%, rgba(255, 179, 71, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 70% 20%, rgba(255, 140, 66, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 90% 40%, rgba(255, 217, 102, 0.12) 0%, transparent 55%);
+    pointer-events: none;
+    z-index: 0;
+    animation: auraPulseGradient 9s infinite alternate ease-in-out;
+}
+
+@keyframes auraPulseGradient {
+    0% { opacity: 0.3; filter: blur(3px); background-size: 100% 100%; }
+    50% { opacity: 0.7; filter: blur(7px); background-size: 130% 130%; }
+    100% { opacity: 1; filter: blur(11px); background-size: 160% 160%; background-position: 10% 10%; }
+}
+
+/* Efek bokeh/partikel cat */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 140, 66, 0.05) 8px, transparent 8px),
+        radial-gradient(circle at 90% 30%, rgba(255, 217, 102, 0.05) 12px, transparent 12px),
+        radial-gradient(circle at 50% 80%, rgba(255, 179, 71, 0.05) 10px, transparent 10px);
+    background-size: 200px 200px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ===== TYPOGRAPHY DENGAN GLOW GRADIEN ===== */
+h2, h3, label {
+    font-weight: bold;
+    animation: textGlowArt 5s infinite alternate ease-in-out;
+}
+
+h2 {
+    font-size: 2.3rem;
+    margin-bottom: 20px;
+    border-bottom: 3px solid transparent;
+    border-image: var(--accent-gradient) 1;
+    display: inline-block;
+    padding-bottom: 8px;
+    letter-spacing: 2px;
+    position: relative;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+h2::after {
+    content: '🎨';
+    position: absolute;
+    right: -50px;
+    top: 5px;
+    font-size: 2rem;
+    opacity: 0.6;
+    filter: drop-shadow(0 0 5px #ff8c42);
+    animation: paintBrush 3s infinite alternate;
+}
+
+@keyframes paintBrush {
+    0% { transform: rotate(-10deg); }
+    100% { transform: rotate(10deg); }
+}
+
+h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    flex: 1;
+    margin-right: 15px;
+    color: var(--text-dim);
+    text-shadow: 0 0 3px rgba(255, 140, 66, 0.3);
+    transition: all 0.4s ease;
+    line-height: 1.5;
+}
+
+div:hover h3 {
+    color: var(--text-light);
+    text-shadow: 0 0 10px #ff8c42, 0 0 20px #ffd966;
+}
+
+label {
+    font-size: 1.2rem;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+@keyframes textGlowArt {
+    0% { filter: drop-shadow(0 0 2px #ff8c42) drop-shadow(0 0 5px #ffb347); }
+    100% { filter: drop-shadow(0 0 10px #ffd966) drop-shadow(0 0 20px #ff8c42); }
+}
+
+/* ===== FORM PENCARIAN ===== */
+form {
+    background: rgba(20, 20, 20, 0.95);
+    backdrop-filter: blur(8px);
+    border: 2px solid transparent;
+    border-image: var(--accent-gradient) 1;
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 35px;
+    box-shadow: 0 0 30px rgba(255, 140, 66, 0.3), 0 0 60px rgba(255, 217, 102, 0.15);
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+form::before {
+    content: '🖌️';
+    position: absolute;
+    bottom: 5px;
+    right: 15px;
+    font-size: 2.5rem;
+    opacity: 0.15;
+}
+
+form:hover {
+    box-shadow: 0 0 50px rgba(255, 140, 66, 0.5), 0 0 90px rgba(255, 217, 102, 0.25);
+    transform: translateY(-2px);
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid #ff8c42;
+    border-radius: 12px;
+    color: var(--text-light);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    margin: 12px 0 18px 0;
+}
+
+input[type="text"]:focus {
+    border-color: #ffd966;
+    box-shadow: 0 0 20px #ffb347, 0 0 40px rgba(255, 140, 66, 0.3);
+    background: rgba(30, 30, 30, 0.8);
+}
+
+input[type="submit"] {
+    background: transparent;
+    color: white;
+    border: 2px solid transparent;
+    border-image: var(--accent-gradient) 1;
+    padding: 12px 35px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 0 15px rgba(255, 140, 66, 0.4);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+input[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 217, 102, 0.5), transparent);
+    transition: left 0.6s ease;
+    z-index: -1;
+}
+
+input[type="submit"]:hover {
+    background: rgba(255, 140, 66, 0.1);
+    box-shadow: 0 0 40px #ffb347, 0 0 80px rgba(255, 217, 102, 0.3);
+    transform: scale(1.05);
+}
+
+input[type="submit"]:hover::before { left: 100%; }
+
+/* ===== CARD STYLE ===== */
+div {
+    background: var(--card-bg);
+    backdrop-filter: blur(5px);
+    border: 2px solid var(--card-border);
+    border-radius: 24px;
+    padding: 18px 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 15px rgba(255, 140, 66, 0.15);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Ikon-ikon seni */
+div::before {
+    content: '🎨';
+    position: absolute;
+    bottom: 5px;
+    right: 15px;
+    font-size: 2.2rem;
+    opacity: 0.12;
+    color: #ffb347;
+    transition: all 0.3s ease;
+    z-index: -1;
+}
+
+div:nth-child(even)::before { content: '🎭'; }
+div:nth-child(3n)::before { content: '🎵'; }
+div:nth-child(5n)::before { content: '💃'; }
+div:nth-child(7n)::before { content: '🖼️'; }
+div:nth-child(11n)::before { content: '🎬'; }
+div:nth-child(13n)::before { content: '✏️'; }
+
+div:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: transparent;
+    background: rgba(25, 25, 25, 0.95);
+    box-shadow: 0 20px 30px -8px black, 0 0 40px #ffb347, 0 0 80px rgba(255, 217, 102, 0.3);
+}
+
+div:hover::before {
+    opacity: 0.3;
+    transform: scale(1.2) rotate(5deg);
+    color: #ffd966;
+}
+
+/* Efek garis gradasi berkilau */
+div::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 26px;
+    background: linear-gradient(115deg, 
+        transparent 20%,
+        #ffd966 40%,
+        #ff8c42 50%,
+        #ffd966 60%,
+        transparent 80%);
+    background-size: 250% 100%;
+    opacity: 0;
+    z-index: -2;
+    transition: opacity 0.3s ease;
+}
+
+div:hover::after {
+    opacity: 0.5;
+    animation: gradientShimmer 3.5s linear infinite;
+}
+
+@keyframes gradientShimmer {
+    0% { background-position: 100% 0%; }
+    100% { background-position: -150% 0%; }
+}
+
+/* ===== BUTTON ===== */
+button {
+    background: transparent;
+    color: white;
+    border: 2px solid #ff8c42;
+    padding: 10px 26px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    box-shadow: 0 0 15px rgba(255, 140, 66, 0.3);
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 217, 102, 0.5), transparent);
+    transition: left 0.5s ease;
+    z-index: -1;
+}
+
+button:hover {
+    background: rgba(255, 140, 66, 0.1);
+    box-shadow: 0 0 35px #ffb347, 0 0 70px rgba(255, 217, 102, 0.3);
+    transform: scale(1.08);
+    border-color: #ffd966;
+}
+
+button:hover::before { left: 100%; }
+
+/* ===== SCROLL SMOOTH ===== */
+html { scroll-behavior: smooth; }
+
+/* ===== CUSTOM SCROLLBAR GRADIEN ===== */
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: var(--primary-black); border: 1px solid #ff8c42; border-radius: 10px; }
+::-webkit-scrollbar-thumb { background: linear-gradient(145deg, #ff8c42, #ffd966); border-radius: 10px; box-shadow: 0 0 15px #ffb347; }
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(145deg, #ffd966, #ffb347); }
+
+/* ===== RESPONSIVE DESIGN ===== (Ringkas) */
+@media (max-width: 600px) { /* ... */ }
+@media (min-width: 601px) and (max-width: 768px) and (orientation: landscape) { /* ... */ }
+@media (min-width: 601px) and (max-width: 900px) and (orientation: portrait) { /* ... */ }
+@media (min-width: 901px) and (max-width: 1200px) { /* ... */ }
+@media (min-width: 1600px) { /* ... */ }
+@media (orientation: landscape) and (max-height: 500px) { /* ... */ }
+@media (hover: hover) { /* ... */ }
+@media (hover: none) { /* ... */ }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms!important; } }
+
+/* ===== UTILITY ===== */
+.sr-only { /* ... */ }
+    </style>
+</head>
+<body>
+     <h2>Seni-seni</h2>
+    <form action="" method="GET">
+        <label for="search">Cari:</label><br><br>
+        <input type="text" id="search" name="q" placeholder="Masukkan kata kunci"><br>
+        <input type="submit" value="Search">
+    </form>
+
+    <div>
+        <h3>1. Acting Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>2. Adaptasi Naskah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>3. Akor dan Progresi Akor - Akor mayor, minor, diminished, augmented</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>4. Akor Dominan Septim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>5. Akor Mayor dan Minor</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>6. Alat Musik Berdasarkan Cara Memainkan - Petik, gesek, tiup, pukul, tekan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>7. Alat Musik Berdasarkan Sumber Bunyi - Aerofon, kordofon, membranofon, idiofon, elektrofon</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>8. Alat Musik Gesek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>9. Alat Musik Keyboard</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>10. Alat Musik Modern - Gitar, piano, drum, biola, saksofon, keyboard</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>11. Alat Musik Petik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>12. Alat Musik Pukul</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>13. Alat Musik Tiup Kayu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>14. Alat Musik Tiup Logam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>15. Alat Musik Tradisional Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>16. Alat Musik Tradisional Indonesia - Angklung, gamelan, sasando, talempong, tifa, kolintang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>17. Alur (Plot) Drama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>18. Analisis Naskah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>19. Anggaran Produksi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>20. Angklung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>21. Animasi - Prinsip animasi, jenis (2D, 3D, stop motion), proses pembuatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>22. Apresiasi dan Kritik Musik - Mendengarkan, memahami, dan mengevaluasi karya musik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>23. Apresiasi dan Kritik Teater - Mengamati, memahami, dan menilai pertunjukan teater</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>24. Apresiasi Karya Seni Rupa - Mendeskripsikan, menganalisis, menafsirkan, menilai karya seni rupa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>25. Apresiasi Musik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>26. Apresiasi Tari - Mengamati, memahami, dan menilai pertunjukan tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>27. Aransemen Musik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>28. Aransemen Musik Sederhana - Mengubah lagu ke dalam bentuk vokal grup atau ansambel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>29. Aransemen Musik Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>30. Arsitektur - Prinsip dasar arsitektur, bangunan bersejarah dan modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>31. Ballet Klasik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>32. Ballet Modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>33. Ballroom Dance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>34. Batik - Teknik, motif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>35. Bengkel Teater Rendra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>36. Bentuk Musik Binary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>37. Bentuk Musik Rondo</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>38. Bentuk Musik Ternary</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>39. Bidang dan Bentuk</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>40. Biola (Violin)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>41. Blocking dan Movement</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>42. Bonang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>43. Branding dan Identitas Visual</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>44. Breakdance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>45. Busana Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>46. Cabang-Cabang Seni - Seni rupa, seni musik, seni tari, seni teater/drama, seni sastra; perbedaan dan keterkaitan antar cabang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>47. Cello</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>48. Clarinet</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>49. Contemporary Dance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>50. Desain Aplikasi Mobile</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>51. Desain Arsitektur - Prinsip dasar arsitektur, bangunan bersejarah dan modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>52. Desain Brosur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>53. Desain dan Budaya Lokal - Pengaruh budaya dalam desain kontemporer Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>54. Desain dan Fungsionalitas dalam Kriya - Ergonomi, estetika, nilai pakai dan nilai jual</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>55. Desain Eksterior</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>56. Desain Fashion - Perancangan busana, tren, pola, tekstil</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>57. Desain Furniture</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>58. Desain Grafis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>59. Desain Interior - Penataan ruang, pemilihan furnitur, pencahayaan, warna</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>60. Desain Karakter - Menciptakan karakter untuk animasi, game, komik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>61. Desain Kemasan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>62. Desain Kostum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>63. Desain Kostum Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>64. Desain Lighting</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>65. Desain Logo</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>66. Desain Panggung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>67. Desain Perhiasan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>68. Desain Poster</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>69. Desain Produk - Perancangan produk fungsional dan estetis, ergonomi, prototyping</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>70. Desain Properti</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>71. Desain Suara (Sound Design) - Sound effect, Foley, musik ilustrasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>72. Desain Tata Rias</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>73. Desain Website</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>74. Dialog dan Monolog</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>75. Digital Audio Workstation (DAW)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>76. Diplomasi Budaya melalui Seni - Pertukaran budaya, misi kesenian ke luar negeri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>77. Diskusi dan Umpan Balik dalam Seni - Memberi dan menerima kritik membangun</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>78. Distribusi Musik Digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>79. Dokumentasi Karya Seni - Foto, video, deskripsi karya untuk portofolio</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>80. Dokumentasi Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>81. Dokumentasi Teater</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>82. Drama Absurd</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>83. Drama Eksperimental</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>84. Drama Komedi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>85. Drama Musikal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>86. Drama Tragedi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>87. Drama Tragikomedi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>88. Dramaturgi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>89. Drum Set</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>90. Ear Training</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>91. Editing Foto Digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>92. Editing Video</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>93. Ekonomi Kreatif dan Industri Seni - Peluang karir di bidang seni, wirausaha seni</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>94. Ekspresi Wajah dan Emosi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>95. Etnokoreologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>96. Festival Seni Budaya Nusantara - Festival Kesenian Yogyakarta, Bali Arts Festival</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>97. Festival Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>98. Festival Teater</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>99. Figure Drawing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>100. Film Scoring</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>101. Flute</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>102. Foley</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>103. Fotografi Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>104. Fotografi sebagai Seni - Unsur-unsur fotografi (pencahayaan, komposisi, sudut pandang)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>105. Fotografi Dokumenter</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>106. Fotografi Fashion</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>107. Fotografi Jurnalistik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>108. Fotografi Landscape</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>109. Fotografi Portrait</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>110. Fotografi Produk</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>111. Fotografi Seni (Fine Art Photography) - Konsep, komposisi, pencahayaan, editing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>112. Fotografi Still Life</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>113. Fotografi Teater</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>114. French Horn</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>115. Fungsi Seni dalam Masyarakat - Fungsi religius, edukasi, komunikasi, hiburan, ekonomis, terapeutik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>116. Gamelan Bali</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>117. Gamelan Jawa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>118. Garis dalam Seni Rupa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>119. Gelap Terang (Chiaroscuro)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>120. Gender</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>121. Genre Musik - Klasik, jazz, pop, rock, dangdut, tradisional, kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>122. Gerak Tari Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>123. Gesture dan Mimik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>124. Gitar Akustik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>125. Gitar Elektrik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>126. Gitar Klasik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>127. Gong</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>128. Hak Cipta Musik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>129. Hak Cipta Naskah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>130. Hak Cipta Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>131. Hakikat Seni - Definisi seni menurut para ahli, unsur-unsur seni, fungsi seni dalam kehidupan individu dan masyarakat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>132. Harmoni Musik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>133. Hip-Hop Dance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>134. Identitas Daerah - Ciri khas seni dari berbagai provinsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>135. Ilustrasi - Pengertian, fungsi, jenis ilustrasi (buku, komik, kartun, karikatur)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>136. Improvisasi Musik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>137. Improvisasi Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>138. Industri Musik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>139. Instalasi Seni Interaktif - Karya seni yang melibatkan partisipasi penonton</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>140. Interpretasi Naskah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>141. Interval Nada</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>142. Irama dan Pengulangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>143. Iringan Tari - Iringan internal dan eksternal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>144. Jazz Dance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>145. Jenis-Jenis Drama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>146. Jenis-Jenis Teater - Teater tradisional (Ketoprak, Lenong, Ludruk, Mamanda), teater modern, kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>147. Jenis Seni Kriya Berdasarkan Bahan - Kriya kayu, logam, tekstil, keramik, kulit, batu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>148. Jenis Tari Berdasarkan Bentuk - Tari tunggal, berpasangan, kelompok, massal, drama tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>149. Jenis Tari Berdasarkan Fungsi - Tari upacara (sakral), tari hiburan (profan), tari pertunjukan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>150. Jenis Tari Berdasarkan Pola Garapan - Tari tradisional (kerakyatan, klasik), tari kreasi baru, tari kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>151. Kaligrafi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>152. Karakter dan Penokohan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>153. Kecapi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>154. Keanekaragaman Seni Budaya Nusantara - Faktor geografis, etnis, historis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>155. Kearifan Lokal - Nilai-nilai luhur yang terkandung dalam seni tradisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>156. Kecapi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>157. Keseimbangan Simetris dan Asimetris</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>158. Kesatuan dan Harmoni</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>159. Kendang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>160. Ketoprak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>161. Kolaborasi Lintas Disiplin Seni - Kolaborasi seni dengan teknologi, ilmu pengetahuan, sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>162. Kolintang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>163. Komik dan Ilustrasi Digital - Teknik menggambar digital, paneling, cerita</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>164. Komposisi dan Layout</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>165. Komposisi dalam Seni Rupa - Simetris, asimetris, sentral</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>166. Komposisi Fotografi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>167. Komposisi Musik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>168. Komposisi Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>169. Komposisi Tari - Menyusun gerak menjadi rangkaian tari yang utuh</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>170. Komposisi Visual</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>171. Kontrabas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>172. Kontras dalam Seni Rupa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>173. Kontrapung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>174. Koreografi - Proses mencipta dan menyusun gerak tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>175. Koreografi Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>176. Koreografi Duet</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>177. Koreografi Fight Scene</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>178. Koreografi Grup</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>179. Koreografi Massal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>180. Koreografi untuk Pemula</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>181. Koreografi untuk Teater</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>182. Koreografi Solo</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>183. Koreografi Tingkat Lanjut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>184. Kreativitas dan Proses Kreatif - Pengertian kreativitas, tahapan proses kreatif (persiapan, inkubasi, iluminasi, verifikasi)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>185. Kriya Bambu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>186. Kriya Kayu - Ukiran, relief, pembuatan mebel, topeng, wayang golek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>187. Kriya Keramik - Gerabah, porselen; teknik pembuatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>188. Kriya Kulit - Wayang kulit, tas, sepatu, aksesoris</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>189. Kriya Logam - Cor logam, tempa, ukir logam; keris, perhiasan, patung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>190. Kriya Rotan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>191. Kriya Tekstil - Batik (teknik, motif), tenun (songket, ikat), sulam, jahit perca</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>192. Kritik Musik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>193. Kritik Seni Rupa - Tingkatan kritik (deskripsi, analisis formal, interpretasi, evaluasi)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>194. Kritik Tari - Analisis karya tari dari aspek gerak, iringan, rias, busana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>195. Kritik Teater</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>196. Kurikulum Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>197. Kurikulum Teater</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>198. Lagu Daerah - Asal, makna, dan menyanyikan lagu-lagu daerah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>199. Lagu Wajib Nasional - Sejarah, makna, dan menyanyikan lagu-lagu perjuangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>200. Landscape Painting</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>201. Latin Dance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>202. Layout dan Komposisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>203. Lenong Betawi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>204. Lettering</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>205. Lighting untuk Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>206. Lighting Operator</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>207. Litografi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>208. Lomba Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>209. Lomba Teater</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>210. Longser</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>211. Ludruk Jawa Timur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>212. Makyong</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>213. Makeup Artist</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>214. Makeup Karakter</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>215. Mamanda</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>216. Manajemen Panggung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>217. Manajemen Pertunjukan dan Event Seni - Perencanaan, produksi, promosi, evaluasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>218. Manajemen Pertunjukan Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>219. Marketing Musik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>220. Marketing Pertunjukan Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>221. Marketing Teater</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>222. Mask Making</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>223. Media dan Bahan Seni Rupa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>224. Menulis Kritik Seni Sederhana - Mengkritik karya seni rupa, musik, tari, teater</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>225. Menulis Naskah Drama Sederhana - Menentukan tema, menyusun plot, mengembangkan dialog</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>226. Menyusun Portofolio Seni - Kumpulan karya terbaik, refleksi, rencana pengembangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>227. Metode Pengajaran Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>228. Metode Pengajaran Teater</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>229. MIDI Programming</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>230. Model Kritik Seni - Model Feldman (deskripsi, analisis formal, interpretasi, evaluasi)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>231. Modern Dance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>232. Monodrama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>233. Motion Graphics</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>234. Motif Hias Nusantara - Motif geometris, flora, fauna, figuratif; makna simbolis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>235. Mural</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>236. Museum dan Galeri Seni di Indonesia - Fungsi, koleksi, contoh museum seni</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>237. Musik Abad 20</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>238. Musik dan Budaya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>239. Musik dan Gender</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>240. Musik dan Kesehatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>241. Musik dan Lingkungan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>242. Musik dan Media Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>243. Musik dan Pendidikan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>244. Musik dan Perdamaian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>245. Musik dan Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>246. Musik dan Spiritualitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>247. Musik dan Teknologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>248. Musik dan Terapi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>249. Musik Baroque</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>250. Musik Blues</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>251. Musik Campursari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>252. Musik Country</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>253. Musik Dangdut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>254. Musik Elektronik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>255. Musik Folk</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>256. Musik Gambang Kromong</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>257. Musik Hip-Hop</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>258. Musik Iklan (Jingle)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>259. Musik Indie</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>260. Musik Jazz</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>261. Musik Keroncong</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>262. Musik Klasik Barat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>263. Musik Klasik Periode Klasik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>264. Musik Masa Depan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>265. Musik Pengiring Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>266. Musik Pop</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>267. Musik Pop Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>268. Musik R&B</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>269. Musik Reggae</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>270. Musik Rock</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>271. Musik Romantik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>272. Musik Tanjidor</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>273. Musik untuk Game</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>274. Musik untuk Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>275. Musik untuk Teater</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>276. Musik Tradisional Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>277. Naskah Drama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>278. Nilai Estetis dan Nilai Artistik - Pengertian keindahan, nilai subjektif dan objektif dalam seni, apresiasi seni</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>279. Nilai Not dan Tanda Diam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>280. Notasi Angka</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>281. Notasi Balok</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>282. Notasi Musik - Notasi balok (paranada, kunci, not, nilai not, tanda diam) dan notasi angka</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>283. Nyanyian dalam Teater Musikal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>284. Olah Rasa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>285. Olah Suara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>286. Olah Tubuh</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>287. Orkestrasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>288. Organ</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>289. Paduan Suara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>290. Paduan Suara dan Vokal Grup - Jenis (unisono, dua suara, campuran), aransemen vokal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>291. Pameran Karya Seni Siswa - Mengorganisir pameran kelas/sekolah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>292. Pameran Seni Digital - Virtual exhibition, NFT dalam seni</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>293. Pameran Seni Rupa - Tujuan, jenis pameran, perencanaan, penataan karya, publikasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>294. Panggung dan Tata Panggung - Jenis panggung, setting, properti</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>295. Patung - Teknik (membutsir, memahat, merakit, menuang/cor), bahan, jenis patung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>296. Pelestarian dan Pengembangan Kriya Tradisional - Inovasi, modernisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>297. Pementasan Drama - Merencanakan, mempersiapkan, dan melaksanakan pementasan drama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>298. Pementasan Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>299. Penataan Lighting Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>300. Pendanaan Pertunjukan Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>301. Pendanaan Teater</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>302. Pendekatan dalam Apresiasi Seni - Deskriptif, analitis, interpretatif, evaluatif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>303. Pendidikan Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>304. Pendidikan Teater</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>305. Penekanan dan Dominasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>306. Pengembangan Karakter</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>307. Pengertian Apresiasi Seni - Tingkatan apresiasi (empatik, estetis, kritis), manfaat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>308. Pengertian Desain - Desain sebagai pemecahan masalah, prinsip dan elemen desain</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>309. Pengertian Kritik Seni - Tujuan kritik, peran kritikus seni</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>310. Pengertian Seni Kriya - Definisi, karakteristik, perbedaan dengan seni rupa murni, fungsi kriya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>311. Pengertian Seni Media - Seni yang menggunakan media teknologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>312. Pengertian Seni Musik - Definisi, unsur-unsur musik (ritme, melodi, harmoni, dinamika, tempo, timbre)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>313. Pengertian Seni Rupa - Definisi, unsur-unsur visual (titik, garis, bidang, bentuk, ruang, warna, tekstur, gelap-terang)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>314. Pengertian Seni Tari - Definisi, unsur-unsur tari (gerak, ruang, waktu, tenaga, iringan, tema, tata rias, tata busana)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>315. Pengertian Seni Teater/Drama - Definisi, unsur-unsur teater</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>316. Penelitian Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>317. Penulisan Dialog</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>318. Penonton - Peran penonton dalam pertunjukan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>319. Pentas Seni Sekolah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>320. Pentas Teater Sekolah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>321. Perkembangan Kritik Seni di Indonesia - Tokoh kritikus seni, media kritik seni</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>322. Perkusi Tradisional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>323. Perencanaan Proyek Seni - Menentukan tema, tujuan, target audiens, sumber daya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>324. Pergelaran Musik - Merencanakan, mempersiapkan, dan menampilkan pertunjukan musik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>325. Pergelaran Tari - Perencanaan, persiapan, gladi, dan pelaksanaan pertunjukan tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>326. Perspektif - Konsep perspektif satu titik hilang, dua titik hilang, tiga titik hilang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>327. Perspektif Atmosferik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>328. Perspektif Linear</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>329. Pertunjukan Musik Live</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>330. Pertunjukan Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>331. Piano Klasik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>332. Playwriting</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>333. Pointilis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>334. Pop Art</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>335. Portofolio Desain - Menyusun portofolio karya desain untuk studi atau karir</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>336. Portofolio Seni Rupa - Mengumpulkan, mendokumentasikan, dan mempresentasikan karya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>337. Portrait Drawing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>338. Prinsip-Prinsip Desain - Kesatuan, keseimbangan, irama, proporsi, pusat perhatian, kontras, keselarasan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>339. Prinsip-prinsip Seni Rupa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>340. Properti Tari - Alat atau benda yang digunakan dalam tarian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>341. Proporsi Anatomi Manusia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>342. Proporsi dan Skala</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>343. Proses Berkarya Seni - Eksplorasi, improvisasi, pembentukan, penyelesaian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>344. Proses Latihan Teater - Reading, blocking, penghayatan, gladi bersih</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>345. Proses Penyutradaraan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>346. Produksi Album Musik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>347. Produksi Pertunjukan Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>348. Produksi Teater</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>349. Progresi Akor</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>350. Proyek Karya Kriya - Membuat karya kriya sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>351. Proyek Karya Seni Rupa - Membuat karya dua dimensi dan tiga dimensi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>352. Proyek Karya Tari - Menciptakan dan menampilkan tari kreasi sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>353. Psikologi Warna</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>354. Puppetry (Seni Boneka)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>355. Randai Minangkabau</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>356. Rebab</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>357. Refleksi dan Evaluasi Karya Seni - Menilai proses dan hasil karya sendiri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>358. Roda Warna</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>359. Royalty dan Licensing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>360. Royalty Naskah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>361. Ruang dan Dimensi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>362. Ruang dalam Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>363. Saron</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>364. Sasando</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>365. Saxophone</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>366. Sejarah Musik Barat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>367. Sejarah Musik Dunia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>368. Sejarah Musik Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>369. Sejarah Teater Dunia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>370. Sejarah Teater Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>371. Seni Abad Pertengahan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>372. Seni Abstrak Ekspresionisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>373. Seni dan Advokasi Sosial - Seni sebagai media kritik dan perubahan sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>374. Seni dan Budaya - Hubungan seni dengan kebudayaan, seni sebagai ekspresi budaya, keragaman seni Nusantara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>375. Seni dan Kepercayaan - Fungsi seni dalam ritual keagamaan/kepercayaan lokal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>376. Seni dan Kearifan Lokal - Nilai-nilai luhur yang terkandung dalam seni tradisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>377. Seni dan Lingkungan - Karya seni dengan tema lingkungan, bahan daur ulang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>378. Seni dan Media Sosial - Mempromosikan karya, membangun personal branding</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>379. Seni dan Upacara Adat - Tari, musik, rias dalam upacara daur hidup</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>380. Seni Baroque</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>381. Seni Batik Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>382. Seni Byzantium</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>383. Seni Cina</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>384. Seni Dekoratif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>385. Seni Digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>386. Seni Ekspresionisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>387. Seni Fauvisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>388. Seni Fotografi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>389. Seni Futurisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>390. Seni Grafis - Cetak tinggi (cukil kayu), cetak dalam (etsa), cetak datar (litografi), cetak saring (sablon)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>391. Seni Grafis Digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>392. Seni Hindu-Buddha Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>393. Seni Iluminasi Naskah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>394. Seni Impresionisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>395. Seni India (Bharatanatyam, Kathak)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>396. Seni Indonesia Kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>397. Seni Indonesia Modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>398. Seni Instalasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>399. Seni Islam Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>400. Seni Jepang (Noh, Kabuki)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>401. Seni Kaligrafi Islam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>402. Seni Klasik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>403. Seni Konseptual</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>404. Seni Kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>405. Seni Kerajinan (Kriya)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>406. Seni Keris</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>407. Seni Korea</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>408. Seni Kriya - Kriya kayu, tekstil (batik, tenun), keramik, logam, kulit</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>409. Seni Lukis - Aliran/gaya (realisme, naturalisme, impresionisme, ekspresionisme, kubisme, abstrak)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>410. Seni Lukis Bali</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>411. Seni Mesir Kuno</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>412. Seni Minimalisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>413. Seni Modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>414. Seni Mosaik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>415. Seni Neoklasik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>416. Seni Ornamen</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>417. Seni Patung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>418. Seni Pertunjukan (Performance Art)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>419. Seni Pop Art</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>420. Seni Post-Impresionisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>421. Seni Postmodern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>422. Seni Prasejarah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>423. Seni Realisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>424. Seni Relief</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>425. Seni Renaissance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>426. Seni Rupa Berdasarkan Dimensi - Dua dimensi dan tiga dimensi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>427. Seni Rupa dan Teknologi - Digital art, desain grafis digital, animasi, instalasi interaktif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>428. Seni Rupa Indonesia Prasejarah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>429. Seni Rupa Modern dan Kontemporer Dunia - Tokoh (Picasso, Van Gogh, Warhol), aliran, museum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>430. Seni Rupa Modern dan Kontemporer Indonesia - Pelukis Indonesia (Affandi, Raden Saleh, Basuki Abdullah)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>431. Seni Rupa Tradisional Nusantara - Wayang kulit, ukiran Jepara, batik, tenun ikat, patung Asmat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>432. Seni Rococo</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>433. Seni Romantisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>434. Seni Romawi Kuno</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>435. Seni Stained Glass</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>436. Seni Surealisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>437. Seni Tenun Nusantara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>438. Seni Thailand</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>439. Seni Tradisional Daerah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>440. Seni Tradisional Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>441. Seni Tradisional Nusantara - Wayang orang, randai, mak yong, longser, topeng betawi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>442. Seni Ukir Jepara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>443. Seni untuk Kesehatan Mental - Seni sebagai terapi (art therapy), ekspresi emosi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>444. Seni dalam Pendidikan - Peran seni dalam mengembangkan kreativitas, apresiasi, karakter</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>445. Seni Video (Video Art)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>446. Seni Wayang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>447. Seni Yunani Kuno</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>448. Seniman Tradisi dan Modern Indonesia - Biografi singkat dan kontribusi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>449. Setting dan Latar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>450. Setting Panggung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>451. Shadow Theater (Teater Bayangan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>452. Sight Reading</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>453. Sinematografi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>454. Skema Warna Analog</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>455. Skema Warna Komplementer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>456. Skema Warna Monokromatik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>457. Skema Warna Triad</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>458. Sketsa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>459. Sound Design untuk Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>460. Sound Effect</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>461. Sound Operator</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>462. Special Effects Teater</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>463. Sponsorship Teater</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>464. Stage Crew</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>465. Stage Management</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>466. Still Life Drawing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>467. Street Art</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>468. Street Dance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>469. Struktur Drama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>470. Struktur Lagu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>471. Struktur Naskah Tiga Babak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>472. Suling</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>473. Surealisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>474. Sutradara Teater</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>475. Tanda Birama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>476. Tanda Dinamika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>477. Tanda Ekspresi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>478. Tanda Kromatik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>479. Tanda Pengulangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>480. Tanda Tempo</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>481. Tangga Nada - Diatonis mayor, minor, pentatonis (pelog, slendro), kromatis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>482. Tangga Nada Kromatik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>483. Tangga Nada Mayor</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>484. Tangga Nada Minor</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>485. Tangga Nada Pentatonik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>486. Tari Aceh</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>487. Tari Aerial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>488. Tari Afrika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>489. Tari Anak-anak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>490. Tari Arab</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>491. Tari Bali</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>492. Tari Barong</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>493. Tari Bedhaya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>494. Tari Betawi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>495. Tari Butoh</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>496. Tari Cakalele</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>497. Tari Cha-Cha</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>498. Tari Dayak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>499. Tari Dewasa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>500. Tari Eksperimental</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>501. Tari Flamenco</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>502. Tari Foxtrot</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>503. Tari Gambyong</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>504. Tari Hip-Hop</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>505. Tari India (Bharatanatyam, Kathak)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>506. Tari Jaipong</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>507. Tari Jawa Klasik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>508. Tari Jive</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>509. Tari Kecak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>510. Tari Klasik - Bedhaya, Serimpi, Legong, Pendet, Topeng</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>511. Tari Kontemporer Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>512. Tari Kontemporer Internasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>513. Tari Korea</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>514. Tari Kreasi Baru</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>515. Tari Kreasi Baru - Garapan baru yang berakar dari tradisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>516. Tari Lansia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>517. Tari Legong</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>518. Tari Melayu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>519. Tari Minangkabau</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>520. Tari Modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>521. Tari Papua</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>522. Tari Paso Doble</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>523. Tari Pendet</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>524. Tari Perut (Belly Dance)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>525. Tari Piring</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>526. Tari Pole Dance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>527. Tari Quickstep</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>528. Tari Remaja</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>529. Tari Reog</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>530. Tari Rumba</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>531. Tari Salsa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>532. Tari Saman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>533. Tari Samba</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>534. Tari Social Dance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>535. Tari Srimpi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>536. Tari Sunda</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>537. Tari Tango</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>538. Tari Tap (Tap Dance)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>539. Tari Thailand</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>540. Tari Topeng</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>541. Tari Toraja</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>542. Tari Tradisional Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>543. Tari Tradisional Kerakyatan - Jaipong, Jaranan, Reog, Tayub, Piring, Saman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>544. Tari Tradisional Daerah Lainnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>545. Tari untuk Penyandang Disabilitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>546. Tari Waltz</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>547. Tata Cahaya (Lighting) - Fungsi, jenis lampu, efek pencahayaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>548. Tata Rias dan Tata Busana Tari - Fungsi, jenis, penyesuaian dengan karakter tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>549. Tata Rias Karakter</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>550. Tata Rias Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>551. Tata Suara (Sound) - Musik ilustrasi, efek suara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>552. Teater Absurd</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>553. Teater Anak-anak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>554. Teater Ekspresionisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>555. Teater Epik Brecht</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>556. Teater Kecil</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>557. Teater Koma</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>558. Teater Komunitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>559. Teater Kontemporer Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>560. Teater Kampus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>561. Teater Mandiri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>562. Teater Modern Indonesia - Teater rakyat, realis, eksperimental; tokoh (WS Rendra, Putu Wijaya, Arifin C. Noer)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>563. Teater Realisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>564. Teater Remaja</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>565. Teater Sastra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>566. Teater Shakespeare</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>567. Teater Surealisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>568. Teater Terapi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>569. Teater Tradisional Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>570. Teater Yunani Kuno</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>571. Teknik 3D Modeling</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>572. Teknik Acting untuk Film</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>573. Teknik Acting untuk Teater</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>574. Teknik Aplikasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>575. Teknik Animasi 2D</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>576. Teknik Animasi 3D</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>577. Teknik Arang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>578. Teknik Arsir dan Dussel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>579. Teknik Artikulasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>580. Teknik Assembling</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>581. Teknik Batik Cap</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>582. Teknik Batik Tulis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>583. Teknik Bel Canto</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>584. Teknik Blocking Panggung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>585. Teknik Cat Minyak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>586. Teknik Cat Poster</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>587. Teknik Cat Air</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>588. Teknik Cetak Datar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>589. Teknik Cetak Dalam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>590. Teknik Cetak Saring</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>591. Teknik Cetak Tinggi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>592. Teknik Cetak Tuang (Casting)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>593. Teknik Clay Animation</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>594. Teknik Concept Art</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>595. Teknik Cukil Kayu (Woodcut)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>596. Teknik Digital Painting</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>597. Teknik Etsa (Etching)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>598. Teknik Falling dan Recovery</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>599. Teknik Floor Work</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>600. Teknik Frasering</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>601. Teknik Gerak Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>602. Teknik Gesture dan Mimik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>603. Teknik Glazing Keramik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>604. Teknik Graffiti</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>605. Teknik Ilustrasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>606. Teknik Improvisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>607. Teknik Intonasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>608. Teknik Kaligrafi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>609. Teknik Keseimbangan (Balance)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>610. Teknik Kolase</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>611. Teknik Komik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>612. Teknik Konduktor</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>613. Teknik Konte</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>614. Teknik Lempeng (Slab)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>615. Teknik Lettering</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>616. Teknik Litografi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>617. Teknik Lompatan (Jump)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>618. Teknik Manga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>619. Teknik Mastering</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>620. Teknik Melukis Akrilik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>621. Teknik Membatik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>622. Teknik Membuat Keramik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>623. Teknik Menggambar Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>624. Teknik Microphone</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>625. Teknik Mixing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>626. Teknik Modeling (Tanah Liat)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>627. Teknik Monitoring</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>628. Teknik Montase</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>629. Teknik Mural</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>630. Teknik Olah Rasa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>631. Teknik Olah Suara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>632. Teknik Olah Tubuh</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>633. Teknik Pahat (Carving)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>634. Teknik Pastel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>635. Teknik Pembakaran Keramik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>636. Teknik Penghayatan Peran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>637. Teknik Pengembangan Karakter</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>638. Teknik Pernapasan Diafragma</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>639. Teknik Pijit (Pinch)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>640. Teknik Pilin (Coiling)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>641. Teknik Pointilis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>642. Teknik Proyeksi Suara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>643. Teknik Putaran (Turn)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>644. Teknik Putar (Wheel Throwing)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>645. Teknik Recording</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>646. Teknik Sablon (Screen Printing)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>647. Teknik Scat Singing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>648. Teknik Sketsa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>649. Teknik Stage Performance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>650. Teknik Stop Motion</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>651. Teknik Storyboard</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>652. Teknik Street Art</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>653. Teknik Sulam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>654. Teknik Tenun</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>655. Teknik Vokal Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>656. Teknik Vector Art</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>657. Teknik Vibrato</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>658. Tekstur Visual dan Taktil</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>659. Tema dan Amanat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>660. Tenaga dalam Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>661. Teori Warna</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>662. Teori Warna Prang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>663. Tiket dan Box Office</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>664. Tipografi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>665. Topeng Betawi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>666. Transformasi Seni Tradisi ke Kontemporer - Adaptasi, inovasi, revitalisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>667. Trombone</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>668. Trumpet</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>669. Tuba</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>670. Unsur Dasar Tari (1): Gerak - Gerak murni dan maknawi, level, arah hadap</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>671. Unsur Dasar Tari (2): Ruang - Posisi, arah gerak, desain lantai, desain atas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>672. Unsur Dasar Tari (3): Waktu - Tempo, ritme, durasi gerak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>673. Unsur Dasar Tari (4): Tenaga - Intensitas, kualitas, aksentuasi gerak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>674. Unsur-Unsur Musik (1): Ritme/Irama - Ketukan, birama, pola irama, sinkopasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>675. Unsur-Unsur Musik (2): Melodi - Tangga nada (diatonis, pentatonis), interval, frase melodi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>676. Unsur-Unsur Musik (3): Harmoni - Akor, progresi akor, harmoni konsonan dan disonan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>677. Unsur-Unsur Musik (4): Dinamika - Keras-lembut bunyi (forte, piano, crescendo, decrescendo)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>678. Unsur-Unsur Musik (5): Tempo - Cepat-lambat lagu (largo, andante, allegro, presto)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>679. Unsur-Unsur Musik (6): Timbre/Warna Bunyi - Karakter suara alat musik dan vokal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>680. Unsur Teater (1): Naskah/Skenario - Tema, plot/alur, tokoh/karakter, dialog, konflik, amanat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>681. Unsur Teater (2): Pemain/Aktor - Peran, karakterisasi, teknik olah vokal, olah tubuh, olah rasa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>682. Unsur Teater (3): Sutradara - Tugas, visi artistik, interpretasi naskah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>683. Unsur Teater (4): Panggung dan Tata Panggung - Jenis panggung, setting, properti</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>684. Unsur Teater (5): Tata Rias dan Tata Busana - Karakterisasi melalui rias dan kostum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>685. Unsur Teater (6): Tata Cahaya (Lighting) - Fungsi, jenis lampu, efek pencahayaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>686. Unsur Teater (7): Tata Suara (Sound) - Musik ilustrasi, efek suara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>687. Unsur Teater (8): Penonton - Peran penonton dalam pertunjukan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>688. Unsur-unsur Musik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>689. Unsur-unsur Seni Rupa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>690. Unsur-unsur Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>691. Unsur-unsur Teater</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>692. Video Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>693. Videografi Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>694. Videografi dan Film Pendek - Praproduksi, produksi, pascaproduksi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>695. Videografi Pertunjukan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>696. Visual Effects (VFX)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>697. Waktu dalam Tari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>698. Warna dan Teori Warna</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>699. Warna dalam Seni Rupa - Harmoni warna, psikologi warna</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>700. Warna Hangat dan Dingin</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>701. Warna Primer, Sekunder, Tersier</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>702. Warisan Budaya Takbenda UNESCO dari Indonesia - Wayang, batik, gamelan, angklung, saman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>703. Wardrobe Master</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>704. Wayang Golek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>705. Wayang Kulit</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>706. Wayang Orang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>707. Wirausaha di Bidang Kriya - Pemasaran produk kriya, pameran, e-commerce</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>708. Working with Actors</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>709. Workshop Teater</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+
+    <script>
+        // ==================== SENI ====================
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('search');
+    const topicCards = document.querySelectorAll('div');
+    const searchForm = document.querySelector('form');
+    
+    if (searchForm) {
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            performSearch();
+        });
+    }
+    
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            performSearch();
+        });
+    }
+    
+    function performSearch() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        
+        topicCards.forEach(card => {
+            const h3 = card.querySelector('h3');
+            if (!h3) return;
+            
+            const topicText = h3.textContent.toLowerCase();
+            const link = card.querySelector('a');
+            const button = card.querySelector('button');
+            
+            // Cek apakah link tersedia
+            const hasLink = link && link.getAttribute('href') && link.getAttribute('href') !== '';
+            
+            // Terapkan efek gelap jika tidak ada link
+            if (!hasLink) {
+                card.style.opacity = '0.4';
+                card.style.filter = 'grayscale(80%) brightness(0.6)';
+                card.style.pointerEvents = 'none';
+                if (button) {
+                    button.style.opacity = '0.2';
+                    button.style.cursor = 'not-allowed';
+                    button.style.borderColor = '#ffb347';
+                    button.style.color = '#ffb347';
+                }
+            } else {
+                card.style.opacity = '1';
+                card.style.filter = 'none';
+                card.style.pointerEvents = 'auto';
+                if (button) {
+                    button.style.opacity = '1';
+                    button.style.cursor = 'pointer';
+                    button.style.borderColor = '#ff8c42';
+                }
+            }
+            
+            // Filter dengan pencarian artistik
+            if (searchTerm === '') {
+                card.style.display = 'flex';
+                card.style.animation = 'artBrush 0.7s ease';
+            } else {
+                // Hitung skor artistik
+                let artScore = 0;
+                
+                // Exact match
+                if (topicText.includes(searchTerm)) {
+                    artScore += 100;
+                }
+                
+                // Seni rupa
+                const visualArts = ['lukis', 'gambar', 'patung', 'grafis', 'kriya', 'batik', 'desain', 'foto', 'digital'];
+                visualArts.forEach(art => {
+                    if (searchTerm.includes(art) && topicText.includes(art)) {
+                        artScore += 35;
+                    }
+                });
+                
+                // Seni pertunjukan
+                const performingArts = ['musik', 'tari', 'teater', 'drama', 'wayang', 'vokal', 'instrument', 'orkestra'];
+                performingArts.forEach(art => {
+                    if (searchTerm.includes(art) && topicText.includes(art)) {
+                        artScore += 35;
+                    }
+                });
+                
+                // Elemen seni
+                const artElements = ['warna', 'garis', 'bentuk', 'ruang', 'tekstur', 'ritme', 'harmoni', 'komposisi'];
+                artElements.forEach(element => {
+                    if (searchTerm.includes(element) && topicText.includes(element)) {
+                        artScore += 30;
+                    }
+                });
+                
+                // Tampilkan jika cukup artistik
+                if (artScore > 25) {
+                    card.style.display = 'flex';
+                    card.style.animation = 'artGlow 1s ease';
+                    
+                    highlightText(card, searchTerm);
+                    
+                    setTimeout(() => {
+                        card.style.animation = '';
+                    }, 1000);
+                } else {
+                    card.style.display = 'none';
+                }
+            }
+        });
+    }
+    
+    function highlightText(card, term) {
+        const h3 = card.querySelector('h3');
+        if (!h3) return;
+        
+        const originalText = h3.textContent;
+        const regex = new RegExp(`(${term})`, 'gi');
+        const highlightedText = originalText.replace(regex, '<span style="background: linear-gradient(135deg, #ff8c42, #ffd966); color: black; font-weight: bold; padding: 2px 8px; border-radius: 12px; text-shadow: 0 0 10px #ffb347; box-shadow: 0 0 15px #ff8c42;">$1</span>');
+        
+        h3.innerHTML = highlightedText;
+        
+        setTimeout(() => {
+            h3.innerHTML = originalText;
+        }, 3000);
+    }
+    
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes artBrush {
+            from { 
+                opacity: 0; 
+                transform: scale(0.7) rotate(-5deg);
+                filter: blur(10px) hue-rotate(30deg);
+            }
+            to { 
+                opacity: 1; 
+                transform: scale(1) rotate(0);
+                filter: blur(0) hue-rotate(0);
+            }
+        }
+        
+        @keyframes artGlow {
+            0% { border-color: #ff8c42; }
+            25% { border-color: #ffd966; box-shadow: 0 0 30px 10px #ff8c42, 0 0 60px 20px #ffb347; }
+            50% { border-color: #ffb347; box-shadow: 0 0 50px 20px #ffd966, 0 0 90px 30px #ff8c42; }
+            75% { border-color: #ffd966; }
+            100% { border-color: #ff8c42; }
+        }
+        
+        div {
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            will-change: transform, opacity, filter;
+        }
+    `;
+    document.head.appendChild(style);
+    
+    // Inisialisasi
+    topicCards.forEach(card => {
+        const link = card.querySelector('a');
+        const button = card.querySelector('button');
+        
+        if (!link || !link.getAttribute('href') || link.getAttribute('href') === '') {
+            card.style.opacity = '0.4';
+            card.style.filter = 'grayscale(80%) brightness(0.6)';
+            card.style.pointerEvents = 'none';
+            if (button) {
+                button.style.opacity = '0.2';
+                button.style.cursor = 'not-allowed';
+            }
+        }
+    });
+});
+    </script>
+</body>
+</html>

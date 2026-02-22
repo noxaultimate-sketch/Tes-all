@@ -1,0 +1,3859 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Topik - PPKn (Pendidikan Pancasila dan Kewarganegaraan)</title>
+    <!-- tanpa CSS dan JS, hanya HTML struktural -->
+     <style>
+        /* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-black: #1a0f0f;      /* Hitam kemerahan */
+    --secondary-black: #2a1a1a;     /* Hitam kemerahan lebih terang */
+    --accent-red: #ff3b3b;          /* Merah neon terang */
+    --accent-red-dark: #c62828;     /* Merah lebih gelap */
+    --accent-red-light: #ff6b6b;    /* Merah lebih terang */
+    --accent-white: #ffffff;         /* Putih bersih */
+    --accent-white-glow: rgba(255, 255, 255, 0.9); /* Putih glow */
+    --text-light: #fff5f5;          /* Putih kemerahan */
+    --text-dim: #ffcdd2;             /* Merah sangat muda */
+    --card-bg: rgba(30, 10, 10, 0.9); /* Hitam kemerahan transparan */
+    --card-border: rgba(255, 59, 59, 0.4); /* Merah transparan */
+    --ppkn-font: 'Segoe UI', 'Poppins', 'Helvetica Neue', sans-serif;
+}
+
+body {
+    font-family: var(--ppkn-font);
+    background: linear-gradient(145deg, var(--primary-black) 0%, var(--secondary-black) 100%);
+    color: var(--text-light);
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Efek Aura Merah Putih pada Background - Nuansa bendera Indonesia */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(255, 59, 59, 0.25) 0%, transparent 35%),
+        radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.2) 0%, transparent 40%),
+        radial-gradient(circle at 30% 80%, rgba(198, 40, 40, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 70% 20%, rgba(255, 107, 107, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 90% 40%, rgba(255, 255, 255, 0.12) 0%, transparent 55%);
+    pointer-events: none;
+    z-index: 0;
+    animation: auraPulseRedWhite 8s infinite alternate ease-in-out;
+}
+
+/* Animasi aura merah putih yang berdenyut */
+@keyframes auraPulseRedWhite {
+    0% {
+        opacity: 0.3;
+        filter: blur(3px);
+        background-size: 100% 100%;
+    }
+    50% {
+        opacity: 0.7;
+        filter: blur(6px);
+        background-size: 130% 130%;
+    }
+    100% {
+        opacity: 1;
+        filter: blur(9px);
+        background-size: 160% 160%;
+        background-position: 10% 10%;
+    }
+}
+
+/* Efek garis-garis bendera Indonesia */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        repeating-linear-gradient(180deg, 
+            rgba(255, 59, 59, 0.03) 0px, 
+            rgba(255, 59, 59, 0.03) 20px,
+            transparent 20px,
+            transparent 40px),
+        repeating-linear-gradient(90deg, 
+            rgba(255, 255, 255, 0.02) 0px, 
+            rgba(255, 255, 255, 0.02) 30px,
+            transparent 30px,
+            transparent 60px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Partikel semangat kebangsaan */
+@keyframes patriotParticles {
+    0% {
+        transform: translateY(-100%) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.2;
+    }
+    90% {
+        opacity: 0.2;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ===== TYPOGRAPHY DENGAN GLOW MERAH PUTIH ===== */
+h2, h3, label {
+    color: var(--text-light);
+    font-weight: bold;
+    text-shadow: 0 0 5px var(--accent-red), 0 0 10px var(--accent-white);
+    animation: textGlowRedWhite 5s infinite alternate ease-in-out;
+}
+
+h2 {
+    font-size: 2.3rem;
+    margin-bottom: 20px;
+    border-bottom: 3px solid var(--accent-red);
+    display: inline-block;
+    padding-bottom: 8px;
+    letter-spacing: 2px;
+    position: relative;
+    text-transform: uppercase;
+}
+
+h2::after {
+    content: '🇮🇩';
+    position: absolute;
+    right: -50px;
+    top: 5px;
+    font-size: 2rem;
+    opacity: 0.7;
+    color: var(--accent-red);
+    animation: flagWave 3s infinite alternate;
+}
+
+@keyframes flagWave {
+    0% { opacity: 0.4; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1.1); }
+}
+
+h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    flex: 1;
+    margin-right: 15px;
+    color: var(--text-dim);
+    text-shadow: 0 0 3px rgba(255, 59, 59, 0.3);
+    transition: all 0.4s ease;
+    line-height: 1.5;
+}
+
+div:hover h3 {
+    color: var(--text-light);
+    text-shadow: 0 0 10px var(--accent-red), 0 0 20px var(--accent-white);
+}
+
+label {
+    font-size: 1.2rem;
+}
+
+@keyframes textGlowRedWhite {
+    0% {
+        text-shadow: 0 0 5px var(--accent-red), 0 0 10px var(--accent-white);
+    }
+    50% {
+        text-shadow: 0 0 15px var(--accent-red-light), 0 0 30px var(--accent-red), 0 0 45px var(--accent-white);
+    }
+    100% {
+        text-shadow: 0 0 20px #ff8a8a, 0 0 40px var(--accent-red), 0 0 60px var(--accent-white);
+    }
+}
+
+/* ===== FORM PENCARIAN DENGAN TEMA MERAH PUTIH ===== */
+form {
+    background: rgba(30, 10, 10, 0.95);
+    backdrop-filter: blur(8px);
+    border: 2px solid var(--accent-red);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 35px;
+    box-shadow: 0 0 30px rgba(255, 59, 59, 0.3), 0 0 60px rgba(255, 255, 255, 0.15);
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+form::before {
+    content: '🇮🇩';
+    position: absolute;
+    bottom: 5px;
+    right: 15px;
+    font-size: 2.5rem;
+    opacity: 0.15;
+    filter: drop-shadow(0 0 5px var(--accent-red));
+}
+
+form:hover {
+    box-shadow: 0 0 50px rgba(255, 59, 59, 0.5), 0 0 90px rgba(255, 255, 255, 0.25);
+    border-color: var(--accent-white);
+    transform: translateY(-2px);
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--accent-red-dark);
+    border-radius: 12px;
+    color: var(--text-light);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    margin: 12px 0 18px 0;
+}
+
+input[type="text"]:focus {
+    border-color: var(--accent-red);
+    box-shadow: 0 0 20px var(--accent-red), 0 0 40px rgba(255, 255, 255, 0.3);
+    background: rgba(40, 15, 15, 0.8);
+}
+
+input[type="submit"] {
+    background: transparent;
+    color: white;
+    border: 2px solid var(--accent-red);
+    padding: 12px 35px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 0 15px rgba(255, 59, 59, 0.4);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+input[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    transition: left 0.6s ease;
+    z-index: -1;
+}
+
+input[type="submit"]:hover {
+    background: rgba(255, 59, 59, 0.15);
+    box-shadow: 0 0 40px var(--accent-red), 0 0 80px rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+    border-color: var(--accent-white);
+}
+
+input[type="submit"]:hover::before {
+    left: 100%;
+}
+
+/* ===== DAFTAR TOPIK (CARD STYLE) DENGAN NUANSA PATRIOTIK ===== */
+div {
+    background: var(--card-bg);
+    backdrop-filter: blur(5px);
+    border: 2px solid var(--card-border);
+    border-radius: 24px;
+    padding: 18px 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 15px rgba(255, 59, 59, 0.15);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Ikon-ikon Pancasila/Bendera di setiap card */
+div::before {
+    content: '⭐';
+    position: absolute;
+    bottom: 5px;
+    right: 15px;
+    font-size: 2.2rem;
+    opacity: 0.12;
+    color: var(--accent-red-light);
+    transition: all 0.3s ease;
+    z-index: -1;
+    filter: drop-shadow(0 0 3px var(--accent-red));
+}
+
+div:nth-child(even)::before {
+    content: '🤝';
+}
+
+div:nth-child(3n)::before {
+    content: '🌏';
+}
+
+div:nth-child(5n)::before {
+    content: '⚖️';
+}
+
+div:nth-child(7n)::before {
+    content: '🗳️';
+}
+
+div:nth-child(11n)::before {
+    content: '📜';
+}
+
+div:nth-child(13n)::before {
+    content: '🏛️';
+}
+
+div:nth-child(17n)::before {
+    content: '🕊️';
+}
+
+div:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: var(--accent-red);
+    box-shadow: 0 20px 30px -8px black, 0 0 40px var(--accent-red), 0 0 80px rgba(255, 255, 255, 0.3);
+    background: rgba(40, 15, 15, 0.95);
+}
+
+div:hover::before {
+    opacity: 0.3;
+    transform: scale(1.2) rotate(5deg);
+    color: var(--accent-white);
+}
+
+/* Efek garis merah putih berkilau saat hover */
+div::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 26px;
+    background: linear-gradient(115deg, 
+        transparent 20%,
+        var(--accent-red-light) 40%,
+        var(--accent-white) 50%,
+        var(--accent-red-light) 60%,
+        transparent 80%
+    );
+    background-size: 250% 100%;
+    opacity: 0;
+    z-index: -2;
+    transition: opacity 0.3s ease;
+}
+
+div:hover::after {
+    opacity: 0.5;
+    animation: redWhiteShimmer 3.5s linear infinite;
+}
+
+@keyframes redWhiteShimmer {
+    0% {
+        background-position: 100% 0%;
+    }
+    100% {
+        background-position: -150% 0%;
+    }
+}
+
+/* ===== BUTTON DENGAN TEMA MERAH PUTIH ===== */
+button {
+    background: transparent;
+    color: white;
+    border: 2px solid var(--accent-red);
+    padding: 10px 26px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    box-shadow: 0 0 15px rgba(255, 59, 59, 0.3);
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    transition: left 0.5s ease;
+    z-index: -1;
+}
+
+button:hover {
+    background: rgba(255, 59, 59, 0.15);
+    box-shadow: 0 0 35px var(--accent-red), 0 0 70px rgba(255, 255, 255, 0.3);
+    transform: scale(1.08);
+    border-color: var(--accent-white);
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+/* ===== SCROLL SMOOTH ===== */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===== CUSTOM SCROLLBAR MERAH PUTIH ===== */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--primary-black);
+    border: 1px solid var(--accent-red-dark);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(145deg, var(--accent-red), var(--accent-white));
+    border-radius: 10px;
+    box-shadow: 0 0 15px var(--accent-red);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(145deg, var(--accent-white), var(--accent-red));
+    box-shadow: 0 0 25px var(--accent-red);
+}
+
+/* ===== RESPONSIVE DESIGN SUPER LENGKAP ===== */
+/* Untuk layar kecil (handphone portrait) */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    h2 {
+        font-size: 1.9rem;
+        display: block;
+        text-align: center;
+        width: 100%;
+    }
+    
+    h2::after {
+        display: none;
+    }
+
+    div {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        padding: 16px;
+    }
+
+    h3 {
+        margin-right: 0;
+        margin-bottom: 16px;
+        font-size: 0.95rem;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+
+    input[type="submit"] {
+        width: 100%;
+        padding: 12px 20px;
+    }
+    
+    form {
+        padding: 20px;
+    }
+    
+    div::before {
+        font-size: 1.8rem;
+    }
+}
+
+/* Untuk layar sedang (handphone landscape) */
+@media (min-width: 601px) and (max-width: 768px) and (orientation: landscape) {
+    body {
+        padding: 15px;
+    }
+    
+    div {
+        padding: 12px 18px;
+    }
+
+    h3 {
+        font-size: 0.9rem;
+        margin-right: 12px;
+    }
+
+    button {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Untuk layar sedang (tablet portrait) */
+@media (min-width: 601px) and (max-width: 900px) and (orientation: portrait) {
+    body {
+        padding: 18px;
+    }
+    
+    h2 {
+        font-size: 2rem;
+    }
+    
+    div {
+        padding: 18px 22px;
+    }
+
+    h3 {
+        font-size: 1rem;
+        margin-right: 15px;
+    }
+
+    button {
+        padding: 10px 22px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Untuk tablet landscape / laptop kecil */
+@media (min-width: 901px) and (max-width: 1200px) {
+    div {
+        padding: 16px 22px;
+    }
+
+    h3 {
+        font-size: 0.98rem;
+    }
+}
+
+/* Untuk layar sangat lebar (desktop besar) */
+@media (min-width: 1600px) {
+    body {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 30px;
+    }
+    
+    h2 {
+        font-size: 2.5rem;
+    }
+    
+    h3 {
+        font-size: 1.1rem;
+    }
+    
+    button {
+        padding: 12px 32px;
+        font-size: 1rem;
+    }
+}
+
+/* Untuk mode landscape di HP dengan tinggi terbatas */
+@media (orientation: landscape) and (max-height: 500px) {
+    body {
+        padding: 10px;
+    }
+    
+    h2 {
+        font-size: 1.6rem;
+        margin-bottom: 12px;
+    }
+    
+    div {
+        padding: 8px 15px;
+        margin-bottom: 12px;
+    }
+
+    h3 {
+        font-size: 0.85rem;
+        margin-bottom: 0;
+        line-height: 1.3;
+    }
+
+    button {
+        padding: 5px 12px;
+        font-size: 0.75rem;
+    }
+    
+    form {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    
+    input[type="text"] {
+        padding: 8px 12px;
+        margin: 8px 0 12px 0;
+    }
+    
+    input[type="submit"] {
+        padding: 8px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Untuk perangkat dengan layar sentuh, optimasi hover */
+@media (hover: hover) {
+    div:hover h3 {
+        color: var(--text-light);
+        text-shadow: 0 0 10px var(--accent-red), 0 0 20px var(--accent-white);
+    }
+    
+    button:hover {
+        transform: scale(1.08);
+    }
+}
+
+/* Untuk perangkat touch (mobile) tanpa hover */
+@media (hover: none) {
+    div:active {
+        transform: translateY(-3px) scale(1.01);
+        border-color: var(--accent-red);
+        box-shadow: 0 15px 25px -8px black, 0 0 30px var(--accent-red);
+    }
+    
+    button:active {
+        transform: scale(1.05);
+        background: rgba(255, 59, 59, 0.1);
+        box-shadow: 0 0 25px var(--accent-red);
+    }
+    
+    div:active h3 {
+        color: var(--text-light);
+        text-shadow: 0 0 8px var(--accent-red);
+    }
+}
+
+/* Untuk perangkat dengan layar kecil dan resolusi tinggi */
+@media (-webkit-min-device-pixel-ratio: 2) and (max-width: 600px), 
+       (min-resolution: 192dpi) and (max-width: 600px) {
+    body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    
+    h3 {
+        font-weight: 400;
+    }
+}
+
+/* Untuk preferensi dark mode - memastikan konsistensi */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary-black: #1f0f0f;
+        --secondary-black: #2f1a1a;
+    }
+}
+
+/* Untuk preferensi reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ===== UTILITY CLASSES UNTUK AKSESIBILITAS ===== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+     </style>
+</head>
+<body>
+     <h2>Pendidikan Pancasila / PP / PPKN</h2>
+     <form action="" method="GET">
+        <label for="search">Cari:</label><br><br>
+        <input type="text" id="search" name="q" placeholder="Masukkan kata kunci"><br>
+        <input type="submit" value="Search">
+    </form>
+
+    <!-- 1 - 45 Butir Pengamalan Pancasila (Eka Prasetya Pancakarsa) -->
+    <div>
+        <h3>1. 45 Butir Pengamalan Pancasila (Eka Prasetya Pancakarsa)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 2 - Abad Pencerahan (Aufklarung) dalam Konteks Indonesia -->
+    <div>
+        <h3>2. Abad Pencerahan (Aufklarung) dalam Konteks Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 3 - Advokat dan Bantuan Hukum - Prodeo, paralegal -->
+    <div>
+        <h3>3. Advokat dan Bantuan Hukum - Prodeo, paralegal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 4 - Advokat/Pengacara - Peran dan fungsi, kode etik, posbakum -->
+    <div>
+        <h3>4. Advokat/Pengacara - Peran dan fungsi, kode etik, posbakum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 5 - Agama dan Kepercayaan di Indonesia - 6 agama resmi dan kepercayaan lokal -->
+    <div>
+        <h3>5. Agama dan Kepercayaan di Indonesia - 6 agama resmi dan kepercayaan lokal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 6 - Akses terhadap Keadilan -->
+    <div>
+        <h3>6. Akses terhadap Keadilan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 7 - Aktor-aktor Hubungan Internasional - Negara, organisasi internasional, NGO -->
+    <div>
+        <h3>7. Aktor-aktor Hubungan Internasional - Negara, organisasi internasional, NGO</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 8 - Alinea Keempat Pembukaan UUD 1945 -->
+    <div>
+        <h3>8. Alinea Keempat Pembukaan UUD 1945</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 9 - Alinea Kedua Pembukaan UUD 1945 -->
+    <div>
+        <h3>9. Alinea Kedua Pembukaan UUD 1945</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 10 - Alinea Ketiga Pembukaan UUD 1945 -->
+    <div>
+        <h3>10. Alinea Ketiga Pembukaan UUD 1945</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 11 - Alinea Pertama Pembukaan UUD 1945 -->
+    <div>
+        <h3>11. Alinea Pertama Pembukaan UUD 1945</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 12 - Alternatif Penyelesaian Sengketa (ADR) -->
+    <div>
+        <h3>12. Alternatif Penyelesaian Sengketa (ADR)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 13 - Amandemen UUD 1945 - Proses 1999-2002, perubahan kelembagaan negara -->
+    <div>
+        <h3>13. Amandemen UUD 1945 - Proses 1999-2002, perubahan kelembagaan negara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 14 - Ancaman Geopolitik Kontemporer - Laut Cina Selatan, rivalitas AS-China -->
+    <div>
+        <h3>14. Ancaman Geopolitik Kontemporer - Laut Cina Selatan, rivalitas AS-China</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 15 - Ancaman terhadap Ketahanan Nasional -->
+    <div>
+        <h3>15. Ancaman terhadap Ketahanan Nasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 16 - Ancaman terhadap Pancasila - Radikalisme, liberalisme, komunisme, sekularisme ekstrem -->
+    <div>
+        <h3>16. Ancaman terhadap Pancasila - Radikalisme, liberalisme, komunisme, sekularisme ekstrem</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 17 - Ancaman, Tantangan, Hambatan, Gangguan (ATHG) - Klasifikasi, identifikasi, strategi -->
+    <div>
+        <h3>17. Ancaman, Tantangan, Hambatan, Gangguan (ATHG) - Klasifikasi, identifikasi, strategi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 18 - Aparatur Sipil Negara (ASN) di Daerah - Manajemen, netralitas -->
+    <div>
+        <h3>18. Aparatur Sipil Negara (ASN) di Daerah - Manajemen, netralitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 19 - Aplikasi Butir Pancasila di Berbagai Lingkungan (Sekolah, Keluarga, Masyarakat, Dunia Kerja, Bernegara) -->
+    <div>
+        <h3>19. Aplikasi Butir Pancasila di Berbagai Lingkungan (Sekolah, Keluarga, Masyarakat, Dunia Kerja, Bernegara)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 20 - Asas Wawasan Nusantara - Kepentingan bersama, keadilan -->
+    <div>
+        <h3>20. Asas Wawasan Nusantara - Kepentingan bersama, keadilan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 21 - Asas-asas Hukum dan Asas Legalitas - Nullum delictum -->
+    <div>
+        <h3>21. Asas-asas Hukum dan Asas Legalitas - Nullum delictum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 22 - Asas-asas Kewarganegaraan - Ius sanguinis, ius soli -->
+    <div>
+        <h3>22. Asas-asas Kewarganegaraan - Ius sanguinis, ius soli</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 23 - Asas-asas Ketahanan Nasional - Kesejahteraan, keamanan -->
+    <div>
+        <h3>23. Asas-asas Ketahanan Nasional - Kesejahteraan, keamanan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 24 - Asas-asas Otonomi Daerah - Desentralisasi, dekonsentrasi, tugas pembantuan -->
+    <div>
+        <h3>24. Asas-asas Otonomi Daerah - Desentralisasi, dekonsentrasi, tugas pembantuan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 25 - Asta Gatra - 8 aspek ketahanan nasional -->
+    <div>
+        <h3>25. Asta Gatra - 8 aspek ketahanan nasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 26 - Aturan Peralihan UUD 1945 - Pasal I-III -->
+    <div>
+        <h3>26. Aturan Peralihan UUD 1945 - Pasal I-III</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 27 - Aturan Tambahan UUD 1945 - Pasal I-II -->
+    <div>
+        <h3>27. Aturan Tambahan UUD 1945 - Pasal I-II</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 28 - Bab I UUD 1945: Bentuk dan Kedaulatan - Pasal 1 (Negara kesatuan, republik, kedaulatan di tangan rakyat) -->
+    <div>
+        <h3>28. Bab I UUD 1945: Bentuk dan Kedaulatan - Pasal 1 (Negara kesatuan, republik, kedaulatan di tangan rakyat)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 29 - Bab II UUD 1945: MPR - Pasal 2, 3 (Kedudukan, keanggotaan, wewenang setelah amandemen) -->
+    <div>
+        <h3>29. Bab II UUD 1945: MPR - Pasal 2, 3 (Kedudukan, keanggotaan, wewenang setelah amandemen)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 30 - Bab III UUD 1945: Kekuasaan Pemerintahan Negara - Pasal 4-16 (Presiden dan Wakil Presiden) -->
+    <div>
+        <h3>30. Bab III UUD 1945: Kekuasaan Pemerintahan Negara - Pasal 4-16 (Presiden dan Wakil Presiden)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 31 - Bab IV UUD 1945: DPA (Dihapus setelah Amandemen) -->
+    <div>
+        <h3>31. Bab IV UUD 1945: DPA (Dihapus setelah Amandemen)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 32 - Bab IX UUD 1945: Kekuasaan Kehakiman - Pasal 24, 24A-24C (MA, MK, KY) -->
+    <div>
+        <h3>32. Bab IX UUD 1945: Kekuasaan Kehakiman - Pasal 24, 24A-24C (MA, MK, KY)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 33 - Bab V UUD 1945: Kementerian Negara - Pasal 17 (Pembentukan, tugas, koordinasi) -->
+    <div>
+        <h3>33. Bab V UUD 1945: Kementerian Negara - Pasal 17 (Pembentukan, tugas, koordinasi)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 34 - Bab VI UUD 1945: Pemerintahan Daerah - Pasal 18, 18A, 18B (Otonomi daerah, daerah khusus/istimewa) -->
+    <div>
+        <h3>34. Bab VI UUD 1945: Pemerintahan Daerah - Pasal 18, 18A, 18B (Otonomi daerah, daerah khusus/istimewa)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 35 - Bab VII UUD 1945: DPR - Pasal 19-22B (Fungsi legislasi, anggaran, pengawasan; hak anggota DPR) -->
+    <div>
+        <h3>35. Bab VII UUD 1945: DPR - Pasal 19-22B (Fungsi legislasi, anggaran, pengawasan; hak anggota DPR)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 36 - Bab VIIA UUD 1945: DPD - Pasal 22C, 22D (Kedudukan, wewenang, peran dalam legislasi daerah) -->
+    <div>
+        <h3>36. Bab VIIA UUD 1945: DPD - Pasal 22C, 22D (Kedudukan, wewenang, peran dalam legislasi daerah)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 37 - Bab VIIB UUD 1945: Pemilihan Umum - Pasal 22E -->
+    <div>
+        <h3>37. Bab VIIB UUD 1945: Pemilihan Umum - Pasal 22E</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 38 - Bab VIII UUD 1945: Hal Keuangan - Pasal 23, 23A-23D -->
+    <div>
+        <h3>38. Bab VIII UUD 1945: Hal Keuangan - Pasal 23, 23A-23D</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 39 - Bab VIIIA UUD 1945: BPK - Pasal 23E-23G (Tugas, wewenang, hasil pemeriksaan) -->
+    <div>
+        <h3>39. Bab VIIIA UUD 1945: BPK - Pasal 23E-23G (Tugas, wewenang, hasil pemeriksaan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 40 - Bab IXA UUD 1945: Wilayah Negara - Pasal 25A -->
+    <div>
+        <h3>40. Bab IXA UUD 1945: Wilayah Negara - Pasal 25A</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 41 - Bab X UUD 1945: Warga Negara dan Penduduk - Pasal 26, 27, 28 -->
+    <div>
+        <h3>41. Bab X UUD 1945: Warga Negara dan Penduduk - Pasal 26, 27, 28</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 42 - Bab XA UUD 1945: Hak Asasi Manusia - Pasal 28A-28J (Jaminan konstitusional HAM) -->
+    <div>
+        <h3>42. Bab XA UUD 1945: Hak Asasi Manusia - Pasal 28A-28J (Jaminan konstitusional HAM)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 43 - Bab XI UUD 1945: Agama - Pasal 29 (Hubungan agama dan negara, kebebasan beragama) -->
+    <div>
+        <h3>43. Bab XI UUD 1945: Agama - Pasal 29 (Hubungan agama dan negara, kebebasan beragama)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 44 - Bab XII UUD 1945: Pertahanan dan Keamanan Negara - Pasal 30 (TNI, Polri, rakyat sebagai kekuatan pendukung) -->
+    <div>
+        <h3>44. Bab XII UUD 1945: Pertahanan dan Keamanan Negara - Pasal 30 (TNI, Polri, rakyat sebagai kekuatan pendukung)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 45 - Bab XIII UUD 1945: Pendidikan dan Kebudayaan - Pasal 31, 32 (Sistem pendidikan nasional, kebudayaan nasional) -->
+    <div>
+        <h3>45. Bab XIII UUD 1945: Pendidikan dan Kebudayaan - Pasal 31, 32 (Sistem pendidikan nasional, kebudayaan nasional)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 46 - Bab XIV UUD 1945: Perekonomian Nasional dan Kesejahteraan Sosial - Pasal 33, 34 (Demokrasi ekonomi, fakir miskin, jaminan sosial) -->
+    <div>
+        <h3>46. Bab XIV UUD 1945: Perekonomian Nasional dan Kesejahteraan Sosial - Pasal 33, 34 (Demokrasi ekonomi, fakir miskin, jaminan sosial)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 47 - Bab XV UUD 1945: Bendera, Bahasa, dan Lambang Negara, serta Lagu Kebangsaan - Pasal 35, 36, 36A, 36B, 36C -->
+    <div>
+        <h3>47. Bab XV UUD 1945: Bendera, Bahasa, dan Lambang Negara, serta Lagu Kebangsaan - Pasal 35, 36, 36A, 36B, 36C</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 48 - Bab XVI UUD 1945: Perubahan UUD - Pasal 37 -->
+    <div>
+        <h3>48. Bab XVI UUD 1945: Perubahan UUD - Pasal 37</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 49 - Badan Pemeriksa Keuangan (BPK) -->
+    <div>
+        <h3>49. Badan Pemeriksa Keuangan (BPK)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 50 - Badan Usaha Milik Negara (BUMN) -->
+    <div>
+        <h3>50. Badan Usaha Milik Negara (BUMN)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 51 - Bahasa Daerah di Indonesia - Keanekaragaman dan pelestarian -->
+    <div>
+        <h3>51. Bahasa Daerah di Indonesia - Keanekaragaman dan pelestarian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 52 - Bank Indonesia -->
+    <div>
+        <h3>52. Bank Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 53 - Bantuan Hukum bagi Masyarakat Miskin -->
+    <div>
+        <h3>53. Bantuan Hukum bagi Masyarakat Miskin</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 54 - Bantuan Kemanusiaan Internasional -->
+    <div>
+        <h3>54. Bantuan Kemanusiaan Internasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 55 - Bela Negara - Kesadaran bela negara, program, pendidikan -->
+    <div>
+        <h3>55. Bela Negara - Kesadaran bela negara, program, pendidikan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 56 - Bentuk-bentuk Negara - Kesatuan, federasi, konfederasi -->
+    <div>
+        <h3>56. Bentuk-bentuk Negara - Kesatuan, federasi, konfederasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 57 - Bentuk-bentuk Pemerintahan - Monarki, republik -->
+    <div>
+        <h3>57. Bentuk-bentuk Pemerintahan - Monarki, republik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 58 - Bentuk-bentuk Partisipasi Politik - Konvensional (pemilu, parpol), non-konvensional (petisi, boikot, demonstrasi) -->
+    <div>
+        <h3>58. Bentuk-bentuk Partisipasi Politik - Konvensional (pemilu, parpol), non-konvensional (petisi, boikot, demonstrasi)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 59 - Bhinneka Tunggal Ika dan Berbagai Aspek Kehidupan (Toleransi, Kerukunan Umat Beragama, Kearifan Lokal, Pendidikan Multikultural, Media Massa) -->
+    <div>
+        <h3>59. Bhinneka Tunggal Ika dan Berbagai Aspek Kehidupan (Toleransi, Kerukunan Umat Beragama, Kearifan Lokal, Pendidikan Multikultural, Media Massa)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 60 - Bhinneka Tunggal Ika sebagai Semboyan Negara -->
+    <div>
+        <h3>60. Bhinneka Tunggal Ika sebagai Semboyan Negara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 61 - BPUPKI dan PPKI - Keanggotaan, sidang, rumusan dasar negara -->
+    <div>
+        <h3>61. BPUPKI dan PPKI - Keanggotaan, sidang, rumusan dasar negara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 62 - Budaya Demokrasi dan Pendidikan Pemilih - Partisipasi politik, golput, politik uang -->
+    <div>
+        <h3>62. Budaya Demokrasi dan Pendidikan Pemilih - Partisipasi politik, golput, politik uang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 63 - Budaya dan Adat Istiadat Daerah - Rumah adat, pakaian adat, seni tradisional -->
+    <div>
+        <h3>63. Budaya dan Adat Istiadat Daerah - Rumah adat, pakaian adat, seni tradisional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 64 - Budaya Politik yang Sehat -->
+    <div>
+        <h3>64. Budaya Politik yang Sehat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 65 - Butir-butir Pengamalan Sila Pancasila (Sila 1-5) -->
+    <div>
+        <h3>65. Butir-butir Pengamalan Sila Pancasila (Sila 1-5)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 66 - Cara Memperoleh Kewarganegaraan Indonesia -->
+    <div>
+        <h3>66. Cara Memperoleh Kewarganegaraan Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 67 - Check and Balances dalam Sistem Ketatanegaraan -->
+    <div>
+        <h3>67. Check and Balances dalam Sistem Ketatanegaraan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 68 - Ciri-ciri Masyarakat Multikultural Indonesia - Keragaman suku, agama, budaya -->
+    <div>
+        <h3>68. Ciri-ciri Masyarakat Multikultural Indonesia - Keragaman suku, agama, budaya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 69 - Dana Desa -->
+    <div>
+        <h3>69. Dana Desa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 70 - Dana Perimbangan - DAU, DAK, DBH -->
+    <div>
+        <h3>70. Dana Perimbangan - DAU, DAK, DBH</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 71 - Daerah Khusus dan Istimewa - DKI Jakarta, DIY -->
+    <div>
+        <h3>71. Daerah Khusus dan Istimewa - DKI Jakarta, DIY</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 72 - Deklarasi Djuanda 1957 -->
+    <div>
+        <h3>72. Deklarasi Djuanda 1957</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 73 - Demokrasi di Indonesia - Demokrasi liberal, terpimpin, Pancasila -->
+    <div>
+        <h3>73. Demokrasi di Indonesia - Demokrasi liberal, terpimpin, Pancasila</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 74 - Demokrasi Digital dan E-Government -->
+    <div>
+        <h3>74. Demokrasi Digital dan E-Government</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 75 - Demokrasi dan Nilai Demokrasi - Pengertian, prinsip, sejarah perkembangan demokrasi, demokrasi Pancasila -->
+    <div>
+        <h3>75. Demokrasi dan Nilai Demokrasi - Pengertian, prinsip, sejarah perkembangan demokrasi, demokrasi Pancasila</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 76 - Demokrasi Ekonomi - Prinsip dan penerapan -->
+    <div>
+        <h3>76. Demokrasi Ekonomi - Prinsip dan penerapan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 77 - Demokrasi Pancasila - Prinsip dan karakteristik -->
+    <div>
+        <h3>77. Demokrasi Pancasila - Prinsip dan karakteristik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 78 - Demokrasi Pancasila vs Demokrasi Liberal - Perbedaan, karakteristik -->
+    <div>
+        <h3>78. Demokrasi Pancasila vs Demokrasi Liberal - Perbedaan, karakteristik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 79 - Demokrasi Parlementer dan Demokrasi Terpimpin - Pergantian kabinet, dekrit presiden -->
+    <div>
+        <h3>79. Demokrasi Parlementer dan Demokrasi Terpimpin - Pergantian kabinet, dekrit presiden</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 80 - Deradikalisasi dan Reintegrasi Sosial - Program BNPT, peran masyarakat -->
+    <div>
+        <h3>80. Deradikalisasi dan Reintegrasi Sosial - Program BNPT, peran masyarakat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 81 - Desentralisasi dan Otonomi Daerah - Pengertian, asas, tujuan, sejarah -->
+    <div>
+        <h3>81. Desentralisasi dan Otonomi Daerah - Pengertian, asas, tujuan, sejarah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 82 - Dewan Perwakilan Rakyat Daerah (DPRD) - Fungsi, wewenang, hak anggota -->
+    <div>
+        <h3>82. Dewan Perwakilan Rakyat Daerah (DPRD) - Fungsi, wewenang, hak anggota</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 83 - Dialog Antaragama dan Antarbudaya -->
+    <div>
+        <h3>83. Dialog Antaragama dan Antarbudaya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 84 - Dimensi Profil Pelajar Pancasila (Beriman, Bertakwa, Berakhlak Mulia; Berkebinekaan Global; Gotong Royong; Mandiri; Bernalar Kritis; Kreatif) -->
+    <div>
+        <h3>84. Dimensi Profil Pelajar Pancasila (Beriman, Bertakwa, Berakhlak Mulia; Berkebinekaan Global; Gotong Royong; Mandiri; Bernalar Kritis; Kreatif)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 85 - Dinamika Pengamalan Pancasila di Indonesia -->
+    <div>
+        <h3>85. Dinamika Pengamalan Pancasila di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 86 - Dinamika Perubahan UUD 1945 -->
+    <div>
+        <h3>86. Dinamika Perubahan UUD 1945</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 87 - Dinamika Politik Lokal -->
+    <div>
+        <h3>87. Dinamika Politik Lokal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 88 - Diplomasi - Jenis dan teknik diplomasi -->
+    <div>
+        <h3>88. Diplomasi - Jenis dan teknik diplomasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 89 - Diplomasi Ekonomi dan Diplomasi Publik - Perjanjian dagang, promosi investasi -->
+    <div>
+        <h3>89. Diplomasi Ekonomi dan Diplomasi Publik - Perjanjian dagang, promosi investasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 90 - Diplomasi Kebudayaan dan Nation Branding - Wonderful Indonesia, diaspora -->
+    <div>
+        <h3>90. Diplomasi Kebudayaan dan Nation Branding - Wonderful Indonesia, diaspora</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 91 - Diplomasi Maritim dan Poros Maritim Dunia - Visi Jokowi, tol laut -->
+    <div>
+        <h3>91. Diplomasi Maritim dan Poros Maritim Dunia - Visi Jokowi, tol laut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 92 - Diplomasi Pertahanan dan Keamanan Maritim - ALKI, keamanan selat -->
+    <div>
+        <h3>92. Diplomasi Pertahanan dan Keamanan Maritim - ALKI, keamanan selat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 93 - Diskriminasi dan Kekerasan Berbasis Identitas - Penyebab, kasus -->
+    <div>
+        <h3>93. Diskriminasi dan Kekerasan Berbasis Identitas - Penyebab, kasus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 94 - Dual Citizenship (Kewarganegaraan Ganda) -->
+    <div>
+        <h3>94. Dual Citizenship (Kewarganegaraan Ganda)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 95 - Ekonomi Digital dan Perlindungan Konsumen - E-commerce, fintech, perlindungan data -->
+    <div>
+        <h3>95. Ekonomi Digital dan Perlindungan Konsumen - E-commerce, fintech, perlindungan data</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 96 - Ekonomi Global dan Ketahanan Nasional -->
+    <div>
+        <h3>96. Ekonomi Global dan Ketahanan Nasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 97 - Ekonomi Kerakyatan -->
+    <div>
+        <h3>97. Ekonomi Kerakyatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 98 - Ekonomi Kreatif dan Digital -->
+    <div>
+        <h3>98. Ekonomi Kreatif dan Digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 99 - Evaluasi Implementasi Wawasan Nusantara -->
+    <div>
+        <h3>99. Evaluasi Implementasi Wawasan Nusantara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 100 - Evaluasi Kesejahteraan Sosial di Indonesia -->
+    <div>
+        <h3>100. Evaluasi Kesejahteraan Sosial di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 101 - Evaluasi Kinerja Lembaga Negara -->
+    <div>
+        <h3>101. Evaluasi Kinerja Lembaga Negara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 102 - Evaluasi Komprehensif Pancasila -->
+    <div>
+        <h3>102. Evaluasi Komprehensif Pancasila</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 103 - Evaluasi Partisipasi Warga Negara -->
+    <div>
+        <h3>103. Evaluasi Partisipasi Warga Negara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 104 - Evaluasi Pelaksanaan Hak dan Kewajiban -->
+    <div>
+        <h3>104. Evaluasi Pelaksanaan Hak dan Kewajiban</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 105 - Evaluasi Pelaksanaan Otonomi Daerah - Capaian, permasalahan (KKN, dinasti politik) -->
+    <div>
+        <h3>105. Evaluasi Pelaksanaan Otonomi Daerah - Capaian, permasalahan (KKN, dinasti politik)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 106 - Evaluasi Pengamalan Pancasila -->
+    <div>
+        <h3>106. Evaluasi Pengamalan Pancasila</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 107 - Evaluasi Pengelolaan Keberagaman di Indonesia -->
+    <div>
+        <h3>107. Evaluasi Pengelolaan Keberagaman di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 108 - Evaluasi Persiapan Menghadapi Masa Depan -->
+    <div>
+        <h3>108. Evaluasi Persiapan Menghadapi Masa Depan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 109 - Evaluasi Politik Luar Negeri Indonesia -->
+    <div>
+        <h3>109. Evaluasi Politik Luar Negeri Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 110 - Evaluasi Sistem Hukum Indonesia -->
+    <div>
+        <h3>110. Evaluasi Sistem Hukum Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 111 - Evaluasi Sistem Peradilan Indonesia -->
+    <div>
+        <h3>111. Evaluasi Sistem Peradilan Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 112 - Evaluasi Sistem Politik Indonesia -->
+    <div>
+        <h3>112. Evaluasi Sistem Politik Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 113 - Evaluasi Sistem Perekonomian Indonesia -->
+    <div>
+        <h3>113. Evaluasi Sistem Perekonomian Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 114 - Evaluasi Tantangan Kontemporer Indonesia -->
+    <div>
+        <h3>114. Evaluasi Tantangan Kontemporer Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 115 - Fungsi Sosiologi dalam Masyarakat - Perencanaan, pembangunan, penelitian, pemecahan masalah -->
+    <div>
+        <h3>115. Fungsi Sosiologi dalam Masyarakat - Perencanaan, pembangunan, penelitian, pemecahan masalah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 116 - Fungsi Wawasan Nusantara -->
+    <div>
+        <h3>116. Fungsi Wawasan Nusantara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 117 - Gatra-gatra Ketahanan Nasional -->
+    <div>
+        <h3>117. Gatra-gatra Ketahanan Nasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 118 - Generasi HAM - Pertama (sipil-politik), kedua (ekosob), ketiga (solidaritas) -->
+    <div>
+        <h3>118. Generasi HAM - Pertama (sipil-politik), kedua (ekosob), ketiga (solidaritas)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 119 - Geopolitik dan Geostrategi - Pengertian, teori (Ratzel, Kjellen, Haushofer) -->
+    <div>
+        <h3>119. Geopolitik dan Geostrategi - Pengertian, teori (Ratzel, Kjellen, Haushofer)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 120 - Gerakan Anti-Korupsi -->
+    <div>
+        <h3>120. Gerakan Anti-Korupsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 121 - Gerakan Non-Blok (GNB) - Sejarah KAA 1955, peran Indonesia -->
+    <div>
+        <h3>121. Gerakan Non-Blok (GNB) - Sejarah KAA 1955, peran Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 122 - Gerakan Reformasi 1998 - Latar belakang krisis, peran mahasiswa, pengunduran diri Soeharto -->
+    <div>
+        <h3>122. Gerakan Reformasi 1998 - Latar belakang krisis, peran mahasiswa, pengunduran diri Soeharto</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 123 - Gerakan Sosial Baru - Isu lingkungan, gender, HAM, antikorupsi -->
+    <div>
+        <h3>123. Gerakan Sosial Baru - Isu lingkungan, gender, HAM, antikorupsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 124 - Global Citizenship - Konsep, hak dan kewajiban warga dunia -->
+    <div>
+        <h3>124. Global Citizenship - Konsep, hak dan kewajiban warga dunia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 125 - Globalisasi dan Dampaknya bagi Indonesia -->
+    <div>
+        <h3>125. Globalisasi dan Dampaknya bagi Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 126 - Gratifikasi dan Pelaporan - Definisi, batasan, pelaporan KPK, konflik kepentingan -->
+    <div>
+        <h3>126. Gratifikasi dan Pelaporan - Definisi, batasan, pelaporan KPK, konflik kepentingan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 127 - Hak Asasi Manusia (HAM) - Pengertian, sejarah, karakteristik, universalitas, relativisme budaya -->
+    <div>
+        <h3>127. Hak Asasi Manusia (HAM) - Pengertian, sejarah, karakteristik, universalitas, relativisme budaya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 128 - Hak atas Informasi dan Keterbukaan Publik - UU KIP, informasi publik -->
+    <div>
+        <h3>128. Hak atas Informasi dan Keterbukaan Publik - UU KIP, informasi publik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 129 - Hak atas Kebebasan Beragama dan Berkeyakinan - Jaminan konstitusi, regulasi rumah ibadat -->
+    <div>
+        <h3>129. Hak atas Kebebasan Beragama dan Berkeyakinan - Jaminan konstitusi, regulasi rumah ibadat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 130 - Hak atas Kebebasan Berserikat, Berkumpul, dan Mengeluarkan Pendapat - Demo, ormas, serikat pekerja -->
+    <div>
+        <h3>130. Hak atas Kebebasan Berserikat, Berkumpul, dan Mengeluarkan Pendapat - Demo, ormas, serikat pekerja</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 131 - Hak atas Kesehatan dan Layanan Publik - Fasilitas kesehatan, standar pelayanan -->
+    <div>
+        <h3>131. Hak atas Kesehatan dan Layanan Publik - Fasilitas kesehatan, standar pelayanan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 132 - Hak atas Kesejahteraan Sosial dan Jaminan Sosial - PKH, BPJS -->
+    <div>
+        <h3>132. Hak atas Kesejahteraan Sosial dan Jaminan Sosial - PKH, BPJS</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 133 - Hak atas Lingkungan Hidup yang Baik dan Sehat - UU PPLH, hak gugat, AMDAL -->
+    <div>
+        <h3>133. Hak atas Lingkungan Hidup yang Baik dan Sehat - UU PPLH, hak gugat, AMDAL</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 134 - Hak atas Pekerjaan dan Penghidupan Layak - Implementasi, tantangan -->
+    <div>
+        <h3>134. Hak atas Pekerjaan dan Penghidupan Layak - Implementasi, tantangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 135 - Hak atas Pendidikan dan Kebudayaan - Wajib belajar, kurikulum, beasiswa -->
+    <div>
+        <h3>135. Hak atas Pendidikan dan Kebudayaan - Wajib belajar, kurikulum, beasiswa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 136 - Hak dan Kewajiban dalam UUD 1945 -->
+    <div>
+        <h3>136. Hak dan Kewajiban dalam UUD 1945</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 137 - Hak dan Kewajiban Warga Negara - Pengertian, hubungan negara dan warga negara, contoh hak dan kewajiban -->
+    <div>
+        <h3>137. Hak dan Kewajiban Warga Negara - Pengertian, hubungan negara dan warga negara, contoh hak dan kewajiban</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 138 - Hak Ekonomi, Sosial, dan Budaya - Hak kerja, pendidikan, kesehatan -->
+    <div>
+        <h3>138. Hak Ekonomi, Sosial, dan Budaya - Hak kerja, pendidikan, kesehatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 139 - Hak Kelompok Minoritas -->
+    <div>
+        <h3>139. Hak Kelompok Minoritas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 140 - Hak Memilih dan Dipilih -->
+    <div>
+        <h3>140. Hak Memilih dan Dipilih</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 141 - Hak Perempuan dan Anak -->
+    <div>
+        <h3>141. Hak Perempuan dan Anak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 142 - Hak Sipil dan Politik - Hak hidup, beragama, berpendapat -->
+    <div>
+        <h3>142. Hak Sipil dan Politik - Hak hidup, beragama, berpendapat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 143 - HAM dan Bisnis - Prinsip Panduan PBB, corporate accountability -->
+    <div>
+        <h3>143. HAM dan Bisnis - Prinsip Panduan PBB, corporate accountability</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 144 - HAM dan Kelompok Rentan - Perempuan, anak, difabel, lansia, masyarakat adat -->
+    <div>
+        <h3>144. HAM dan Kelompok Rentan - Perempuan, anak, difabel, lansia, masyarakat adat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 145 - HAM dan Teknologi - Privasi data, kebebasan berekspresi online -->
+    <div>
+        <h3>145. HAM dan Teknologi - Privasi data, kebebasan berekspresi online</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 146 - Hari Besar Nasional dan Peringatan Sejarah - Makna, refleksi nilai-nilai Pancasila dan perjuangan bangsa -->
+    <div>
+        <h3>146. Hari Besar Nasional dan Peringatan Sejarah - Makna, refleksi nilai-nilai Pancasila dan perjuangan bangsa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 147 - Harmoni Sosial dalam Keberagaman -->
+    <div>
+        <h3>147. Harmoni Sosial dalam Keberagaman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 148 - Hierarki Peraturan Perundang-undangan - UUD, UU/PERPU, PP, Perpres -->
+    <div>
+        <h3>148. Hierarki Peraturan Perundang-undangan - UUD, UU/PERPU, PP, Perpres</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 149 - Hierarki Peraturan Perundang-undangan di Indonesia -->
+    <div>
+        <h3>149. Hierarki Peraturan Perundang-undangan di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 150 - Hoaks, Disinformasi, dan Literasi Media -->
+    <div>
+        <h3>150. Hoaks, Disinformasi, dan Literasi Media</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 151 - Hoaks, Disinformasi, dan Post-Truth - Dampak pada demokrasi, verifikasi fakta -->
+    <div>
+        <h3>151. Hoaks, Disinformasi, dan Post-Truth - Dampak pada demokrasi, verifikasi fakta</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 152 - Hubungan Antar Gatra - Interaksi, pengaruh timbal balik -->
+    <div>
+        <h3>152. Hubungan Antar Gatra - Interaksi, pengaruh timbal balik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 153 - Hubungan Antar Lembaga Negara - Checks and balances, koordinasi, sengketa kewenangan -->
+    <div>
+        <h3>153. Hubungan Antar Lembaga Negara - Checks and balances, koordinasi, sengketa kewenangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 154 - Hubungan Diplomatik dan Konsuler - Duta besar, konsul, kekebalan diplomatik -->
+    <div>
+        <h3>154. Hubungan Diplomatik dan Konsuler - Duta besar, konsul, kekebalan diplomatik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 155 - Hubungan Internasional - Definisi, ruang lingkup -->
+    <div>
+        <h3>155. Hubungan Internasional - Definisi, ruang lingkup</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 156 - Hubungan TNI dan Polri - Diferensiasi tugas, koordinasi -->
+    <div>
+        <h3>156. Hubungan TNI dan Polri - Diferensiasi tugas, koordinasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 157 - Hukum Adat - Keberagaman hukum adat di Indonesia -->
+    <div>
+        <h3>157. Hukum Adat - Keberagaman hukum adat di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 158 - Hukum Administrasi Negara - Pemerintahan, pelayanan publik -->
+    <div>
+        <h3>158. Hukum Administrasi Negara - Pemerintahan, pelayanan publik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 159 - Hukum dan Keadilan -->
+    <div>
+        <h3>159. Hukum dan Keadilan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 160 - Hukum dan Keadilan Sosial -->
+    <div>
+        <h3>160. Hukum dan Keadilan Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 161 - Hukum dan Moral -->
+    <div>
+        <h3>161. Hukum dan Moral</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 162 - Hukum dan Perubahan Sosial -->
+    <div>
+        <h3>162. Hukum dan Perubahan Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 163 - Hukum dan Teknologi (Cyber Law) -->
+    <div>
+        <h3>163. Hukum dan Teknologi (Cyber Law)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 164 - Hukum Dagang dan Ekonomi -->
+    <div>
+        <h3>164. Hukum Dagang dan Ekonomi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 165 - Hukum Internasional - Sumber, subjek, implementasi -->
+    <div>
+        <h3>165. Hukum Internasional - Sumber, subjek, implementasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 166 - Hukum Internasional dan Pengaruhnya di Indonesia -->
+    <div>
+        <h3>166. Hukum Internasional dan Pengaruhnya di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 167 - Hukum Pidana - Tindak pidana, sanksi -->
+    <div>
+        <h3>167. Hukum Pidana - Tindak pidana, sanksi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 168 - Hukum Perdata - Perjanjian, hak milik, waris -->
+    <div>
+        <h3>168. Hukum Perdata - Perjanjian, hak milik, waris</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 169 - Hukum Perjanjian Internasional - Konvensi Wina 1969, asas pacta sunt servanda -->
+    <div>
+        <h3>169. Hukum Perjanjian Internasional - Konvensi Wina 1969, asas pacta sunt servanda</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 170 - Hukum Tata Negara - Konstitusi, lembaga negara -->
+    <div>
+        <h3>170. Hukum Tata Negara - Konstitusi, lembaga negara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 171 - Identitas Nasional - Pengertian, unsur-unsur pembentuk identitas nasional, karakteristik bangsa Indonesia -->
+    <div>
+        <h3>171. Identitas Nasional - Pengertian, unsur-unsur pembentuk identitas nasional, karakteristik bangsa Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 172 - Implementasi Bhinneka Tunggal Ika dalam Kehidupan Berbangsa dan Bermasyarakat -->
+    <div>
+        <h3>172. Implementasi Bhinneka Tunggal Ika dalam Kehidupan Berbangsa dan Bermasyarakat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 173 - Implementasi P5 dalam Pembelajaran - Proyek tematik, asesmen, peran guru -->
+    <div>
+        <h3>173. Implementasi P5 dalam Pembelajaran - Proyek tematik, asesmen, peran guru</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 174 - Implementasi Wawasan Nusantara dalam Kehidupan Berbangsa dan Bernegara -->
+    <div>
+        <h3>174. Implementasi Wawasan Nusantara dalam Kehidupan Berbangsa dan Bernegara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 175 - Implementasi Wawasan Nusantara - Politik, ekonomi, sosial budaya, pertahanan keamanan -->
+    <div>
+        <h3>175. Implementasi Wawasan Nusantara - Politik, ekonomi, sosial budaya, pertahanan keamanan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 176 - Indonesia di APEC (Kerja Sama Ekonomi Asia Pasifik) -->
+    <div>
+        <h3>176. Indonesia di APEC (Kerja Sama Ekonomi Asia Pasifik)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 177 - Indonesia di ASEAN - Peran dan kontribusi, founding father, Komunitas ASEAN -->
+    <div>
+        <h3>177. Indonesia di ASEAN - Peran dan kontribusi, founding father, Komunitas ASEAN</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 178 - Indonesia di G20 -->
+    <div>
+        <h3>178. Indonesia di G20</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 179 - Indonesia di OKI (Organisasi Kerja Sama Islam) -->
+    <div>
+        <h3>179. Indonesia di OKI (Organisasi Kerja Sama Islam)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 180 - Indonesia di Perserikatan Bangsa-Bangsa (PBB) - Keanggotaan DK PBB, pasukan perdamaian -->
+    <div>
+        <h3>180. Indonesia di Perserikatan Bangsa-Bangsa (PBB) - Keanggotaan DK PBB, pasukan perdamaian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 181 - Indonesia Emas 2045 -->
+    <div>
+        <h3>181. Indonesia Emas 2045</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 182 - Industri Pertahanan dan Kemandirian Alutsista - PT Pindad, PT PAL, PT DI -->
+    <div>
+        <h3>182. Industri Pertahanan dan Kemandirian Alutsista - PT Pindad, PT PAL, PT DI</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 183 - Inovasi dan Kewirausahaan Sosial -->
+    <div>
+        <h3>183. Inovasi dan Kewirausahaan Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 184 - Instrumen HAM Internasional dan Ratifikasi - CAT, CEDAW, CRC, CRPD -->
+    <div>
+        <h3>184. Instrumen HAM Internasional dan Ratifikasi - CAT, CEDAW, CRC, CRPD</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 185 - Instrumen HAM Nasional dan Internasional - UU No. 39/1999, UU No. 26/2000, DUHAM, ICCPR, ICESCR -->
+    <div>
+        <h3>185. Instrumen HAM Nasional dan Internasional - UU No. 39/1999, UU No. 26/2000, DUHAM, ICCPR, ICESCR</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 186 - Integrasi Nasional - Pengertian, syarat, faktor pendorong dan penghambat, ancaman terhadap integrasi -->
+    <div>
+        <h3>186. Integrasi Nasional - Pengertian, syarat, faktor pendorong dan penghambat, ancaman terhadap integrasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 187 - Integrasi Nasional dalam Masyarakat Multikultural -->
+    <div>
+        <h3>187. Integrasi Nasional dalam Masyarakat Multikultural</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 188 - Investasi dan Pembangunan -->
+    <div>
+        <h3>188. Investasi dan Pembangunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 189 - Isu-isu Global dan Posisi Indonesia - Perubahan iklim, HAM, terrorisme -->
+    <div>
+        <h3>189. Isu-isu Global dan Posisi Indonesia - Perubahan iklim, HAM, terrorisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 190 - Isu Transnasional dan Respons Kolektif - Kejahatan siber, pandemi -->
+    <div>
+        <h3>190. Isu Transnasional dan Respons Kolektif - Kejahatan siber, pandemi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 191 - Jalur Sutra dan Pengaruhnya -->
+    <div>
+        <h3>191. Jalur Sutra dan Pengaruhnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 192 - Jaminan Sosial -->
+    <div>
+        <h3>192. Jaminan Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 193 - Keadilan Ekonomi dan Pengurangan Kesenjangan -->
+    <div>
+        <h3>193. Keadilan Ekonomi dan Pengurangan Kesenjangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 194 - Keadilan Sosial dan Pemerataan - Kesenjangan ekonomi, akses -->
+    <div>
+        <h3>194. Keadilan Sosial dan Pemerataan - Kesenjangan ekonomi, akses</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 195 - Keadilan Sosial dalam Pembangunan -->
+    <div>
+        <h3>195. Keadilan Sosial dalam Pembangunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 196 - Keamanan Siber (Cybersecurity) -->
+    <div>
+        <h3>196. Keamanan Siber (Cybersecurity)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 197 - Kearifan Lokal dan Nilai-nilai Budaya -->
+    <div>
+        <h3>197. Kearifan Lokal dan Nilai-nilai Budaya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 198 - Kebebasan Beragama dan Intoleransi - Standar internasional, dialog antaragama -->
+    <div>
+        <h3>198. Kebebasan Beragama dan Intoleransi - Standar internasional, dialog antaragama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 199 - Kebijakan Afirmasi (Affirmative Action) - Kuota perempuan, beasiswa daerah tertinggal -->
+    <div>
+        <h3>199. Kebijakan Afirmasi (Affirmative Action) - Kuota perempuan, beasiswa daerah tertinggal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 200 - Kebijakan Publik dalam Masyarakat Multikultural -->
+    <div>
+        <h3>200. Kebijakan Publik dalam Masyarakat Multikultural</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 201 - Kedudukan UUD 1945 dalam Tata Hukum Indonesia -->
+    <div>
+        <h3>201. Kedudukan UUD 1945 dalam Tata Hukum Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 202 - Kedudukan Warga Negara dalam Konstitusi - Pasal 26, 27, 28, 29, 30, 31, 34 -->
+    <div>
+        <h3>202. Kedudukan Warga Negara dalam Konstitusi - Pasal 26, 27, 28, 29, 30, 31, 34</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 203 - Kedudukan Wawasan Nusantara -->
+    <div>
+        <h3>203. Kedudukan Wawasan Nusantara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 204 - Kehilangan Kewarganegaraan Indonesia -->
+    <div>
+        <h3>204. Kehilangan Kewarganegaraan Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 205 - Kejahatan terhadap Kemanusiaan dan Genosida - Definisi, yurisdiksi universal -->
+    <div>
+        <h3>205. Kejahatan terhadap Kemanusiaan dan Genosida - Definisi, yurisdiksi universal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 206 - Kejaksaan Agung - Penuntutan dan penyidikan -->
+    <div>
+        <h3>206. Kejaksaan Agung - Penuntutan dan penyidikan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 207 - Kelompok Kepentingan dan Tekanan -->
+    <div>
+        <h3>207. Kelompok Kepentingan dan Tekanan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 208 - Kementerian Negara dan Lembaga Pemerintah Non-Kementerian -->
+    <div>
+        <h3>208. Kementerian Negara dan Lembaga Pemerintah Non-Kementerian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 209 - Kepala Daerah dan Wakil Kepala Daerah - Tugas, wewenang, larangan, pemberhentian -->
+    <div>
+        <h3>209. Kepala Daerah dan Wakil Kepala Daerah - Tugas, wewenang, larangan, pemberhentian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 210 - Kepatuhan Hukum (Law Obedience) -->
+    <div>
+        <h3>210. Kepatuhan Hukum (Law Obedience)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 211 - Kepentingan Nasional dalam Hubungan Internasional -->
+    <div>
+        <h3>211. Kepentingan Nasional dalam Hubungan Internasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 212 - Kepolisian - Penyidikan dan penegakan hukum -->
+    <div>
+        <h3>212. Kepolisian - Penyidikan dan penegakan hukum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 213 - Kepolisian Negara Republik Indonesia (Polri) - Sejarah, tugas, wewenang, reformasi -->
+    <div>
+        <h3>213. Kepolisian Negara Republik Indonesia (Polri) - Sejarah, tugas, wewenang, reformasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 214 - Keragaman Budaya Indonesia -->
+    <div>
+        <h3>214. Keragaman Budaya Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 215 - Kerja Sama Internasional - Bilateral, multilateral, regional -->
+    <div>
+        <h3>215. Kerja Sama Internasional - Bilateral, multilateral, regional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 216 - Kerjasama Antar Daerah - Sinergi pembangunan, investasi -->
+    <div>
+        <h3>216. Kerjasama Antar Daerah - Sinergi pembangunan, investasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 217 - Kerjasama Daerah dengan Pihak Ketiga -->
+    <div>
+        <h3>217. Kerjasama Daerah dengan Pihak Ketiga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 218 - Kerjasama Selatan-Selatan dan Triangular - Bantuan teknis, capacity building -->
+    <div>
+        <h3>218. Kerjasama Selatan-Selatan dan Triangular - Bantuan teknis, capacity building</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 219 - Keseimbangan Hak dan Kewajiban -->
+    <div>
+        <h3>219. Keseimbangan Hak dan Kewajiban</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 220 - Kesenjangan Digital (Digital Divide) - Infrastruktur, akses, literasi -->
+    <div>
+        <h3>220. Kesenjangan Digital (Digital Divide) - Infrastruktur, akses, literasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 221 - Kesepakatan Dasar Bernegara -->
+    <div>
+        <h3>221. Kesepakatan Dasar Bernegara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 222 - Kesetaraan Gender dan Pemberdayaan Perempuan -->
+    <div>
+        <h3>222. Kesetaraan Gender dan Pemberdayaan Perempuan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 223 - Kesimpulan dan Refleksi PPKn -->
+    <div>
+        <h3>223. Kesimpulan dan Refleksi PPKn</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 224 - Keterampilan Kewarganegaraan - Critical thinking, collaboration -->
+    <div>
+        <h3>224. Keterampilan Kewarganegaraan - Critical thinking, collaboration</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 225 - Keterkaitan Asta Gatra -->
+    <div>
+        <h3>225. Keterkaitan Asta Gatra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 226 - Ketahanan Ekonomi - Kemandirian, daya saing, ketahanan pangan, energi, air -->
+    <div>
+        <h3>226. Ketahanan Ekonomi - Kemandirian, daya saing, ketahanan pangan, energi, air</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 227 - Ketahanan Ekonomi Nasional -->
+    <div>
+        <h3>227. Ketahanan Ekonomi Nasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 228 - Ketahanan Ideologi - Pancasila, radikalisme, liberalisme -->
+    <div>
+        <h3>228. Ketahanan Ideologi - Pancasila, radikalisme, liberalisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 229 - Ketahanan Keluarga dan Generasi Muda - Fungsi keluarga, pernikahan dini -->
+    <div>
+        <h3>229. Ketahanan Keluarga dan Generasi Muda - Fungsi keluarga, pernikahan dini</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 230 - Ketahanan Nasional - Konsepsi, hakikat, sifat, ciri-ciri -->
+    <div>
+        <h3>230. Ketahanan Nasional - Konsepsi, hakikat, sifat, ciri-ciri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 231 - Ketahanan Nasional dan Wawasan Nusantara - Konsepsi, model Astagatra -->
+    <div>
+        <h3>231. Ketahanan Nasional dan Wawasan Nusantara - Konsepsi, model Astagatra</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 232 - Ketahanan Pangan dan Energi -->
+    <div>
+        <h3>232. Ketahanan Pangan dan Energi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 233 - Ketahanan Pertahanan dan Keamanan - Postur pertahanan, anggaran, modernisasi -->
+    <div>
+        <h3>233. Ketahanan Pertahanan dan Keamanan - Postur pertahanan, anggaran, modernisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 234 - Ketahanan Politik - Sistem politik, partisipasi, stabilitas -->
+    <div>
+        <h3>234. Ketahanan Politik - Sistem politik, partisipasi, stabilitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 235 - Ketahanan Sosial Budaya - Kohesi sosial, identitas, dinamika budaya -->
+    <div>
+        <h3>235. Ketahanan Sosial Budaya - Kohesi sosial, identitas, dinamika budaya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 236 - Keuangan Daerah dan Pendapatan Asli Daerah (PAD) - APBD, pajak daerah, retribusi -->
+    <div>
+        <h3>236. Keuangan Daerah dan Pendapatan Asli Daerah (PAD) - APBD, pajak daerah, retribusi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 237 - Keuangan Sosial Islam dan Pengentasan Kemiskinan -->
+    <div>
+        <h3>237. Keuangan Sosial Islam dan Pengentasan Kemiskinan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 238 - Kewajiban Ikut Serta dalam Usaha Pertahanan dan Keamanan Negara -->
+    <div>
+        <h3>238. Kewajiban Ikut Serta dalam Usaha Pertahanan dan Keamanan Negara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 239 - Kewajiban Menjaga Nilai-nilai Luhur dan Warisan Budaya - Pelestarian budaya, cagar budaya -->
+    <div>
+        <h3>239. Kewajiban Menjaga Nilai-nilai Luhur dan Warisan Budaya - Pelestarian budaya, cagar budaya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 240 - Kewajiban Negara terhadap Warga Negara -->
+    <div>
+        <h3>240. Kewajiban Negara terhadap Warga Negara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 241 - Kewajiban Warga Negara terhadap Negara -->
+    <div>
+        <h3>241. Kewajiban Warga Negara terhadap Negara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 242 - Kewarganegaraan Digital -->
+    <div>
+        <h3>242. Kewarganegaraan Digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 243 - Kewarganegaraan dalam Era Globalisasi -->
+    <div>
+        <h3>243. Kewarganegaraan dalam Era Globalisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 244 - Kewarganegaraan Indonesia - UU No. 12 Tahun 2006 -->
+    <div>
+        <h3>244. Kewarganegaraan Indonesia - UU No. 12 Tahun 2006</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 245 - Kewarganegaraan dan Identitas Nasional -->
+    <div>
+        <h3>245. Kewarganegaraan dan Identitas Nasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 246 - Kinerja Lembaga Negara -->
+    <div>
+        <h3>246. Kinerja Lembaga Negara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 247 - Kode Etik dan Integritas -->
+    <div>
+        <h3>247. Kode Etik dan Integritas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 248 - Komisi Pemberantasan Korupsi (KPK) - Sejarah, wewenang, kinerja, polemik -->
+    <div>
+        <h3>248. Komisi Pemberantasan Korupsi (KPK) - Sejarah, wewenang, kinerja, polemik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 249 - Komisi Yudisial (KY) - Pengawasan hakim -->
+    <div>
+        <h3>249. Komisi Yudisial (KY) - Pengawasan hakim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 250 - Komnas HAM dan Pengadilan HAM - Fungsi, wewenang, penyelidikan -->
+    <div>
+        <h3>250. Komnas HAM dan Pengadilan HAM - Fungsi, wewenang, penyelidikan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 251 - Komponen Cadangan dan Komponen Pendukung - Rekrutmen, pelatihan -->
+    <div>
+        <h3>251. Komponen Cadangan dan Komponen Pendukung - Rekrutmen, pelatihan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 252 - Komponen Sistem Politik - Input, proses, output, feedback -->
+    <div>
+        <h3>252. Komponen Sistem Politik - Input, proses, output, feedback</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 253 - Komunikasi Politik -->
+    <div>
+        <h3>253. Komunikasi Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 254 - Konflik Agraria dan Sengketa Lahan - Sumber konflik, lembaga penyelesaian -->
+    <div>
+        <h3>254. Konflik Agraria dan Sengketa Lahan - Sumber konflik, lembaga penyelesaian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 255 - Konflik dalam Masyarakat Multikultural - Penyebab dan penyelesaian -->
+    <div>
+        <h3>255. Konflik dalam Masyarakat Multikultural - Penyebab dan penyelesaian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 256 - Konflik SARA dan Bhinneka Tunggal Ika -->
+    <div>
+        <h3>256. Konflik SARA dan Bhinneka Tunggal Ika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 257 - Konflik Sosial dan Resolusi -->
+    <div>
+        <h3>257. Konflik Sosial dan Resolusi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 258 - Konstitusi dan Kedudukannya - Pengertian konstitusi, fungsi konstitusi, konstitusi tertulis dan tidak tertulis -->
+    <div>
+        <h3>258. Konstitusi dan Kedudukannya - Pengertian konstitusi, fungsi konstitusi, konstitusi tertulis dan tidak tertulis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 259 - Konsep Kewarganegaraan Global -->
+    <div>
+        <h3>259. Konsep Kewarganegaraan Global</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 260 - Konsep Masyarakat Sipil (Civil Society) - Sejarah, ciri, peran -->
+    <div>
+        <h3>260. Konsep Masyarakat Sipil (Civil Society) - Sejarah, ciri, peran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 261 - Konsep Negara Hukum -->
+    <div>
+        <h3>261. Konsep Negara Hukum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 262 - Konsepsi Geopolitik dan Geostrategi - Pengertian, teori -->
+    <div>
+        <h3>262. Konsepsi Geopolitik dan Geostrategi - Pengertian, teori</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 263 - Konsepsi Ketahanan Nasional -->
+    <div>
+        <h3>263. Konsepsi Ketahanan Nasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 264 - Konsepsi Wawasan Nusantara -->
+    <div>
+        <h3>264. Konsepsi Wawasan Nusantara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 265 - Konsolidasi Demokrasi dan Tantangannya - Pelembagaan partai, profesionalisasi TNI/Polri -->
+    <div>
+        <h3>265. Konsolidasi Demokrasi dan Tantangannya - Pelembagaan partai, profesionalisasi TNI/Polri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 266 - Konstitusi dan Ketatanegaraan -->
+    <div>
+        <h3>266. Konstitusi dan Ketatanegaraan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 267 - Koperasi - Sejarah, peran, perkembangan -->
+    <div>
+        <h3>267. Koperasi - Sejarah, peran, perkembangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 268 - Korupsi dan Good Governance -->
+    <div>
+        <h3>268. Korupsi dan Good Governance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 269 - Korupsi, Anti-Korupsi, dan Integritas -->
+    <div>
+        <h3>269. Korupsi, Anti-Korupsi, dan Integritas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 270 - Landasan Politik Luar Negeri Indonesia - Pancasila, UUD 1945 -->
+    <div>
+        <h3>270. Landasan Politik Luar Negeri Indonesia - Pancasila, UUD 1945</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 271 - Landasan Wawasan Nusantara - Idiil, konstitusional, visional -->
+    <div>
+        <h3>271. Landasan Wawasan Nusantara - Idiil, konstitusional, visional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 272 - Lansia dan Jaminan Sosial -->
+    <div>
+        <h3>272. Lansia dan Jaminan Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 273 - Latar Belakang Ketahanan Nasional -->
+    <div>
+        <h3>273. Latar Belakang Ketahanan Nasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 274 - Latar Belakang Wawasan Nusantara -->
+    <div>
+        <h3>274. Latar Belakang Wawasan Nusantara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 275 - Lembaga Bantuan Hukum -->
+    <div>
+        <h3>275. Lembaga Bantuan Hukum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 276 - Lembaga Eksekutif - Presiden dan Wakil Presiden -->
+    <div>
+        <h3>276. Lembaga Eksekutif - Presiden dan Wakil Presiden</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 277 - Lembaga Eksekutif Daerah - Gubernur, Bupati/Walikota -->
+    <div>
+        <h3>277. Lembaga Eksekutif Daerah - Gubernur, Bupati/Walikota</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 278 - Lembaga Legislatif - MPR, DPR, DPD -->
+    <div>
+        <h3>278. Lembaga Legislatif - MPR, DPR, DPD</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 279 - Lembaga Legislatif Daerah - DPRD -->
+    <div>
+        <h3>279. Lembaga Legislatif Daerah - DPRD</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 280 - Lembaga Negara -->
+    <div>
+        <h3>280. Lembaga Negara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 281 - Lembaga Pemasyarakatan (Lapas) -->
+    <div>
+        <h3>281. Lembaga Pemasyarakatan (Lapas)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 282 - Lembaga Perlindungan Saksi dan Korban (LPSK) -->
+    <div>
+        <h3>282. Lembaga Perlindungan Saksi dan Korban (LPSK)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 283 - Lembaga Swadaya Masyarakat (LSM) dan NGO - Advokasi, pemberdayaan, kontrol sosial -->
+    <div>
+        <h3>283. Lembaga Swadaya Masyarakat (LSM) dan NGO - Advokasi, pemberdayaan, kontrol sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 284 - Lembaga Yudikatif - MA, MK, KY -->
+    <div>
+        <h3>284. Lembaga Yudikatif - MA, MK, KY</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 285 - Lembaga-lembaga Negara Independen Lainnya -->
+    <div>
+        <h3>285. Lembaga-lembaga Negara Independen Lainnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 286 - Literasi Digital dan Kewargaan Digital - Hak dan kewajiban warga digital, etika bermedia, hoaks -->
+    <div>
+        <h3>286. Literasi Digital dan Kewargaan Digital - Hak dan kewajiban warga digital, etika bermedia, hoaks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 287 - Mahkamah Agung (MA) - Struktur, tugas, wewenang -->
+    <div>
+        <h3>287. Mahkamah Agung (MA) - Struktur, tugas, wewenang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 288 - Mahkamah Konstitusi (MK) - Judicial review, sengketa pemilu -->
+    <div>
+        <h3>288. Mahkamah Konstitusi (MK) - Judicial review, sengketa pemilu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 289 - Mahkamah Konstitusi (MK) - Wewenang (uji materi, sengketa kewenangan, sengketa pemilu, pembubaran parpol) -->
+    <div>
+        <h3>289. Mahkamah Konstitusi (MK) - Wewenang (uji materi, sengketa kewenangan, sengketa pemilu, pembubaran parpol)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 290 - Mahkamah Pidana Internasional (ICC) - Yurisdiksi, kasus -->
+    <div>
+        <h3>290. Mahkamah Pidana Internasional (ICC) - Yurisdiksi, kasus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 291 - Makna Bhinneka Tunggal Ika -->
+    <div>
+        <h3>291. Makna Bhinneka Tunggal Ika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 292 - Makna Pembukaan UUD 1945 - Empat alinea, pokok pikiran, hubungan dengan Pancasila -->
+    <div>
+        <h3>292. Makna Pembukaan UUD 1945 - Empat alinea, pokok pikiran, hubungan dengan Pancasila</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 293 - Manajemen dan Kepemimpinan -->
+    <div>
+        <h3>293. Manajemen dan Kepemimpinan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 294 - Masa Depan Demokrasi dan Kebangsaan - Kualitas kepemimpinan, Indonesia 2045 -->
+    <div>
+        <h3>294. Masa Depan Demokrasi dan Kebangsaan - Kualitas kepemimpinan, Indonesia 2045</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 295 - Masa Depan Demokrasi Indonesia - Konsolidasi demokrasi, kualitas pemilu -->
+    <div>
+        <h3>295. Masa Depan Demokrasi Indonesia - Konsolidasi demokrasi, kualitas pemilu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 296 - Masa Depan Hubungan Internasional Indonesia -->
+    <div>
+        <h3>296. Masa Depan Hubungan Internasional Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 297 - Masa Depan Kelembagaan Negara -->
+    <div>
+        <h3>297. Masa Depan Kelembagaan Negara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 298 - Masa Depan Ketahanan Nasional -->
+    <div>
+        <h3>298. Masa Depan Ketahanan Nasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 299 - Masa Depan Kewarganegaraan dan Tantangan Global -->
+    <div>
+        <h3>299. Masa Depan Kewarganegaraan dan Tantangan Global</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 300 - Masa Depan Sistem Hukum Indonesia -->
+    <div>
+        <h3>300. Masa Depan Sistem Hukum Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 301 - Masa Depan Wawasan Nusantara -->
+    <div>
+        <h3>301. Masa Depan Wawasan Nusantara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 302 - Masa Jabatan dan Pembatasan Kekuasaan - Periode presiden, wacana -->
+    <div>
+        <h3>302. Masa Jabatan dan Pembatasan Kekuasaan - Periode presiden, wacana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 303 - Masalah dalam Pelaksanaan Otonomi Daerah -->
+    <div>
+        <h3>303. Masalah dalam Pelaksanaan Otonomi Daerah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 304 - Masyarakat Adat dan Hak Ulayat - Definisi, pengakuan konstitusi -->
+    <div>
+        <h3>304. Masyarakat Adat dan Hak Ulayat - Definisi, pengakuan konstitusi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 305 - Masyarakat Adat dan Komunitas Lokal -->
+    <div>
+        <h3>305. Masyarakat Adat dan Komunitas Lokal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 306 - Masyarakat Madani (Civil Society) - Pengertian, ciri, sejarah, peran dalam demokrasi -->
+    <div>
+        <h3>306. Masyarakat Madani (Civil Society) - Pengertian, ciri, sejarah, peran dalam demokrasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 307 - Masyarakat Multikultural - Definisi, karakteristik -->
+    <div>
+        <h3>307. Masyarakat Multikultural - Definisi, karakteristik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 308 - Media dan Demokrasi - Pers sebagai pilar demokrasi, kebebasan pers -->
+    <div>
+        <h3>308. Media dan Demokrasi - Pers sebagai pilar demokrasi, kebebasan pers</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 309 - Media dan Multikulturalisme -->
+    <div>
+        <h3>309. Media dan Multikulturalisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 310 - Media dalam Sistem Politik -->
+    <div>
+        <h3>310. Media dalam Sistem Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 311 - Mekanisme Perlindungan HAM -->
+    <div>
+        <h3>311. Mekanisme Perlindungan HAM</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 312 - Migrasi Internasional dan Pekerja Migran - Perlindungan PMI, human trafficking -->
+    <div>
+        <h3>312. Migrasi Internasional dan Pekerja Migran - Perlindungan PMI, human trafficking</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 313 - Minoritas dan Perlindungannya - Minoritas agama, etnis, orientasi seksual -->
+    <div>
+        <h3>313. Minoritas dan Perlindungannya - Minoritas agama, etnis, orientasi seksual</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 314 - Misi Perdamaian PBB (Peacekeeping) -->
+    <div>
+        <h3>314. Misi Perdamaian PBB (Peacekeeping)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 315 - Multikulturalisme dan Kohesi Sosial -->
+    <div>
+        <h3>315. Multikulturalisme dan Kohesi Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 316 - Nasionalisme dan Patriotisme - Pengertian, ciri, bentuk, contoh sikap nasionalisme dan patriotisme di era global -->
+    <div>
+        <h3>316. Nasionalisme dan Patriotisme - Pengertian, ciri, bentuk, contoh sikap nasionalisme dan patriotisme di era global</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 317 - Negara dan Bangsa - Teori terbentuknya negara, unsur-unsur negara (wilayah, rakyat, pemerintah, pengakuan), fungsi negara, tujuan negara -->
+    <div>
+        <h3>317. Negara dan Bangsa - Teori terbentuknya negara, unsur-unsur negara (wilayah, rakyat, pemerintah, pengakuan), fungsi negara, tujuan negara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 318 - Negara Kesejahteraan (Welfare State) -->
+    <div>
+        <h3>318. Negara Kesejahteraan (Welfare State)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 319 - Nilai Dasar Pancasila - Religius, humanis, nasionalis, demokratis, adil -->
+    <div>
+        <h3>319. Nilai Dasar Pancasila - Religius, humanis, nasionalis, demokratis, adil</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 320 - Nilai Instrumental Pancasila - UUD, peraturan, kebijakan -->
+    <div>
+        <h3>320. Nilai Instrumental Pancasila - UUD, peraturan, kebijakan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 321 - Nilai Praksis Pancasila - Pengamalan sehari-hari -->
+    <div>
+        <h3>321. Nilai Praksis Pancasila - Pengamalan sehari-hari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 322 - Nilai-nilai Pancasila - Nilai dasar, nilai instrumental, nilai praksis; implementasi dalam kebijakan dan perilaku -->
+    <div>
+        <h3>322. Nilai-nilai Pancasila - Nilai dasar, nilai instrumental, nilai praksis; implementasi dalam kebijakan dan perilaku</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 323 - Nilai-nilai Sosial dan Budaya -->
+    <div>
+        <h3>323. Nilai-nilai Sosial dan Budaya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 324 - Ombudsman Republik Indonesia -->
+    <div>
+        <h3>324. Ombudsman Republik Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 325 - Opini Publik dan Komunikasi Politik -->
+    <div>
+        <h3>325. Opini Publik dan Komunikasi Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 326 - Opini Publik dan Media dalam Politik - Peran media massa, media sosial, survei -->
+    <div>
+        <h3>326. Opini Publik dan Media dalam Politik - Peran media massa, media sosial, survei</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 327 - Orde Baru dan Pancasila - Upaya pemurnian, penyalahgunaan sebagai alat kekuasaan, dualisme pemaknaan -->
+    <div>
+        <h3>327. Orde Baru dan Pancasila - Upaya pemurnian, penyalahgunaan sebagai alat kekuasaan, dualisme pemaknaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 328 - Organisasi Internasional - PBB, ASEAN, OKI, APEC -->
+    <div>
+        <h3>328. Organisasi Internasional - PBB, ASEAN, OKI, APEC</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 329 - Organisasi Kemasyarakatan - UU Ormas, fungsi, pendaftaran, pembubaran -->
+    <div>
+        <h3>329. Organisasi Kemasyarakatan - UU Ormas, fungsi, pendaftaran, pembubaran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 330 - Otonomi Daerah dan Desentralisasi -->
+    <div>
+        <h3>330. Otonomi Daerah dan Desentralisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 331 - Otonomi Khusus - Aceh, Papua, Papua Barat -->
+    <div>
+        <h3>331. Otonomi Khusus - Aceh, Papua, Papua Barat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 332 - P4 (Pedoman Penghayatan dan Pengamalan Pancasila) - Sejarah Eka Prasetya Pancakarsa, relevansi kontemporer -->
+    <div>
+        <h3>332. P4 (Pedoman Penghayatan dan Pengamalan Pancasila) - Sejarah Eka Prasetya Pancakarsa, relevansi kontemporer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 333 - Pancagatra - Aspek sosial (ideologi, politik, ekonomi, sosial budaya, pertahanan keamanan) -->
+    <div>
+        <h3>333. Pancagatra - Aspek sosial (ideologi, politik, ekonomi, sosial budaya, pertahanan keamanan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 334 - Pancasila dan Bhinneka Tunggal Ika -->
+    <div>
+        <h3>334. Pancasila dan Bhinneka Tunggal Ika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 335 - Pancasila dan Globalisasi - Pengaruh globalisasi, strategi mempertahankan ideologi Pancasila -->
+    <div>
+        <h3>335. Pancasila dan Globalisasi - Pengaruh globalisasi, strategi mempertahankan ideologi Pancasila</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 336 - Pancasila dan IPTEK - Etika berteknologi, inovasi berbasis nilai Pancasila -->
+    <div>
+        <h3>336. Pancasila dan IPTEK - Etika berteknologi, inovasi berbasis nilai Pancasila</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 337 - Pancasila dan Kearifan Lokal -->
+    <div>
+        <h3>337. Pancasila dan Kearifan Lokal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 338 - Pancasila dan Lingkungan Hidup - Etika lingkungan, pembangunan berkelanjutan berkeadilan -->
+    <div>
+        <h3>338. Pancasila dan Lingkungan Hidup - Etika lingkungan, pembangunan berkelanjutan berkeadilan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 339 - Pancasila dan Nasionalisme Indonesia -->
+    <div>
+        <h3>339. Pancasila dan Nasionalisme Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 340 - Pancasila dan Wawasan Nusantara -->
+    <div>
+        <h3>340. Pancasila dan Wawasan Nusantara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 341 - Pancasila dalam Kehidupan Berbangsa, Bermasyarakat, Bernegara, Berbudaya, Berekonomi, Berpolitik, Berhukum, Beragama -->
+    <div>
+        <h3>341. Pancasila dalam Kehidupan Berbangsa, Bermasyarakat, Bernegara, Berbudaya, Berekonomi, Berpolitik, Berhukum, Beragama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 342 - Pancasila dalam Konteks Sejarah Indonesia -->
+    <div>
+        <h3>342. Pancasila dalam Konteks Sejarah Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 343 - Pancasila dalam Kurikulum Pendidikan -->
+    <div>
+        <h3>343. Pancasila dalam Kurikulum Pendidikan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 344 - Pancasila dalam Pendidikan -->
+    <div>
+        <h3>344. Pancasila dalam Pendidikan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 345 - Pancasila sebagai Dasar Negara - Kedudukan konstitusional, hubungan dengan UUD 1945 -->
+    <div>
+        <h3>345. Pancasila sebagai Dasar Negara - Kedudukan konstitusional, hubungan dengan UUD 1945</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 346 - Pancasila sebagai Ideologi Negara - Pengertian ideologi, Pancasila sebagai ideologi terbuka -->
+    <div>
+        <h3>346. Pancasila sebagai Ideologi Negara - Pengertian ideologi, Pancasila sebagai ideologi terbuka</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 347 - Pancasila sebagai Jiwa Bangsa (Staatsfundamentalnorm) - Teori Hans Nawiasky, kedudukan dalam tata hukum -->
+    <div>
+        <h3>347. Pancasila sebagai Jiwa Bangsa (Staatsfundamentalnorm) - Teori Hans Nawiasky, kedudukan dalam tata hukum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 348 - Pancasila sebagai Kepribadian Bangsa -->
+    <div>
+        <h3>348. Pancasila sebagai Kepribadian Bangsa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 349 - Pancasila sebagai Pandangan Hidup Bangsa - Fungsi filosofis, nilai-nilai dasar -->
+    <div>
+        <h3>349. Pancasila sebagai Pandangan Hidup Bangsa - Fungsi filosofis, nilai-nilai dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 350 - Pancasila sebagai Sistem Etika -->
+    <div>
+        <h3>350. Pancasila sebagai Sistem Etika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 351 - Pancasila sebagai Sistem Nilai -->
+    <div>
+        <h3>351. Pancasila sebagai Sistem Nilai</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 352 - Pancasila sebagai Sumber Segala Sumber Hukum -->
+    <div>
+        <h3>352. Pancasila sebagai Sumber Segala Sumber Hukum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 353 - Pandemi dan Ketahanan Kesehatan -->
+    <div>
+        <h3>353. Pandemi dan Ketahanan Kesehatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 354 - Partai Politik di Indonesia - Fungsi, tujuan, sistem, perkembangan, keuangan parpol -->
+    <div>
+        <h3>354. Partai Politik di Indonesia - Fungsi, tujuan, sistem, perkembangan, keuangan parpol</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 355 - Partisipasi dalam Kegiatan Kemasyarakatan -->
+    <div>
+        <h3>355. Partisipasi dalam Kegiatan Kemasyarakatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 356 - Partisipasi dalam Lembaga Swadaya Masyarakat -->
+    <div>
+        <h3>356. Partisipasi dalam Lembaga Swadaya Masyarakat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 357 - Partisipasi dalam Organisasi Masyarakat -->
+    <div>
+        <h3>357. Partisipasi dalam Organisasi Masyarakat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 358 - Partisipasi dalam Partai Politik -->
+    <div>
+        <h3>358. Partisipasi dalam Partai Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 359 - Partisipasi dalam Pembangunan -->
+    <div>
+        <h3>359. Partisipasi dalam Pembangunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 360 - Partisipasi dalam Pemilihan Umum -->
+    <div>
+        <h3>360. Partisipasi dalam Pemilihan Umum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 361 - Partisipasi dalam Perumusan Kebijakan Publik -->
+    <div>
+        <h3>361. Partisipasi dalam Perumusan Kebijakan Publik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 362 - Partisipasi dalam Pengawasan Publik -->
+    <div>
+        <h3>362. Partisipasi dalam Pengawasan Publik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 363 - Partisipasi Masyarakat dalam Otonomi Daerah -->
+    <div>
+        <h3>363. Partisipasi Masyarakat dalam Otonomi Daerah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 364 - Partisipasi Masyarakat dalam Penegakan Hukum -->
+    <div>
+        <h3>364. Partisipasi Masyarakat dalam Penegakan Hukum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 365 - Partisipasi Warga Negara di Era Digital -->
+    <div>
+        <h3>365. Partisipasi Warga Negara di Era Digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 366 - Partisipasi Warga Negara dalam Demokrasi -->
+    <div>
+        <h3>366. Partisipasi Warga Negara dalam Demokrasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 367 - Partisipasi Warga Negara dalam Kesehatan -->
+    <div>
+        <h3>367. Partisipasi Warga Negara dalam Kesehatan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 368 - Partisipasi Warga Negara dalam Lingkungan Hidup -->
+    <div>
+        <h3>368. Partisipasi Warga Negara dalam Lingkungan Hidup</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 369 - Partisipasi Warga Negara dalam Media -->
+    <div>
+        <h3>369. Partisipasi Warga Negara dalam Media</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 370 - Partisipasi Warga Negara dalam Pendidikan -->
+    <div>
+        <h3>370. Partisipasi Warga Negara dalam Pendidikan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 371 - Partisipasi Warga Negara dalam Penegakan Hukum -->
+    <div>
+        <h3>371. Partisipasi Warga Negara dalam Penegakan Hukum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 372 - Pasal 33 UUD 1945 - Makna dan implementasi -->
+    <div>
+        <h3>372. Pasal 33 UUD 1945 - Makna dan implementasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 373 - Pedoman Penghayatan dan Pengamalan Pancasila (P4) -->
+    <div>
+        <h3>373. Pedoman Penghayatan dan Pengamalan Pancasila (P4)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 374 - Pegawai Negeri Sipil (PNS) -->
+    <div>
+        <h3>374. Pegawai Negeri Sipil (PNS)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 375 - Pelaksanaan UUD 1945 di Era Reformasi -->
+    <div>
+        <h3>375. Pelaksanaan UUD 1945 di Era Reformasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 376 - Pelanggaran HAM Berat dan Pengadilan HAM - Genosida, kejahatan terhadap kemanusiaan -->
+    <div>
+        <h3>376. Pelanggaran HAM Berat dan Pengadilan HAM - Genosida, kejahatan terhadap kemanusiaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 377 - Pelanggaran HAM di Indonesia -->
+    <div>
+        <h3>377. Pelanggaran HAM di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 378 - Pelayanan Publik di Daerah - Standar pelayanan, mal pelayanan publik -->
+    <div>
+        <h3>378. Pelayanan Publik di Daerah - Standar pelayanan, mal pelayanan publik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 379 - Pemekaran Wilayah dan Daerah Otonom Baru - Syarat, proses, dampak -->
+    <div>
+        <h3>379. Pemekaran Wilayah dan Daerah Otonom Baru - Syarat, proses, dampak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 380 - Pemilihan Kepala Daerah (Pilkada) - Langsung dan serentak, tahapan, peran DPRD -->
+    <div>
+        <h3>380. Pemilihan Kepala Daerah (Pilkada) - Langsung dan serentak, tahapan, peran DPRD</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 381 - Pemilihan Legislatif (DPR, DPD, DPRD) -->
+    <div>
+        <h3>381. Pemilihan Legislatif (DPR, DPD, DPRD)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 382 - Pemilihan Presiden dan Wakil Presiden - Tahapan, syarat, ambang batas (presidential threshold) -->
+    <div>
+        <h3>382. Pemilihan Presiden dan Wakil Presiden - Tahapan, syarat, ambang batas (presidential threshold)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 383 - Pemilihan Umum (Pemilu) - Asas, penyelenggara (KPU, Bawaslu, DKPP) -->
+    <div>
+        <h3>383. Pemilihan Umum (Pemilu) - Asas, penyelenggara (KPU, Bawaslu, DKPP)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 384 - Pemilihan Umum di Indonesia - Sejarah, sistem, perkembangan -->
+    <div>
+        <h3>384. Pemilihan Umum di Indonesia - Sejarah, sistem, perkembangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 385 - Pemilu 1955, 1971, 1977-1997 -->
+    <div>
+        <h3>385. Pemilu 1955, 1971, 1977-1997</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 386 - Pemilu 1999, 2004, 2009, 2014, 2019 -->
+    <div>
+        <h3>386. Pemilu 1999, 2004, 2009, 2014, 2019</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 387 - Pemilu Langsung dan Demokratisasi - Pemilu 2004 (pilpres langsung), pilkada langsung -->
+    <div>
+        <h3>387. Pemilu Langsung dan Demokratisasi - Pemilu 2004 (pilpres langsung), pilkada langsung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 388 - Pemuda dan Kepemimpinan Masa Depan - Organisasi kepemudaan, kepemimpinan transformatif -->
+    <div>
+        <h3>388. Pemuda dan Kepemimpinan Masa Depan - Organisasi kepemudaan, kepemimpinan transformatif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 389 - Pemuda dan Masa Depan Bangsa -->
+    <div>
+        <h3>389. Pemuda dan Masa Depan Bangsa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 390 - Pemulihan Kewarganegaraan Indonesia -->
+    <div>
+        <h3>390. Pemulihan Kewarganegaraan Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 391 - Pendidikan Anti-Korupsi - Nilai-nilai antikorupsi (jujur, peduli, mandiri, disiplin, tanggung jawab), integrasi kurikulum -->
+    <div>
+        <h3>391. Pendidikan Anti-Korupsi - Nilai-nilai antikorupsi (jujur, peduli, mandiri, disiplin, tanggung jawab), integrasi kurikulum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 392 - Pendidikan HAM - Pendidikan formal dan non-formal -->
+    <div>
+        <h3>392. Pendidikan HAM - Pendidikan formal dan non-formal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 393 - Pendidikan Hukum kepada Masyarakat -->
+    <div>
+        <h3>393. Pendidikan Hukum kepada Masyarakat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 394 - Pendidikan Kewarganegaraan untuk Abad 21 -->
+    <div>
+        <h3>394. Pendidikan Kewarganegaraan untuk Abad 21</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 395 - Pendidikan Multikultural - Konsep dan implementasi -->
+    <div>
+        <h3>395. Pendidikan Multikultural - Konsep dan implementasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 396 - Pendidikan Pancasila di Sekolah - Metode pembelajaran, internalisasi nilai, proyek penguatan profil pelajar Pancasila -->
+    <div>
+        <h3>396. Pendidikan Pancasila di Sekolah - Metode pembelajaran, internalisasi nilai, proyek penguatan profil pelajar Pancasila</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 397 - Pendidikan Pemilih dan Kesadaran Politik - Pemilih pemula, pendidikan politik -->
+    <div>
+        <h3>397. Pendidikan Pemilih dan Kesadaran Politik - Pemilih pemula, pendidikan politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 398 - Pendidikan untuk Pembangunan Berkelanjutan (ESD) - Integrasi isu global -->
+    <div>
+        <h3>398. Pendidikan untuk Pembangunan Berkelanjutan (ESD) - Integrasi isu global</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 399 - Penduduk dan Kewarganegaraan -->
+    <div>
+        <h3>399. Penduduk dan Kewarganegaraan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 400 - Penegakan Hukum dan Pemberantasan Korupsi -->
+    <div>
+        <h3>400. Penegakan Hukum dan Pemberantasan Korupsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 401 - Pengadilan Hak Asasi Manusia -->
+    <div>
+        <h3>401. Pengadilan Hak Asasi Manusia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 402 - Pengadilan Tindak Pidana Korupsi (Tipikor) -->
+    <div>
+        <h3>402. Pengadilan Tindak Pidana Korupsi (Tipikor)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 403 - Pengaduan Masyarakat dan Aspirasi - LAPOR, dengar pendapat -->
+    <div>
+        <h3>403. Pengaduan Masyarakat dan Aspirasi - LAPOR, dengar pendapat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 404 - Pengamat Politik dan Analis -->
+    <div>
+        <h3>404. Pengamat Politik dan Analis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 405 - Pengawasan Penyelenggaraan Pemerintahan Daerah - Inspektorat, BPK -->
+    <div>
+        <h3>405. Pengawasan Penyelenggaraan Pemerintahan Daerah - Inspektorat, BPK</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 406 - Pengertian dan Hakikat Pancasila - Definisi, makna filosofis -->
+    <div>
+        <h3>406. Pengertian dan Hakikat Pancasila - Definisi, makna filosofis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 407 - Pengertian Bhinneka Tunggal Ika -->
+    <div>
+        <h3>407. Pengertian Bhinneka Tunggal Ika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 408 - Pengertian Hukum dan Klasifikasi Hukum - Hukum publik, privat, pidana, perdata -->
+    <div>
+        <h3>408. Pengertian Hukum dan Klasifikasi Hukum - Hukum publik, privat, pidana, perdata</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 409 - Pengertian Hukum dan Sistem Hukum -->
+    <div>
+        <h3>409. Pengertian Hukum dan Sistem Hukum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 410 - Pengertian Ketahanan Nasional - Konsepsi, hakikat, sifat, ciri-ciri -->
+    <div>
+        <h3>410. Pengertian Ketahanan Nasional - Konsepsi, hakikat, sifat, ciri-ciri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 411 - Pengertian Masyarakat Sipil (Civil Society) -->
+    <div>
+        <h3>411. Pengertian Masyarakat Sipil (Civil Society)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 412 - Pengertian Otonomi Daerah -->
+    <div>
+        <h3>412. Pengertian Otonomi Daerah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 413 - Pengertian Partisipasi Politik -->
+    <div>
+        <h3>413. Pengertian Partisipasi Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 414 - Pengertian Warga Negara dan Kewarganegaraan -->
+    <div>
+        <h3>414. Pengertian Warga Negara dan Kewarganegaraan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 415 - Pengertian Wawasan Nusantara -->
+    <div>
+        <h3>415. Pengertian Wawasan Nusantara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 416 - Pengertian dan Ruang Lingkup Sosiologi -->
+    <div>
+        <h3>416. Pengertian dan Ruang Lingkup Sosiologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 417 - Pengertian, Sejarah, dan Ruang Lingkup PPKn -->
+    <div>
+        <h3>417. Pengertian, Sejarah, dan Ruang Lingkup PPKn</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 418 - Penguatan Ideologi Pancasila - BPIP (Badan Pembinaan Ideologi Pancasila), program nasional, revitalisasi -->
+    <div>
+        <h3>418. Penguatan Ideologi Pancasila - BPIP (Badan Pembinaan Ideologi Pancasila), program nasional, revitalisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 419 - Penguatan Wawasan Nusantara -->
+    <div>
+        <h3>419. Penguatan Wawasan Nusantara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 420 - Pengungsi dan Pencari Suaka - Konvensi 1951, penanganan di Indonesia -->
+    <div>
+        <h3>420. Pengungsi dan Pencari Suaka - Konvensi 1951, penanganan di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 421 - Penyelenggaraan Pelayanan Publik di Daerah -->
+    <div>
+        <h3>421. Penyelenggaraan Pelayanan Publik di Daerah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 422 - Penyebab dan Dampak Korupsi - Faktor internal/eksternal, dampak ekonomi, sosial -->
+    <div>
+        <h3>422. Penyebab dan Dampak Korupsi - Faktor internal/eksternal, dampak ekonomi, sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 423 - Peradilan Agama - Hukum keluarga Islam, kewenangan, waris, wakaf -->
+    <div>
+        <h3>423. Peradilan Agama - Hukum keluarga Islam, kewenangan, waris, wakaf</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 424 - Peradilan Militer - Untuk anggota TNI, subyek hukum militer -->
+    <div>
+        <h3>424. Peradilan Militer - Untuk anggota TNI, subyek hukum militer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 425 - Peradilan Pidana dan Acara Pidana - Penyidikan, penuntutan, pemeriksaan -->
+    <div>
+        <h3>425. Peradilan Pidana dan Acara Pidana - Penyidikan, penuntutan, pemeriksaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 426 - Peradilan Tata Usaha Negara (PTUN) - Sengketa administrasi negara, wewenang -->
+    <div>
+        <h3>426. Peradilan Tata Usaha Negara (PTUN) - Sengketa administrasi negara, wewenang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 427 - Peradilan Umum - Pengadilan Negeri, Pengadilan Tinggi -->
+    <div>
+        <h3>427. Peradilan Umum - Pengadilan Negeri, Pengadilan Tinggi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 428 - Peradilan dan Hukum -->
+    <div>
+        <h3>428. Peradilan dan Hukum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 429 - Peran Indonesia di ASEAN -->
+    <div>
+        <h3>429. Peran Indonesia di ASEAN</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 430 - Peran Indonesia di Dunia Internasional -->
+    <div>
+        <h3>430. Peran Indonesia di Dunia Internasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 431 - Peran Indonesia di PBB - Pasukan Garuda, isu Palestina -->
+    <div>
+        <h3>431. Peran Indonesia di PBB - Pasukan Garuda, isu Palestina</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 432 - Peran Masyarakat Sipil dalam Multikulturalisme -->
+    <div>
+        <h3>432. Peran Masyarakat Sipil dalam Multikulturalisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 433 - Peran Pemuda dalam Penguatan Bhinneka Tunggal Ika -->
+    <div>
+        <h3>433. Peran Pemuda dalam Penguatan Bhinneka Tunggal Ika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 434 - Peran Pemerintah dalam Pengelolaan Keberagaman -->
+    <div>
+        <h3>434. Peran Pemerintah dalam Pengelolaan Keberagaman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 435 - Peran Pendidikan dalam Penguatan Bhinneka Tunggal Ika -->
+    <div>
+        <h3>435. Peran Pendidikan dalam Penguatan Bhinneka Tunggal Ika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 436 - Peraturan Daerah (Perda) dan Peraturan Kepala Daerah (Perkada) - Proses penyusunan, evaluasi -->
+    <div>
+        <h3>436. Peraturan Daerah (Perda) dan Peraturan Kepala Daerah (Perkada) - Proses penyusunan, evaluasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 437 - Perbandingan Pancasila dengan Ideologi Lain - Liberalisme, sosialisme, komunisme -->
+    <div>
+        <h3>437. Perbandingan Pancasila dengan Ideologi Lain - Liberalisme, sosialisme, komunisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 438 - Perbandingan UUD 1945 Sebelum dan Sesudah Amandemen -->
+    <div>
+        <h3>438. Perbandingan UUD 1945 Sebelum dan Sesudah Amandemen</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 439 - Perdagangan Internasional dan Kepentingan Nasional -->
+    <div>
+        <h3>439. Perdagangan Internasional dan Kepentingan Nasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 440 - Perdamaian Dunia dan Peran Indonesia -->
+    <div>
+        <h3>440. Perdamaian Dunia dan Peran Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 441 - Perdamaian Dunia dan Resolusi Konflik - Peran Indonesia, mediasi -->
+    <div>
+        <h3>441. Perdamaian Dunia dan Resolusi Konflik - Peran Indonesia, mediasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 442 - Perempuan dan Politik -->
+    <div>
+        <h3>442. Perempuan dan Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 443 - Perubahan Bentuk Negara - RIS 1949, NKRI 1950, dekrit presiden 1959 -->
+    <div>
+        <h3>443. Perubahan Bentuk Negara - RIS 1949, NKRI 1950, dekrit presiden 1959</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 444 - Perubahan Iklim dan Bencana Lingkungan -->
+    <div>
+        <h3>444. Perubahan Iklim dan Bencana Lingkungan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 445 - Perubahan Iklim dan Keadilan Iklim - Tanggung jawab negara, NDC -->
+    <div>
+        <h3>445. Perubahan Iklim dan Keadilan Iklim - Tanggung jawab negara, NDC</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 446 - Perubahan Iklim dan Lingkungan Hidup Global -->
+    <div>
+        <h3>446. Perubahan Iklim dan Lingkungan Hidup Global</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 447 - Perubahan Konstitusi dan Masa Depan - Wacana amandemen terbatas, amendemen kelima -->
+    <div>
+        <h3>447. Perubahan Konstitusi dan Masa Depan - Wacana amandemen terbatas, amendemen kelima</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 448 - Perubahan Sosial Budaya -->
+    <div>
+        <h3>448. Perubahan Sosial Budaya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 449 - Perumusan dan Penetapan Pancasila -->
+    <div>
+        <h3>449. Perumusan dan Penetapan Pancasila</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 450 - Perumusan Pancasila dan UUD 1945 -->
+    <div>
+        <h3>450. Perumusan Pancasila dan UUD 1945</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 451 - Peta Politik Indonesia -->
+    <div>
+        <h3>451. Peta Politik Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 452 - Piagam Jakarta 22 Juni 1945 - Panitia Sembilan -->
+    <div>
+        <h3>452. Piagam Jakarta 22 Juni 1945 - Panitia Sembilan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 453 - Pilkada Langsung -->
+    <div>
+        <h3>453. Pilkada Langsung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 454 - Politik dan Pembangunan -->
+    <div>
+        <h3>454. Politik dan Pembangunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 455 - Politik Identitas dan Polarisasi - Definisi, penyebab, dampak -->
+    <div>
+        <h3>455. Politik Identitas dan Polarisasi - Definisi, penyebab, dampak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 456 - Politik Identitas di Indonesia -->
+    <div>
+        <h3>456. Politik Identitas di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 457 - Politik Luar Negeri - Pengertian dan tujuan -->
+    <div>
+        <h3>457. Politik Luar Negeri - Pengertian dan tujuan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 458 - Politik Luar Negeri Indonesia - Bebas aktif -->
+    <div>
+        <h3>458. Politik Luar Negeri Indonesia - Bebas aktif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 459 - Politik Luar Negeri Indonesia Bebas Aktif - Landasan idiil, konstitusional, operasional -->
+    <div>
+        <h3>459. Politik Luar Negeri Indonesia Bebas Aktif - Landasan idiil, konstitusional, operasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 460 - Politik Uang (Money Politics) dan Jual Beli Suara - Modus, penyebab, sanksi -->
+    <div>
+        <h3>460. Politik Uang (Money Politics) dan Jual Beli Suara - Modus, penyebab, sanksi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 461 - Politisi dan Wakil Rakyat -->
+    <div>
+        <h3>461. Politisi dan Wakil Rakyat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 462 - Polri dan Reformasi -->
+    <div>
+        <h3>462. Polri dan Reformasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 463 - Potensi Konflik di Wilayah Perbatasan - Ambalat, Natuna, Kalimantan, Timor Leste -->
+    <div>
+        <h3>463. Potensi Konflik di Wilayah Perbatasan - Ambalat, Natuna, Kalimantan, Timor Leste</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 464 - Pramuka dan Organisasi Kepemudaan -->
+    <div>
+        <h3>464. Pramuka dan Organisasi Kepemudaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 465 - Presiden dan Wakil Presiden -->
+    <div>
+        <h3>465. Presiden dan Wakil Presiden</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 466 - Prinsip Bebas Aktif - Makna dan implementasi -->
+    <div>
+        <h3>466. Prinsip Bebas Aktif - Makna dan implementasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 467 - Prinsip-prinsip Demokrasi -->
+    <div>
+        <h3>467. Prinsip-prinsip Demokrasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 468 - Prinsip-prinsip Good Governance -->
+    <div>
+        <h3>468. Prinsip-prinsip Good Governance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 469 - Proklamasi Kemerdekaan 17 Agustus 1945 - Peristiwa Rengasdengklok, penyusunan teks -->
+    <div>
+        <h3>469. Proklamasi Kemerdekaan 17 Agustus 1945 - Peristiwa Rengasdengklok, penyusunan teks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 470 - Proses Perumusan Pancasila 1 Juni 1945 -->
+    <div>
+        <h3>470. Proses Perumusan Pancasila 1 Juni 1945</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 471 - Proyek Penguatan Profil Pelajar Pancasila (P5) -->
+    <div>
+        <h3>471. Proyek Penguatan Profil Pelajar Pancasila (P5)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 472 - Pulau Terluar dan Wilayah Perbatasan - Kondisi, pengelolaan, diplomasi -->
+    <div>
+        <h3>472. Pulau Terluar dan Wilayah Perbatasan - Kondisi, pengelolaan, diplomasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 473 - Radikalisme dan Ekstremisme Kekerasan - Akar ideologi, proses rekrutmen, strategi pencegahan (CPVE) -->
+    <div>
+        <h3>473. Radikalisme dan Ekstremisme Kekerasan - Akar ideologi, proses rekrutmen, strategi pencegahan (CPVE)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 474 - Radikalisme dan Terrorisme -->
+    <div>
+        <h3>474. Radikalisme dan Terrorisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 475 - Reaktualisasi Pancasila - Tantangan kontemporer, aktualisasi nilai Pancasila di era digital -->
+    <div>
+        <h3>475. Reaktualisasi Pancasila - Tantangan kontemporer, aktualisasi nilai Pancasila di era digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 476 - Reforma Agraria - Konsep landreform, redistribusi tanah -->
+    <div>
+        <h3>476. Reforma Agraria - Konsep landreform, redistribusi tanah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 477 - Reformasi Birokrasi -->
+    <div>
+        <h3>477. Reformasi Birokrasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 478 - Reformasi Hukum di Indonesia -->
+    <div>
+        <h3>478. Reformasi Hukum di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 479 - Reformasi Politik di Indonesia -->
+    <div>
+        <h3>479. Reformasi Politik di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 480 - Refleksi Sejarah Perjuangan Bangsa - Makna kemerdekaan, peran generasi muda -->
+    <div>
+        <h3>480. Refleksi Sejarah Perjuangan Bangsa - Makna kemerdekaan, peran generasi muda</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 481 - Relawan dan Aktivisme Sosial - Kerelawanan, filantropi -->
+    <div>
+        <h3>481. Relawan dan Aktivisme Sosial - Kerelawanan, filantropi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 482 - Restorative Justice -->
+    <div>
+        <h3>482. Restorative Justice</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 483 - Revitalisasi Nilai-nilai Pancasila -->
+    <div>
+        <h3>483. Revitalisasi Nilai-nilai Pancasila</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 484 - Revolusi Industri 4.0 dan Society 5.0 -->
+    <div>
+        <h3>484. Revolusi Industri 4.0 dan Society 5.0</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 485 - Rule of Law dan Supremasi Hukum - Pengertian negara hukum, ciri-ciri negara hukum, supremasi hukum -->
+    <div>
+        <h3>485. Rule of Law dan Supremasi Hukum - Pengertian negara hukum, ciri-ciri negara hukum, supremasi hukum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 486 - Sejarah Bhinneka Tunggal Ika - Sumpah Palapa, Kitab Sutasoma -->
+    <div>
+        <h3>486. Sejarah Bhinneka Tunggal Ika - Sumpah Palapa, Kitab Sutasoma</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 487 - Sejarah Konstitusi Indonesia - UUD 1945, Konstitusi RIS 1949, UUDS 1950, Dekrit Presiden 1959 -->
+    <div>
+        <h3>487. Sejarah Konstitusi Indonesia - UUD 1945, Konstitusi RIS 1949, UUDS 1950, Dekrit Presiden 1959</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 488 - Sejarah Pemberantasan Korupsi di Indonesia - Orde Lama, Orde Baru, Reformasi -->
+    <div>
+        <h3>488. Sejarah Pemberantasan Korupsi di Indonesia - Orde Lama, Orde Baru, Reformasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 489 - Sejarah Perkembangan Demokrasi di Indonesia -->
+    <div>
+        <h3>489. Sejarah Perkembangan Demokrasi di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 490 - Sejarah Perkembangan Sosiologi - Tokoh klasik, perkembangan ilmu -->
+    <div>
+        <h3>490. Sejarah Perkembangan Sosiologi - Tokoh klasik, perkembangan ilmu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 491 - Sejarah Perumusan Pancasila - Sidang BPUPKI, PPKI, perdebatan, pidato Soekarno 1 Juni 1945 -->
+    <div>
+        <h3>491. Sejarah Perumusan Pancasila - Sidang BPUPKI, PPKI, perdebatan, pidato Soekarno 1 Juni 1945</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 492 - Sejarah Politik Indonesia - Pra-kemerdekaan hingga reformasi -->
+    <div>
+        <h3>492. Sejarah Politik Indonesia - Pra-kemerdekaan hingga reformasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 493 - Sejarah Politik Luar Negeri Indonesia - Era Soekarno (konfrontasi), Soeharto, Reformasi (demokrasi) -->
+    <div>
+        <h3>493. Sejarah Politik Luar Negeri Indonesia - Era Soekarno (konfrontasi), Soeharto, Reformasi (demokrasi)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 494 - Sejarah Wawasan Nusantara - Deklarasi Djuanda 1957, perjuangan di PBB, UNCLOS 1982 -->
+    <div>
+        <h3>494. Sejarah Wawasan Nusantara - Deklarasi Djuanda 1957, perjuangan di PBB, UNCLOS 1982</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 495 - Semangat Kebangsaan dan Nasionalisme -->
+    <div>
+        <h3>495. Semangat Kebangsaan dan Nasionalisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 496 - Sidang BPUPKI dan Perumusan Dasar Negara -->
+    <div>
+        <h3>496. Sidang BPUPKI dan Perumusan Dasar Negara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 497 - Sila Kelima Pancasila: Keadilan Sosial bagi Seluruh Rakyat Indonesia - Makna, nilai, implementasi dalam keadilan ekonomi, kesejahteraan sosial -->
+    <div>
+        <h3>497. Sila Kelima Pancasila: Keadilan Sosial bagi Seluruh Rakyat Indonesia - Makna, nilai, implementasi dalam keadilan ekonomi, kesejahteraan sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 498 - Sila Keempat Pancasila: Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan - Makna, nilai, implementasi dalam demokrasi, musyawarah, mufakat -->
+    <div>
+        <h3>498. Sila Keempat Pancasila: Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan - Makna, nilai, implementasi dalam demokrasi, musyawarah, mufakat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 499 - Sila Kedua Pancasila: Kemanusiaan yang Adil dan Beradab - Makna, nilai, implementasi dalam HAM, persamaan derajat -->
+    <div>
+        <h3>499. Sila Kedua Pancasila: Kemanusiaan yang Adil dan Beradab - Makna, nilai, implementasi dalam HAM, persamaan derajat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 500 - Sila Ketiga Pancasila: Persatuan Indonesia - Makna, nilai, implementasi dalam nasionalisme, cinta tanah air, Bhinneka Tunggal Ika -->
+    <div>
+        <h3>500. Sila Ketiga Pancasila: Persatuan Indonesia - Makna, nilai, implementasi dalam nasionalisme, cinta tanah air, Bhinneka Tunggal Ika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 501 - Sila Pertama Pancasila: Ketuhanan Yang Maha Esa - Makna, nilai, implementasi dalam kehidupan beragama dan toleransi -->
+    <div>
+        <h3>501. Sila Pertama Pancasila: Ketuhanan Yang Maha Esa - Makna, nilai, implementasi dalam kehidupan beragama dan toleransi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 502 - Simbol-simbol Negara - Bendera Merah Putih, Bahasa Indonesia, Lambang Negara Garuda Pancasila, Lagu Kebangsaan Indonesia Raya -->
+    <div>
+        <h3>502. Simbol-simbol Negara - Bendera Merah Putih, Bahasa Indonesia, Lambang Negara Garuda Pancasila, Lagu Kebangsaan Indonesia Raya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 503 - Sinkronisasi dan Harmonisasi Peraturan -->
+    <div>
+        <h3>503. Sinkronisasi dan Harmonisasi Peraturan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 504 - Sistem Ekonomi Pancasila -->
+    <div>
+        <h3>504. Sistem Ekonomi Pancasila</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 505 - Sistem Hukum dan Peradilan di Indonesia -->
+    <div>
+        <h3>505. Sistem Hukum dan Peradilan di Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 506 - Sistem Hukum Nasional Indonesia -->
+    <div>
+        <h3>506. Sistem Hukum Nasional Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 507 - Sistem Informasi dan Administrasi Kependudukan -->
+    <div>
+        <h3>507. Sistem Informasi dan Administrasi Kependudukan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 508 - Sistem Kepartaian Indonesia - Multi partai -->
+    <div>
+        <h3>508. Sistem Kepartaian Indonesia - Multi partai</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 509 - Sistem Ketatanegaraan Indonesia -->
+    <div>
+        <h3>509. Sistem Ketatanegaraan Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 510 - Sistem Klasifikasi Lembaga Negara -->
+    <div>
+        <h3>510. Sistem Klasifikasi Lembaga Negara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 511 - Sistem Pemerintahan - Presidensial, parlementer, campuran -->
+    <div>
+        <h3>511. Sistem Pemerintahan - Presidensial, parlementer, campuran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 512 - Sistem Pemerintahan Daerah -->
+    <div>
+        <h3>512. Sistem Pemerintahan Daerah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 513 - Sistem Pemerintahan Presidensial di Indonesia - Ciri, kelebihan, kelemahan -->
+    <div>
+        <h3>513. Sistem Pemerintahan Presidensial di Indonesia - Ciri, kelebihan, kelemahan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 514 - Sistem Pemilihan Umum Indonesia - Proporsional (terbuka), distrik -->
+    <div>
+        <h3>514. Sistem Pemilihan Umum Indonesia - Proporsional (terbuka), distrik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 515 - Sistem Pendidikan Nasional -->
+    <div>
+        <h3>515. Sistem Pendidikan Nasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 516 - Sistem Peradilan di Indonesia - Peradilan umum, agama, militer, TUN -->
+    <div>
+        <h3>516. Sistem Peradilan di Indonesia - Peradilan umum, agama, militer, TUN</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 517 - Sistem Perekonomian Indonesia - Campuran dengan pengendalian negara -->
+    <div>
+        <h3>517. Sistem Perekonomian Indonesia - Campuran dengan pengendalian negara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 518 - Sistem Pertahanan dan Keamanan Rakyat Semesta (Sishankamrata) - Komponen utama, cadangan, pendukung -->
+    <div>
+        <h3>518. Sistem Pertahanan dan Keamanan Rakyat Semesta (Sishankamrata) - Komponen utama, cadangan, pendukung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 519 - Sistem Politik - Karakteristik, elemen, fungsi -->
+    <div>
+        <h3>519. Sistem Politik - Karakteristik, elemen, fungsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 520 - Sistem Politik Era Orde Baru -->
+    <div>
+        <h3>520. Sistem Politik Era Orde Baru</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 521 - Sistem Politik Era Orde Lama -->
+    <div>
+        <h3>521. Sistem Politik Era Orde Lama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 522 - Sistem Politik Era Reformasi -->
+    <div>
+        <h3>522. Sistem Politik Era Reformasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 523 - Sistem Politik Indonesia - Karakteristik dan perkembangan -->
+    <div>
+        <h3>523. Sistem Politik Indonesia - Karakteristik dan perkembangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 524 - Sosialisasi Politik -->
+    <div>
+        <h3>524. Sosialisasi Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 525 - Sosiologi Politik -->
+    <div>
+        <h3>525. Sosiologi Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 526 - Sosiologi sebagai Ilmu tentang Masyarakat -->
+    <div>
+        <h3>526. Sosiologi sebagai Ilmu tentang Masyarakat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 527 - Staatsangehörigkeit dan Citizenship -->
+    <div>
+        <h3>527. Staatsangehörigkeit dan Citizenship</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 528 - Stateless (Tanpa Kewarganegaraan) -->
+    <div>
+        <h3>528. Stateless (Tanpa Kewarganegaraan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 529 - Status Kewarganegaraan - Tunggal, ganda, tanpa kewarganegaraan -->
+    <div>
+        <h3>529. Status Kewarganegaraan - Tunggal, ganda, tanpa kewarganegaraan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 530 - Strategi Penguatan Ketahanan Nasional -->
+    <div>
+        <h3>530. Strategi Penguatan Ketahanan Nasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 531 - Suku Bangsa di Indonesia - Keragaman dan persebaran -->
+    <div>
+        <h3>531. Suku Bangsa di Indonesia - Keragaman dan persebaran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 532 - Sumpah Pemuda 1928 - Latar belakang, kongres pemuda, ikrar, makna -->
+    <div>
+        <h3>532. Sumpah Pemuda 1928 - Latar belakang, kongres pemuda, ikrar, makna</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 533 - Sumber Daya Alam untuk Kemakmuran Rakyat -->
+    <div>
+        <h3>533. Sumber Daya Alam untuk Kemakmuran Rakyat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 534 - Sumber-sumber Hukum di Indonesia - Formal dan material; undang-undang, kebiasaan, yurisprudensi -->
+    <div>
+        <h3>534. Sumber-sumber Hukum di Indonesia - Formal dan material; undang-undang, kebiasaan, yurisprudensi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 535 - Supremasi Hukum dan Keadilan -->
+    <div>
+        <h3>535. Supremasi Hukum dan Keadilan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 536 - Tantangan Bhinneka Tunggal Ika di Era Modern -->
+    <div>
+        <h3>536. Tantangan Bhinneka Tunggal Ika di Era Modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 537 - Tantangan Diplomasi Kontemporer - Warga negara terancam, sengketa perbatasan -->
+    <div>
+        <h3>537. Tantangan Diplomasi Kontemporer - Warga negara terancam, sengketa perbatasan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 538 - Tantangan Implementasi Pancasila Era Globalisasi -->
+    <div>
+        <h3>538. Tantangan Implementasi Pancasila Era Globalisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 539 - Tantangan Masyarakat Multikultural di Era Digital -->
+    <div>
+        <h3>539. Tantangan Masyarakat Multikultural di Era Digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 540 - Tantangan Wawasan Nusantara -->
+    <div>
+        <h3>540. Tantangan Wawasan Nusantara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 541 - Tap MPR tentang Pancasila - Ketetapan MPR No. I/MPR/2003, kedudukan Pancasila sebagai sumber hukum -->
+    <div>
+        <h3>541. Tap MPR tentang Pancasila - Ketetapan MPR No. I/MPR/2003, kedudukan Pancasila sebagai sumber hukum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 542 - Tata Cara Penggunaan Simbol Negara - UU No. 24 Tahun 2009, etika terhadap bendera, lagu kebangsaan, lambang negara -->
+    <div>
+        <h3>542. Tata Cara Penggunaan Simbol Negara - UU No. 24 Tahun 2009, etika terhadap bendera, lagu kebangsaan, lambang negara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 543 - Tata Kelola Pemerintahan yang Baik (Good Governance) -->
+    <div>
+        <h3>543. Tata Kelola Pemerintahan yang Baik (Good Governance)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 544 - Tata Urutan Peraturan Perundang-undangan - UU No. 12/2011, Perda -->
+    <div>
+        <h3>544. Tata Urutan Peraturan Perundang-undangan - UU No. 12/2011, Perda</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 545 - Teknologi dan Transformasi Hubungan Internasional -->
+    <div>
+        <h3>545. Teknologi dan Transformasi Hubungan Internasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 546 - Tentara Nasional Indonesia (TNI) - Sejarah, organisasi, peran, tugas, reformasi -->
+    <div>
+        <h3>546. Tentara Nasional Indonesia (TNI) - Sejarah, organisasi, peran, tugas, reformasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 547 - Teori Kekuasaan dan Politik -->
+    <div>
+        <h3>547. Teori Kekuasaan dan Politik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 548 - Teori Negara dan Konstitusi -->
+    <div>
+        <h3>548. Teori Negara dan Konstitusi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 549 - Teori-teori Hubungan Internasional - Realisme, liberalisme, konstruktivisme -->
+    <div>
+        <h3>549. Teori-teori Hubungan Internasional - Realisme, liberalisme, konstruktivisme</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 550 - Terrorisme Internasional -->
+    <div>
+        <h3>550. Terrorisme Internasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 551 - Tindak Pidana Korupsi dan Proses Peradilan - Penyidikan, penuntutan, pengadilan tipikor -->
+    <div>
+        <h3>551. Tindak Pidana Korupsi dan Proses Peradilan - Penyidikan, penuntutan, pengadilan tipikor</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 552 - TNI dan Reformasi -->
+    <div>
+        <h3>552. TNI dan Reformasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 553 - Toleransi dan Sikap Inklusif -->
+    <div>
+        <h3>553. Toleransi dan Sikap Inklusif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 554 - Transisi Kepemimpinan dan Suksesi Politik - Proses, stabilitas -->
+    <div>
+        <h3>554. Transisi Kepemimpinan dan Suksesi Politik - Proses, stabilitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 555 - Transisi Orde Baru - Supersemar, dualisme kepemimpinan, stabilitas -->
+    <div>
+        <h3>555. Transisi Orde Baru - Supersemar, dualisme kepemimpinan, stabilitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 556 - Trigatra - Aspek alamiah (geografi, demografi, SDA) -->
+    <div>
+        <h3>556. Trigatra - Aspek alamiah (geografi, demografi, SDA)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 557 - Tugas dan Wewenang DPD -->
+    <div>
+        <h3>557. Tugas dan Wewenang DPD</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 558 - Tugas dan Wewenang DPR -->
+    <div>
+        <h3>558. Tugas dan Wewenang DPR</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 559 - Tugas dan Wewenang Mahkamah Agung -->
+    <div>
+        <h3>559. Tugas dan Wewenang Mahkamah Agung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 560 - Tugas dan Wewenang Mahkamah Konstitusi -->
+    <div>
+        <h3>560. Tugas dan Wewenang Mahkamah Konstitusi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 561 - Tugas dan Wewenang MPR -->
+    <div>
+        <h3>561. Tugas dan Wewenang MPR</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 562 - Tugas dan Wewenang Presiden -->
+    <div>
+        <h3>562. Tugas dan Wewenang Presiden</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 563 - Tujuan Pembangunan Berkelanjutan (SDGs) - 17 tujuan, pencapaian Indonesia -->
+    <div>
+        <h3>563. Tujuan Pembangunan Berkelanjutan (SDGs) - 17 tujuan, pencapaian Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 564 - Tujuan Wawasan Nusantara -->
+    <div>
+        <h3>564. Tujuan Wawasan Nusantara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 565 - Uji Publik dan Partisipasi -->
+    <div>
+        <h3>565. Uji Publik dan Partisipasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 566 - Undang-Undang Dasar 1945 (UUD 1945) -->
+    <div>
+        <h3>566. Undang-Undang Dasar 1945 (UUD 1945)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 567 - Undang-Undang dan Peraturan Pelaksana -->
+    <div>
+        <h3>567. Undang-Undang dan Peraturan Pelaksana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 568 - Unsur Dasar Wawasan Nusantara - Wadah (wilayah), isi (aspirasi), tata laku (hukum, aturan) -->
+    <div>
+        <h3>568. Unsur Dasar Wawasan Nusantara - Wadah (wilayah), isi (aspirasi), tata laku (hukum, aturan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 569 - Unsur-unsur Negara - Wilayah, rakyat, pemerintah, pengakuan -->
+    <div>
+        <h3>569. Unsur-unsur Negara - Wilayah, rakyat, pemerintah, pengakuan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 570 - Urbanisasi dan Permasalahan Perkotaan -->
+    <div>
+        <h3>570. Urbanisasi dan Permasalahan Perkotaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 571 - Urusan Pemerintahan - Wajib, pilihan -->
+    <div>
+        <h3>571. Urusan Pemerintahan - Wajib, pilihan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 572 - Usaha Mikro, Kecil, dan Menengah (UMKM) -->
+    <div>
+        <h3>572. Usaha Mikro, Kecil, dan Menengah (UMKM)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 573 - UUD 1945 dan Demokrasi Indonesia -->
+    <div>
+        <h3>573. UUD 1945 dan Demokrasi Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 574 - UUD 1945 dan Good Governance -->
+    <div>
+        <h3>574. UUD 1945 dan Good Governance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 575 - UUD 1945 dan Pembangunan Nasional -->
+    <div>
+        <h3>575. UUD 1945 dan Pembangunan Nasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 576 - UUD 1945 dan Rule of Law -->
+    <div>
+        <h3>576. UUD 1945 dan Rule of Law</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 577 - UUD 1945 dalam Kehidupan Bernegara -->
+    <div>
+        <h3>577. UUD 1945 dalam Kehidupan Bernegara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 578 - UUD 1945 dalam Sistem Ketatanegaraan -->
+    <div>
+        <h3>578. UUD 1945 dalam Sistem Ketatanegaraan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 579 - Visi Indonesia Emas 2045 -->
+    <div>
+        <h3>579. Visi Indonesia Emas 2045</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 580 - Voluntarisme dan Gerakan Sosial -->
+    <div>
+        <h3>580. Voluntarisme dan Gerakan Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 581 - Wacana Amandemen Kelima UUD 1945 -->
+    <div>
+        <h3>581. Wacana Amandemen Kelima UUD 1945</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 582 - Warga Negara dan Kewarganegaraan - Asas kewarganegaraan (ius sanguinis, ius soli), status kewarganegaraan, naturalisasi -->
+    <div>
+        <h3>582. Warga Negara dan Kewarganegaraan - Asas kewarganegaraan (ius sanguinis, ius soli), status kewarganegaraan, naturalisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 583 - Wawasan Nusantara dan Globalisasi -->
+    <div>
+        <h3>583. Wawasan Nusantara dan Globalisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 584 - Wawasan Nusantara dan Kebudayaan -->
+    <div>
+        <h3>584. Wawasan Nusantara dan Kebudayaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 585 - Wawasan Nusantara dan Lingkungan Hidup -->
+    <div>
+        <h3>585. Wawasan Nusantara dan Lingkungan Hidup</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 586 - Wawasan Nusantara dan NKRI -->
+    <div>
+        <h3>586. Wawasan Nusantara dan NKRI</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 587 - Wawasan Nusantara dan Pembangunan Nasional -->
+    <div>
+        <h3>587. Wawasan Nusantara dan Pembangunan Nasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 588 - Wawasan Nusantara dan Pendidikan -->
+    <div>
+        <h3>588. Wawasan Nusantara dan Pendidikan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 589 - Wawasan Nusantara di Era Digital - Ruang siber, diplomasi digital -->
+    <div>
+        <h3>589. Wawasan Nusantara di Era Digital - Ruang siber, diplomasi digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 590 - Wawasan Nusantara sebagai Geopolitik Indonesia - Definisi, hakikat, asas -->
+    <div>
+        <h3>590. Wawasan Nusantara sebagai Geopolitik Indonesia - Definisi, hakikat, asas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 591 - Whistleblower dan Justice Collaborator - Perlindungan hukum, peran -->
+    <div>
+        <h3>591. Whistleblower dan Justice Collaborator - Perlindungan hukum, peran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 592 - Wilayah Negara Kesatuan Republik Indonesia - Batas teritorial, landas kontinen, ZEE, yurisdiksi -->
+    <div>
+        <h3>592. Wilayah Negara Kesatuan Republik Indonesia - Batas teritorial, landas kontinen, ZEE, yurisdiksi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 593 - Yurisdiksi dan Kewenangan Hukum -->
+    <div>
+        <h3>593. Yurisdiksi dan Kewenangan Hukum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <!-- 594 - Zakat, Infak, Sedekah, Wakaf (ZISWAF) untuk Kesejahteraan Sosial -->
+    <div>
+        <h3>594. Zakat, Infak, Sedekah, Wakaf (ZISWAF) untuk Kesejahteraan Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+
+    <script>
+        // ==================== PPKn ====================
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('search');
+    const topicCards = document.querySelectorAll('div');
+    const searchForm = document.querySelector('form');
+    
+    if (searchForm) {
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            performSearch();
+        });
+    }
+    
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            performSearch();
+        });
+    }
+    
+    function performSearch() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        
+        topicCards.forEach(card => {
+            const h3 = card.querySelector('h3');
+            if (!h3) return;
+            
+            const topicText = h3.textContent.toLowerCase();
+            const link = card.querySelector('a');
+            const button = card.querySelector('button');
+            
+            // Cek apakah link tersedia
+            const hasLink = link && link.getAttribute('href') && link.getAttribute('href') !== '';
+            
+            // Terapkan efek gelap jika tidak ada link
+            if (!hasLink) {
+                card.style.opacity = '0.4';
+                card.style.filter = 'grayscale(80%) brightness(0.6) sepia(30%)';
+                card.style.pointerEvents = 'none';
+                if (button) {
+                    button.style.opacity = '0.2';
+                    button.style.cursor = 'not-allowed';
+                    button.style.borderColor = '#ff6b6b';
+                    button.style.color = '#ff6b6b';
+                }
+            } else {
+                card.style.opacity = '1';
+                card.style.filter = 'none';
+                card.style.pointerEvents = 'auto';
+                if (button) {
+                    button.style.opacity = '1';
+                    button.style.cursor = 'pointer';
+                    button.style.borderColor = 'var(--accent-red)';
+                }
+            }
+            
+            // Filter dengan pencarian untuk kewarganegaraan
+            if (searchTerm === '') {
+                card.style.display = 'flex';
+                card.style.animation = 'patriotFade 0.6s ease';
+            } else {
+                // Hitung skor patriotik
+                let civicScore = 0;
+                
+                // Exact match
+                if (topicText.includes(searchTerm)) {
+                    civicScore += 100;
+                }
+                
+                // Pancasila terms
+                const pancasilaTerms = ['pancasila', 'sila', 'ketuhanan', 'kemanusiaan', 'persatuan', 'kerakyatan', 'keadilan'];
+                pancasilaTerms.forEach(term => {
+                    if (searchTerm.includes(term) && topicText.includes(term)) {
+                        civicScore += 45;
+                    }
+                });
+                
+                // Konstitusi dan hukum
+                const legalTerms = ['konstitusi', 'uud', 'hukum', 'warga', 'negara', 'hak', 'kewajiban', 'demokrasi'];
+                legalTerms.forEach(term => {
+                    if (searchTerm.includes(term) && topicText.includes(term)) {
+                        civicScore += 35;
+                    }
+                });
+                
+                // Tampilkan jika cukup patriotik
+                if (civicScore > 25) {
+                    card.style.display = 'flex';
+                    card.style.animation = 'patriotGlow 1s ease';
+                    
+                    highlightText(card, searchTerm);
+                    
+                    setTimeout(() => {
+                        card.style.animation = '';
+                    }, 1000);
+                } else {
+                    card.style.display = 'none';
+                }
+            }
+        });
+    }
+    
+    function highlightText(card, term) {
+        const h3 = card.querySelector('h3');
+        if (!h3) return;
+        
+        const originalText = h3.textContent;
+        const regex = new RegExp(`(${term})`, 'gi');
+        const highlightedText = originalText.replace(regex, '<span style="background: linear-gradient(135deg, #ff3b3b, #c62828); color: white; font-weight: bold; padding: 2px 6px; border-radius: 6px; text-shadow: 0 0 10px rgba(255,59,59,0.8); box-shadow: 0 0 20px #ff3b3b;">$1</span>');
+        
+        h3.innerHTML = highlightedText;
+        
+        setTimeout(() => {
+            h3.innerHTML = originalText;
+        }, 3000);
+    }
+    
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes patriotFade {
+            from { 
+                opacity: 0; 
+                transform: rotateX(-10deg) translateY(25px);
+                filter: blur(6px);
+            }
+            to { 
+                opacity: 1; 
+                transform: rotateX(0) translateY(0);
+                filter: blur(0);
+            }
+        }
+        
+        @keyframes patriotGlow {
+            0% { border-color: #ff3b3b; }
+            25% { border-color: #ff6b6b; box-shadow: 0 0 30px 10px #ff3b3b, 0 0 60px 20px #ffffff33; }
+            50% { border-color: #ffffff; box-shadow: 0 0 50px 20px #ff6b6b, 0 0 90px 30px #ffffff; }
+            75% { border-color: #ff6b6b; }
+            100% { border-color: #ff3b3b; }
+        }
+        
+        div {
+            transition: all 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+            will-change: transform, opacity, filter;
+        }
+    `;
+    document.head.appendChild(style);
+    
+    // Inisialisasi
+    topicCards.forEach(card => {
+        const link = card.querySelector('a');
+        const button = card.querySelector('button');
+        
+        if (!link || !link.getAttribute('href') || link.getAttribute('href') === '') {
+            card.style.opacity = '0.4';
+            card.style.filter = 'grayscale(80%) brightness(0.6) sepia(30%)';
+            card.style.pointerEvents = 'none';
+            if (button) {
+                button.style.opacity = '0.2';
+                button.style.cursor = 'not-allowed';
+            }
+        }
+    });
+});
+    </script>
+</body>
+</html>

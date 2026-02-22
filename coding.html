@@ -1,0 +1,3021 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Topik - Coding dan Programmer</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-black: #0a0a0a;      /* Hitam pekat */
+    --secondary-black: #1a1a1a;     /* Hitam sedikit lebih terang */
+    --accent-purple: #9d4edd;       /* Ungu neon utama */
+    --accent-purple-dark: #7b2cbf;  /* Ungu lebih gelap */
+    --accent-purple-light: #c77dff; /* Ungu lebih terang */
+    --accent-glow: rgba(157, 78, 221, 0.8); /* Ungu glow */
+    --text-light: #ffffff;          /* Putih untuk teks */
+    --text-dim: #e0e0e0;            /* Abu-abu terang */
+    --card-bg: rgba(10, 10, 10, 0.9); /* Hitam transparan */
+    --card-border: rgba(157, 78, 221, 0.4); /* Ungu transparan */
+}
+
+body {
+    font-family: 'Segoe UI', 'Fira Code', 'Cascadia Code', monospace, sans-serif;
+    background: linear-gradient(135deg, var(--primary-black) 0%, var(--secondary-black) 100%);
+    color: var(--text-light);
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Efek Aura Ungu Neon pada Background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(157, 78, 221, 0.2) 0%, transparent 35%),
+        radial-gradient(circle at 80% 70%, rgba(123, 44, 191, 0.18) 0%, transparent 40%),
+        radial-gradient(circle at 40% 60%, rgba(199, 125, 255, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 70% 20%, rgba(157, 78, 221, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 90% 40%, rgba(123, 44, 191, 0.1) 0%, transparent 55%);
+    pointer-events: none;
+    z-index: 0;
+    animation: auraPulsePurple 6s infinite alternate ease-in-out;
+}
+
+/* Animasi untuk efek aura ungu yang berdenyut */
+@keyframes auraPulsePurple {
+    0% {
+        opacity: 0.4;
+        filter: blur(2px);
+        background-size: 100% 100%;
+    }
+    50% {
+        opacity: 0.7;
+        filter: blur(5px);
+        background-size: 120% 120%;
+    }
+    100% {
+        opacity: 1;
+        filter: blur(8px);
+        background-size: 150% 150%;
+        background-position: 5% 5%;
+    }
+}
+
+/* Efek grid matrix halus untuk nuansa coding */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(157, 78, 221, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(157, 78, 221, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Efek partikel kode (seperti karakter) */
+@keyframes codeRain {
+    0% {
+        transform: translateY(-100%) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.5;
+    }
+    90% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ===== TYPOGRAPHY DENGAN GLOW UNGU ===== */
+h2, h3, label {
+    color: var(--text-light);
+    font-weight: bold;
+    text-shadow: 0 0 5px var(--accent-purple), 0 0 10px var(--accent-purple-dark);
+    animation: textGlowPurple 3s infinite alternate;
+    font-family: 'Segoe UI', 'Fira Code', monospace;
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--accent-purple);
+    display: inline-block;
+    padding-bottom: 5px;
+    letter-spacing: 2px;
+    box-shadow: 0 5px 15px -5px rgba(157, 78, 221, 0.3);
+}
+
+h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    flex: 1;
+    margin-right: 15px;
+    color: var(--text-dim);
+    text-shadow: 0 0 3px rgba(157, 78, 221, 0.5);
+    transition: all 0.3s ease;
+    line-height: 1.5;
+}
+
+div:hover h3 {
+    color: var(--text-light);
+    text-shadow: 0 0 8px var(--accent-purple-light), 0 0 15px var(--accent-purple);
+}
+
+label {
+    font-size: 1.2rem;
+}
+
+@keyframes textGlowPurple {
+    0% {
+        text-shadow: 0 0 5px var(--accent-purple), 0 0 10px rgba(157, 78, 221, 0.5);
+    }
+    50% {
+        text-shadow: 0 0 10px var(--accent-purple-light), 0 0 20px var(--accent-purple), 0 0 30px rgba(123, 44, 191, 0.7);
+    }
+    100% {
+        text-shadow: 0 0 15px var(--accent-purple-light), 0 0 30px var(--accent-purple), 0 0 45px rgba(199, 125, 255, 0.8);
+    }
+}
+
+/* ===== FORM PENCARIAN ===== */
+form {
+    background: rgba(15, 15, 15, 0.95);
+    backdrop-filter: blur(5px);
+    border: 2px solid var(--accent-purple);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 0 20px rgba(157, 78, 221, 0.3), 0 0 40px rgba(123, 44, 191, 0.2);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+form::before {
+    content: '</>';
+    position: absolute;
+    bottom: 5px;
+    right: 15px;
+    font-size: 3rem;
+    font-weight: bold;
+    color: rgba(157, 78, 221, 0.1);
+    font-family: 'Fira Code', monospace;
+    transform: rotate(-10deg);
+    pointer-events: none;
+}
+
+form:hover {
+    box-shadow: 0 0 30px rgba(157, 78, 221, 0.5), 0 0 60px rgba(123, 44, 191, 0.3);
+    border-color: var(--accent-purple-light);
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid var(--accent-purple-dark);
+    border-radius: 8px;
+    color: var(--text-light);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    margin: 10px 0 15px 0;
+    font-family: 'Fira Code', monospace;
+}
+
+input[type="text"]:focus {
+    border-color: var(--accent-purple-light);
+    box-shadow: 0 0 20px var(--accent-purple), 0 0 40px rgba(157, 78, 221, 0.5);
+    background: rgba(20, 20, 20, 0.9);
+}
+
+input[type="submit"] {
+    background: transparent;
+    color: white;
+    border: 2px solid var(--accent-purple);
+    padding: 10px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 0 15px rgba(157, 78, 221, 0.3);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    font-family: 'Fira Code', monospace;
+}
+
+input[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(157, 78, 221, 0.4), transparent);
+    transition: left 0.5s ease;
+    z-index: -1;
+}
+
+input[type="submit"]:hover {
+    background: rgba(157, 78, 221, 0.15);
+    box-shadow: 0 0 30px var(--accent-purple), 0 0 60px rgba(123, 44, 191, 0.5);
+    transform: scale(1.05);
+    border-color: var(--accent-purple-light);
+}
+
+input[type="submit"]:hover::before {
+    left: 100%;
+}
+
+/* ===== DAFTAR TOPIK (CARD STYLE) ===== */
+div {
+    background: var(--card-bg);
+    backdrop-filter: blur(3px);
+    border: 2px solid var(--card-border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.8), 0 0 15px rgba(157, 78, 221, 0.2);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Efek kode di dalam card */
+div::before {
+    content: '{ }';
+    position: absolute;
+    bottom: 5px;
+    right: 10px;
+    font-size: 2rem;
+    font-weight: bold;
+    color: rgba(157, 78, 221, 0.1);
+    font-family: 'Fira Code', monospace;
+    transform: rotate(5deg);
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+div:hover::before {
+    color: rgba(157, 78, 221, 0.2);
+    transform: rotate(0deg) scale(1.1);
+}
+
+div:hover {
+    transform: translateY(-5px) scale(1.01);
+    border-color: var(--accent-purple);
+    box-shadow: 0 20px 30px -5px black, 0 0 30px var(--accent-purple), 0 0 60px rgba(123, 44, 191, 0.4);
+}
+
+/* Efek garis ungu berjalan saat hover */
+div::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 18px;
+    background: linear-gradient(90deg, 
+        transparent 0%,
+        transparent 20%,
+        var(--accent-purple) 45%,
+        var(--accent-purple-light) 50%,
+        var(--accent-purple) 55%,
+        transparent 80%,
+        transparent 100%
+    );
+    background-size: 200% 100%;
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.3s ease;
+}
+
+div:hover::after {
+    opacity: 0.5;
+    animation: purpleShimmer 2.5s linear infinite;
+}
+
+@keyframes purpleShimmer {
+    0% {
+        background-position: 100% 0%;
+    }
+    100% {
+        background-position: -100% 0%;
+    }
+}
+
+/* ===== BUTTON ===== */
+button {
+    background: transparent;
+    color: white;
+    border: 2px solid var(--accent-purple);
+    padding: 10px 24px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 0 15px rgba(157, 78, 221, 0.2);
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    font-family: 'Fira Code', monospace;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(157, 78, 221, 0.4), transparent);
+    transition: left 0.5s ease;
+    z-index: -1;
+}
+
+button:hover {
+    background: rgba(157, 78, 221, 0.15);
+    box-shadow: 0 0 30px var(--accent-purple), 0 0 60px rgba(123, 44, 191, 0.4);
+    transform: scale(1.08);
+    border-color: var(--accent-purple-light);
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+/* ===== SCROLL SMOOTH ===== */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===== CUSTOM SCROLLBAR UNGU ===== */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--primary-black);
+    border: 1px solid var(--accent-purple-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--accent-purple-dark), var(--accent-purple-light));
+    border-radius: 6px;
+    box-shadow: 0 0 10px var(--accent-purple);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, var(--accent-purple-light), var(--accent-purple));
+    box-shadow: 0 0 20px var(--accent-purple);
+}
+
+/* ===== ANIMASI TAMBAHAN UNTUK AURA ===== */
+@keyframes purplePulse {
+    0% {
+        opacity: 0.3;
+    }
+    50% {
+        opacity: 0.7;
+    }
+    100% {
+        opacity: 0.3;
+    }
+}
+
+/* Efek karakter kode berjatuhan (hiasan) */
+.code-particle {
+    position: fixed;
+    color: rgba(157, 78, 221, 0.2);
+    font-family: 'Fira Code', monospace;
+    font-size: 14px;
+    pointer-events: none;
+    z-index: 0;
+    animation: codeRain 15s linear infinite;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+/* Untuk layar kecil (handphone portrait) */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        display: block;
+        text-align: center;
+    }
+
+    div {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        padding: 15px;
+    }
+
+    h3 {
+        margin-right: 0;
+        margin-bottom: 15px;
+        font-size: 0.95rem;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+
+    input[type="submit"] {
+        width: 100%;
+    }
+    
+    div::before {
+        font-size: 1.5rem;
+    }
+}
+
+/* Untuk layar sedang (handphone landscape / tablet kecil) */
+@media (min-width: 601px) and (max-width: 1024px) {
+    div {
+        padding: 16px 18px;
+    }
+
+    h3 {
+        font-size: 0.95rem;
+        margin-right: 10px;
+    }
+
+    button {
+        padding: 8px 18px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Untuk layar sangat lebar (TV/Monitor besar), batasi lebar konten */
+@media (min-width: 1600px) {
+    body {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+}
+
+/* Untuk mode landscape di HP */
+@media (orientation: landscape) and (max-height: 500px) {
+    div {
+        padding: 8px 12px;
+        margin-bottom: 10px;
+    }
+
+    h3 {
+        font-size: 0.85rem;
+        margin-bottom: 5px;
+    }
+
+    button {
+        padding: 5px 12px;
+        font-size: 0.75rem;
+    }
+}
+
+/* Untuk perangkat dengan layar sentuh, optimasi hover */
+@media (hover: hover) {
+    div:hover h3 {
+        color: var(--text-light);
+        text-shadow: 0 0 8px var(--accent-purple-light), 0 0 15px var(--accent-purple);
+    }
+}
+
+/* Untuk perangkat dengan layar kecil dan resolusi tinggi */
+@media (-webkit-min-device-pixel-ratio: 2) and (max-width: 600px), 
+       (min-resolution: 192dpi) and (max-width: 600px) {
+    body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    
+    h3 {
+        font-weight: 400;
+    }
+}
+
+/* Untuk tampilan dark mode preferensi sistem */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary-black: #000000;
+        --secondary-black: #0a0a0a;
+    }
+}
+    </style>
+</head>
+<body>
+
+     <h2>Coding dan Programer</h2>
+     <form action="" method="GET">
+        <label for="search">Cari:</label><br><br>
+        <input type="text" id="search" name="q" placeholder="Masukkan kata kunci"><br>
+        <input type="submit" value="Search">
+    </form>
+
+    <div>
+        <h3>1. A/B Testing - Testing dua versi secara bersamaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>2. Abstract Class - Class yang tidak bisa diinstansiasi langsung, sebagai basis untuk class turunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>3. Abstraksi (Abstraction) - Menyembunyikan kompleksitas, menampilkan fitur esensial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>4. ACID - Atomicity, Consistency, Isolation, Durability</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>5. Acceptance Criteria - Kriteria penerimaan user story</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>6. Acceptance Testing - Testing oleh end user</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>7. Accessibility Testing - Testing aksesibilitas untuk difabel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>8. Access Modifier - Public, private, protected - tingkat akses ke anggota class</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>9. Activation Function - Fungsi dalam neural network</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>10. Aggregation - Hubungan "has-a" antara objek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>11. Agile - Pengembangan iteratif, kolaboratif, adaptif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>12. AI Engineer - Engineer untuk artificial intelligence</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>13. Alerting - Pemberitahuan saat ada masalah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>14. Algorithm - Langkah-langkah sistematis untuk menyelesaikan masalah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>15. Algoritma Pencarian (Searching) - Linear search, binary search</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>16. Algoritma Pengurutan (Sorting) - Bubble sort, selection sort, insertion sort</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>17. Android Studio dan Xcode - IDE resmi untuk Android dan iOS</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>18. Angel Investor - Investor awal startup</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>19. Anonymous Function - Fungsi tanpa nama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>20. Ansible - Tool untuk configuration management</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>21. Anti-pattern - Solusi umum yang tidak efektif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>22. API (Application Programming Interface) - Antarmuka yang memungkinkan aplikasi berkomunikasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>23. API Developer - Developer khusus API</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>24. API Gateway - Entry point tunggal untuk APIs</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>25. API Key - Kunci untuk mengakses API</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>26. Argument - Nilai aktual yang diberikan ke parameter</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>27. ARR - Annual Recurring Revenue</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>28. Array - Koleksi data dengan tipe sama dan indeks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>29. Array dan List - Struktur data untuk menyimpan kumpulan nilai dalam satu variabel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>30. Arsitektur Monolitik vs Mikroservices - Satu aplikasi besar vs kumpulan layanan kecil</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>31. Artifact - Output dari build process</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>32. Artificial Intelligence (AI) - Kecerdasan buatan, mesin yang meniru kecerdasan manusia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>33. Aspect-Oriented Programming - Memisahkan cross-cutting concerns</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>34. Assertion - Pernyataan yang harus true dalam test</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>35. Association - Hubungan antara objek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>36. Atribut (Property/Field) - Data atau karakteristik yang dimiliki objek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>37. Authentication - Verifikasi identitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>38. Authorization - Pemberian hak akses</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>39. Auto-scaling - Penyesuaian kapasitas otomatis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>40. Automated Testing - Testing yang dijalankan otomatis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>41. Automation Engineer - Engineer untuk otomasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>42. Availability Zone - Lokasi terisolasi dalam region</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>43. B2B - Business to Business</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>44. B2B2C - Business to Business to Consumer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>45. B2C - Business to Consumer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>46. Backend Developer - Developer untuk server-side</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>47. Backlog - Daftar pekerjaan yang harus dilakukan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>48. Backpropagation - Algoritma untuk training neural networks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>49. Backup - Cadangan data</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>50. Backup dan Restore - Cadangan data dan pemulihan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>51. Bahasa Pemrograman dan Jenisnya - Low-level (assembly), high-level (Python, Java), interpreted vs compiled</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>52. Base Case - Kondisi penghentian dalam rekursi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>53. Batch - Subset data untuk satu iterasi training</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>54. Behavior-Driven Development - Development berdasarkan behavior</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>55. Bias - Kecenderungan dalam model</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>56. Big Data - Data berukuran sangat besar yang perlu analisis khusus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>57. Binary Tree - Tree dengan maksimal 2 anak per node</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>58. Bitcoin - Cryptocurrency pertama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>59. Blockchain - Rantai blok data terdesentralisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>60. Block Storage - Penyimpanan block (EBS, Disk)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>61. Blue-Green Deployment - Deployment dengan dua lingkungan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>62. Boilerplate Code - Kode standar yang harus ditulis berulang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>63. Boolean - Tipe data true/false</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>64. Bootstrapping - Membangun bisnis tanpa investor eksternal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>65. Branch - Cabang pengembangan kode terpisah dari jalur utama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>66. Branch (Percabangan) - If, else, elif, switch-case untuk pengambilan keputusan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>67. Break - Keluar dari loop atau switch</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>68. Brute Force - Serangan dengan mencoba semua kemungkinan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>69. Bug - Kesalahan dalam kode yang menyebabkan perilaku tidak sesuai</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>70. Build - Proses mengompilasi kode menjadi executable</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>71. Build dan Compile - Proses mengubah source code menjadi executable</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>72. Burn-down Chart - Grafik sisa pekerjaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>73. Burn Rate - Tingkat pembakaran uang tunai</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>74. Burn-up Chart - Grafik pekerjaan yang diselesaikan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>75. CAC - Customer Acquisition Cost</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>76. Canary Deployment - Deployment ke subset user terlebih dahulu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>77. Cara Kerja Kode Menjadi Program - Compiler, interpreter, source code, machine code</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>78. CDN - Content Delivery Network</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>79. Certificate - Dokumen digital untuk verifikasi identitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>80. Character - Simbol tunggal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>81. Checkout - Beralih ke branch/commit tertentu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>82. Chef/Puppet - Tool configuration management lain</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>83. Cherry-pick - Memilih commit spesifik untuk diambil</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>84. Child/Sub Class - Class yang mewarisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>85. Churn Rate - Tingkat kehilangan pelanggan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>86. Class - Blueprint atau cetakan untuk membuat objek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>87. Clean Architecture - Architecture oleh Robert C. Martin</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>88. Client-Server Architecture - Pembagian peran antara client (pengguna) dan server (penyedia)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>89. Clone - Copy repository ke local machine</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>90. Clone, Push, Pull - Operasi dasar Git untuk sinkronisasi kode</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>91. Cloud Computing - Komputasi berbasis cloud</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>92. Cloud Engineer - Engineer untuk cloud computing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>93. Closure - Fungsi dengan lingkungan leksikal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>94. Code Coverage - Metrik untuk test coverage</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>95. Code Review - Proses peninjauan kode oleh rekan tim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>96. Code Smell - Indikasi potensi masalah dalam kode</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>97. Column/Field - Atribut data dalam tabel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>98. Comment - Teks dalam kode yang tidak dieksekusi, untuk dokumentasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>99. Commit - Snapshot perubahan kode yang disimpan ke repository</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>100. Compatibility Testing - Testing kompatibilitas dengan lingkungan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>101. Compile - Proses mengubah kode sumber menjadi kode mesin</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>102. Compliance - Kepatuhan terhadap regulasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>103. Composition - Mengandung objek lain sebagai bagian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>104. Computer Vision - Penglihatan komputer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>105. Concurrent Programming - Eksekusi tugas secara bersamaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>106. Conditional - Percabangan logika (if, else, switch)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>107. Configuration Management - Mengelola konfigurasi sistem</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>108. Conflict - Konflik saat merge</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>109. Consensus - Kesepakatan dalam jaringan terdesentralisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>110. Constant - Nilai tetap yang tidak dapat berubah selama program berjalan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>111. Constructor - Metode khusus yang dipanggil saat objek dibuat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>112. Container - Package software dengan dependencies</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>113. Continue - Melanjutkan ke iterasi berikutnya dalam loop</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>114. Continuous Delivery - Siap deploy kapan saja</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>115. Continuous Deployment (CD) - Otomatisasi deploy ke production setelah melewati testing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>116. Continuous Integration (CI) - Penggabungan kode secara rutin ke branch utama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>117. Control Flow - Urutan eksekusi pernyataan dalam program</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>118. CORS - Cross-Origin Resource Sharing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>119. CRUD (Create, Read, Update, Delete) - Operasi dasar pada data</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>120. Cryptocurrency - Mata uang kripto</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>121. Cryptography - Ilmu tentang enkripsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>122. CSRF - Cross-Site Request Forgery</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>123. CSS (Cascading Style Sheets) - Styling dan tampilan web</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>124. CTO - Chief Technology Officer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>125. CTO Responsibilities</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>126. Currying - Mengubah fungsi multi-parameter menjadi berantai</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>127. Cybersecurity - Keamanan sistem komputer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>128. Daily Scrum - Stand-up meeting harian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>129. DAO - Decentralized Autonomous Organization</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>130. Dashboard - Tampilan visual metrik dan log</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>131. Data Augmentation - Teknik untuk memperbanyak data</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>132. Database (Basis Data) - Tempat penyimpanan data terstruktur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>133. Database Administrator - Administrator database</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>134. Data Engineer - Engineer untuk pipeline data</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>135. Data Lake - Penyimpanan data mentah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>136. Data Scientist - Scientist untuk analisis data</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>137. Data Type - Klasifikasi jenis data (integer, string, boolean)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>138. Data Warehouse - Penyimpanan data untuk analisis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>139. Dataset - Kumpulan data untuk training/testing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>140. DBMS (Database Management System) - Perangkat lunak untuk mengelola database</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>141. DDoS - Distributed Denial of Service attack</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>142. Deadline - Batas waktu penyelesaian proyek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>143. Debug - Proses mencari dan memperbaiki kesalahan dalam kode</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>144. Debugger - Tool untuk melacak eksekusi kode step-by-step</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>145. Debugging - Proses mencari, menganalisis, dan memperbaiki bug</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>146. Decacorn - Startup bernilai >$10 miliar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>147. Declarative Programming - Mendeskripsikan apa yang ingin dicapai</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>148. Decryption - Pengembalian data terenkripsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>149. Deep Learning - ML dengan neural network berlapis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>150. Definition of Done - Kriteria penyelesaian task</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>151. DeFi - Decentralized Finance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>152. Delimiter - Karakter yang memisahkan elemen (; , : { })</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>153. Denormalization - Penambahan redundansi untuk performa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>154. Dependency Injection - Memberikan dependensi dari luar, bukan membuat di dalam class</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>155. Deploy - Meluncurkan aplikasi ke lingkungan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>156. Deployment - Proses meluncurkan aplikasi ke production</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>157. Design Pattern - Solusi umum untuk masalah desain yang sering muncul</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>158. Destructor - Method untuk membersihkan objek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>159. DevOps - Penggabungan development dan operations untuk efisiensi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>160. DevOps Engineer - Engineer untuk development dan operations</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>161. DevSecOps - DevOps dengan integrasi security</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>162. dApp - Decentralized Application</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>163. Dictionary - Koleksi data key-value pairs</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>164. Disaster Recovery - Prosedur pemulihan setelah kegagalan sistem</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>165. Docker - Platform untuk containerization</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>166. DRY - Don't Repeat Yourself</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>167. Edge Computing - Komputasi di edge network</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>168. Emulator dan Simulator - Menjalankan aplikasi mobile di komputer untuk testing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>169. Encryption - Pengacakan data untuk keamanan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>170. Endpoint - URL spesifik untuk mengakses API</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>171. End-to-End Testing - Testing alur lengkap aplikasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>172. Engineering Manager - Manajer tim engineering</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>173. Enkapsulasi (Encapsulation) - Membungkus data dan metode, menyembunyikan detail internal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>174. Epoch - Satu siklus melalui seluruh dataset training</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>175. Epic - Kumpulan user stories terkait</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>176. Error dan Exception - Kesalahan saat program berjalan, perlu penanganan khusus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>177. Ethereum - Platform blockchain untuk smart contracts</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>178. Etika Profesi Programmer - Kode etik, tanggung jawab, keamanan, privasi pengguna</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>179. Event-Driven Architecture - Berbasis event</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>180. Event-Driven Programming - Berbasis event/kejadian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>181. Exception Handling - Try-catch-finally, mekanisme menangani error</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>182. Execute - Menjalankan program atau kode</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>183. Exploit - Kode yang memanfaatkan vulnerability</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>184. Expression - Kombinasi nilai, variabel, dan operator</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>185. Extreme Programming - Metodologi untuk quality software</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>186. Factory Pattern - Membuat objek tanpa menentukan class secara spesifik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>187. Feature - Atribut input untuk model</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>188. Feature Branch - Branch untuk pengembangan fitur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>189. Fetch - Mendownload perubahan tanpa merge</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>190. File Storage - Penyimpanan file (EFS, File Storage)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>191. Fine-tuning - Menyesuaikan model terlatih</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>192. Firewall - Sistem keamanan jaringan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>193. First-Class Function - Fungsi yang diperlakukan seperti variabel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>194. Fixture - Data testing yang disiapkan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>195. Fork - Copy repository ke akun sendiri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>196. Framework Back-end - Django (Python), Laravel (PHP), Spring (Java), Express (Node.js)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>197. Framework Front-end - React, Vue, Angular untuk memudahkan pengembangan UI</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>198. Freelance vs Full-time - Model pekerjaan programmer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>199. Front-end vs Back-end - Tampilan pengguna vs logika server</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>200. Frontend Developer - Developer untuk UI/UX</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>201. Full-Stack Developer - Developer frontend dan backend</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>202. Function - Blok kode yang dapat dipanggil berulang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>203. Function as a Service - Serverless functions</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>204. Function Composition - Menggabungkan beberapa fungsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>205. Functional Programming - Berbasis fungsi matematis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>206. Functor - Struktur yang dapat dipetakan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>207. Game Developer - Developer untuk game</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>208. Gas Fee - Biaya transaksi di Ethereum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>209. GDPR - General Data Protection Regulation</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>210. Generic Programming - Membuat kode yang bekerja dengan berbagai tipe</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>211. Getter/Setter - Method untuk mengakses/mengubah data</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>212. Git - Version control paling populer, cara kerjanya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>213. GitHub - Platform kolaborasi kode dan portofolio programmer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>214. GitHub, GitLab, Bitbucket - Platform hosting repository Git</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>215. GitFlow - Workflow branching strategy</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>216. GPT - Generative Pre-trained Transformer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>217. Gradient Descent - Algoritma optimisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>218. Graph - Kumpulan node dan edge (vertex dan sisi)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>219. GraphQL - Query language untuk APIs</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>220. Growth Hacking - Teknik untuk pertumbuhan cepat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>221. gRPC - Google Remote Procedure Call</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>222. Hackathon - Acara kompetisi coding dalam waktu terbatas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>223. Hallucination - AI menghasilkan informasi yang salah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>224. Hashing - Mengubah data menjadi nilai fixed-length</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>225. Hash Table - Struktur data untuk pencarian cepat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>226. HEAD - Pointer ke commit saat ini</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>227. Header - Metadata dalam request/response</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>228. Heap - Struktur data pohon biner khusus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>229. Hectocorn - Startup bernilai >$100 miliar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>230. Helm - Package manager untuk Kubernetes</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>231. Hexagonal Architecture - Architecture dengan ports & adapters</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>232. High Cohesion - Hubungan erat dalam komponen</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>233. Higher-Order Function - Fungsi yang menerima/mengembalikan fungsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>234. High-Level Programming - Abstrak dari hardware</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>235. Hotfix Branch - Branch untuk perbaikan cepat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>236. HTML (HyperText Markup Language) - Struktur halaman web</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>237. HTTP/HTTPS - Protokol komunikasi web, secure version</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>238. Hybrid Cloud - Gabungan cloud public dan private</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>239. Hyperparameter - Parameter yang dikontrol sebelum training</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>240. IaaS - Infrastructure as a Service</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>241. IDE (Integrated Development Environment) - Aplikasi untuk menulis, compile, debug kode</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>242. Identifier - Nama yang diberikan untuk variabel, fungsi, dll</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>243. Image - Template untuk membuat container</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>244. Immutable - Tidak dapat diubah setelah dibuat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>245. Immutable (karakteristik blockchain) - Tidak dapat diubah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>246. Imperative Programming - Pemrograman dengan perintah/instruksi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>247. Incident - Kejadian yang mempengaruhi layanan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>248. Indentation - Spasi/tab untuk struktur visual kode</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>249. Index - Struktur untuk mempercepat pencarian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>250. Inference - Proses menggunakan model terlatih</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>251. Infinite Loop - Perulangan yang tidak pernah berhenti</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>252. Infrastructure as Code - Mengelola infrastruktur dengan kode</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>253. Ingress - Mengatur akses HTTP ke services di Kubernetes</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>254. Inheritance (Pewarisan) - Class mewarisi properti dan metode dari class lain</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>255. Instance - Objek yang dibuat dari class</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>256. Instance Member - Milik instance objek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>257. Integration Testing - Menguji interaksi antar modul atau komponen</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>258. Interface - Kontrak yang mendefinisikan metode apa yang harus dimiliki class</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>259. Internet of Things (IoT) - Jaringan perangkat fisik terhubung internet</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>260. Interpret - Menjalankan kode baris per baris tanpa kompilasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>261. Inversion of Control - Kontrol dibalik ke framework</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>262. IPO - Initial Public Offering</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>263. Iteration - Satu siklus dalam loop</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>264. Iterative - Menggunakan loop untuk pengulangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>265. Jalur Karir Programmer - Junior, mid, senior, lead, architect, CTO</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>266. JavaScript - Bahasa untuk interaktivitas di browser</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>267. JSON (JavaScript Object Notation) - Format pertukaran data ringan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>268. Junior vs Senior Programmer - Perbedaan pengalaman, tanggung jawab, dan ekspektasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>269. JWT - JSON Web Token</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>270. Kanban - Metodologi visual workflow</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>271. Keyword - Kata yang dicadangkan dalam bahasa pemrograman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>272. KISS - Keep It Simple, Stupid</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>273. Kompleksitas Algoritma - Big O notation, waktu dan ruang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>274. KPI - Key Performance Indicator</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>275. Kubernetes - Platform untuk container orchestration</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>276. Label - Output yang diharapkan dalam supervised learning</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>277. Lambda - Fungsi anonim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>278. Large Language Model - Model bahasa skala besar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>279. Layered Architecture - Architecture berlapis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>280. Lazy Evaluation - Evaluasi hanya saat diperlukan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>281. Lean - Metodologi untuk mengurangi waste</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>282. Legacy Code - Kode lama yang masih digunakan tapi sulit dipelihara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>283. Library dan Framework - Kumpulan kode siap pakai (library) dan kerangka kerja (framework)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>284. Linked List - Koleksi node yang saling terhubung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>285. Lisensi Perangkat Lunak - MIT, GPL, Apache, dll.</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>286. List - Koleksi data terurut yang dapat diubah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>287. Literal - Nilai tetap yang ditulis langsung dalam kode</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>288. Load Balancer - Pembagi beban traffic</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>289. Load Balancing - Mendistribusikan traffic ke beberapa server</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>290. Load Testing - Testing dengan beban normal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>291. Logic Error - Kesalahan logika, program berjalan tapi output salah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>292. Logic Programming - Berbasis logika formal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>293. Logging - Mencatat aktivitas program untuk keperluan debugging dan monitoring</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>294. Loop - Pengulangan eksekusi kode (for, while, do-while)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>295. Loose Coupling - Ketergantungan rendah antar komponen</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>296. Loss Function - Fungsi untuk mengukur error</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>297. Low-Level Programming - Dekat dengan hardware</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>298. LTV - Customer Lifetime Value</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>299. Machine Learning (ML) - AI yang belajar dari data tanpa diprogram eksplisit</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>300. Machine Learning Engineer - Engineer untuk machine learning</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>301. Main/Master Branch - Branch utama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>302. Maintenance - Pemeliharaan setelah rilis: bug fixing, update, enhancement</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>303. Malware - Software berbahaya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>304. Manual Testing - Testing yang dijalankan manual</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>305. Matrix - Array dua dimensi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>306. Memoization - Menyimpan hasil fungsi untuk pemanggilan ulang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>307. Memory Leak - Program tidak membebaskan memori yang tidak terpakai</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>308. Merge dan Pull Request - Menggabungkan perubahan dari satu branch ke branch lain</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>309. Meta-programming - Program yang memanipulasi program lain</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>310. Metaverse - Dunia virtual</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>311. Method - Fungsi yang berada di dalam class (OOP)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>312. Method Signature - Nama method dan parameternya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>313. Metode (Method) - Fungsi atau perilaku yang dimiliki objek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>314. Metodologi Agile - Pengembangan iteratif, kolaboratif, adaptif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>315. Metodologi Waterfall - Model pengembangan berurutan dan terstruktur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>316. Metrics - Pengukuran performa sistem</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>317. Microservices - Architecture dengan services kecil</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>318. Migration - Mengelola perubahan struktur database seiring waktu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>319. Mining - Proses validasi transaksi blockchain</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>320. Mobile Developer - Developer untuk aplikasi mobile</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>321. Mobile Development - Pengembangan aplikasi untuk perangkat mobile</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>322. Mob Programming - Seluruh tim bekerja pada kode yang sama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>323. Mock - Object tiruan untuk testing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>324. Monad - Struktur untuk komputasi berantai</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>325. Monitoring - Pemantauan sistem</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>326. Monolith - Aplikasi tunggal terpusat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>327. MRR - Monthly Recurring Revenue</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>328. Multi-cloud - Menggunakan multiple cloud providers</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>329. Mutable - Dapat diubah setelah dibuat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>330. MVC (Model-View-Controller) - Pola arsitektur memisahkan data, tampilan, dan kontrol</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>331. MVP - Minimum Viable Product</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>332. MVVM - Model-View-ViewModel architecture</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>333. Namespace - Konteks yang memberikan arti unik pada identifier</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>334. Native vs Hybrid vs Cross-platform - Pendekatan pengembangan mobile</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>335. Natural Language Processing - Pemrosesan bahasa alami</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>336. Nested Loop - Perulangan di dalam perulangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>337. Network Engineer - Engineer untuk jaringan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>338. Neural Network - Jaringan saraf tiruan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>339. NFT - Non-Fungible Token</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>340. Node - Elemen dasar dalam linked list atau tree</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>341. NoSQL - Database non-relasional untuk data tidak terstruktur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>342. Normalization - Organisasi database untuk mengurangi redundansi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>343. Null/None - Nilai yang menunjukkan ketiadaan data</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>344. Null Pointer Exception - Mengakses objek yang belum diinisialisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>345. OAuth - Protokol otorisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>346. Object - Instance dari class, memiliki state dan behavior</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>347. Object-Oriented Programming (OOP) - Berbasis objek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>348. Object Storage - Penyimpanan objek (S3, Blob Storage)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>349. Observability - Kemampuan untuk memahami sistem internal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>350. Observer Pattern - Objek memberi tahu dependen tentang perubahan state</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>351. OKR - Objectives and Key Results</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>352. On-call - Jadwal siaga untuk incident</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>353. Open Source - Perangkat lunak dengan kode sumber terbuka untuk dimodifikasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>354. Operand - Nilai yang dioperasikan oleh operator</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>355. Operator - Aritmatika (+, -, *, /), perbandingan (==, !=, >, <), logika (AND, OR, NOT), penugasan (=)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>356. Optimizer - Algoritma untuk meminimalkan loss</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>357. Orchestration - Otomatisasi tugas-tugas sistem</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>358. Origin - Remote repository default</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>359. ORM (Object-Relational Mapping) - Memetakan objek ke tabel database</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>360. Overfitting - Model terlalu spesifik ke training data</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>361. Overloading - Beberapa method dengan nama sama, parameter berbeda</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>362. Overriding - Mengganti implementasi method di subclass</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>363. PaaS - Platform as a Service</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>364. Pair Programming - Dua programmer bekerja bersama di satu komputer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>365. Paradigma Pemrograman - Prosedural, fungsional, berorientasi objek (OOP), deklaratif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>366. Parallel Programming - Eksekusi tugas secara paralel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>367. Parameter - Data yang dikirim ke fungsi saat dipanggil</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>368. Parent/Super Class - Class yang diwarisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>369. Partial Application - Mengisi sebagian parameter fungsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>370. Partitioning - Pembagian tabel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>371. Patch - Perbaikan untuk vulnerability</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>372. Pattern Matching - Pencocokan pola pada data</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>373. Payload - Data yang dikirim dalam request/response</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>374. Penetration Testing - Testing keamanan dengan simulasi serangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>375. Percabangan (Branching) - If, else, elif, switch-case untuk pengambilan keputusan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>376. Perbedaan Programmer, Coder, Developer, Software Engineer - Tingkatan dan spesialisasi profesi di dunia pengembangan perangkat lunak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>377. Performance Testing - Testing performa sistem</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>378. Perulangan (Looping) - For, while, do-while untuk eksekusi berulang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>379. Phishing - Penipuan untuk mendapatkan data sensitif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>380. Pipeline - Serangkaian automated steps</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>381. Pivot - Perubahan arah bisnis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>382. Planning Poker - Teknik estimasi dengan kartu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>383. Platform Engineer - Engineer untuk platform infrastructure</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>384. Pod - Unit terkecil dalam Kubernetes</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>385. Polymorphism (Polimorfisme) - Objek bisa memiliki banyak bentuk, metode sama perilaku berbeda</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>386. Portability - Kemudahan memindahkan software ke platform berbeda</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>387. Portfolio Programmer - Kumpulan proyek untuk menunjukkan kemampuan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>388. Post-mortem - Analisis setelah incident</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>389. Primary Key dan Foreign Key - Identifikasi unik dan relasi antar tabel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>390. Procedural Programming - Berbasis prosedur/fungsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>391. Product Backlog dan Sprint Backlog - Daftar prioritas pekerjaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>392. Production vs Staging vs Development - Lingkungan berbeda dalam siklus pengembangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>393. Product Manager - Manajer produk</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>394. Product-Market Fit - Kesesuaian produk dengan pasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>395. Product Owner - Pemilik produk dalam Scrum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>396. Programmer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>397. Project Manager - Manajer proyek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>398. Prompt Engineering - Merancang input untuk AI models</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>399. Proof of Stake - Konsensus dengan stake cryptocurrency</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>400. Proof of Work - Konsensus dengan computational work</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>401. Property - Atribut dengan getter/setter otomatis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>402. Prototyping - Membangun model awal untuk menguji konsep</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>403. Pseudocode dan Flowchart - Notasi algoritma sebelum menulis kode sebenarnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>404. Pull - Download perubahan dari remote repo</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>405. Pull Request - Permintaan penggabungan kode</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>406. Pull Request Review - Review kode dalam pull request</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>407. Pure Function - Fungsi tanpa side effects</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>408. Push - Upload perubahan ke remote repo</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>409. QA - Quality Assurance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>410. QA Engineer - Engineer untuk quality assurance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>411. QC - Quality Control</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>412. Query - Permintaan data dari database</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>413. Queue - Struktur data FIFO (First In First Out)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>414. Ransomware - Malware yang mengenkripsi data untuk tebusan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>415. Rate Limiting - Pembatasan jumlah request</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>416. RDBMS - Relational Database Management System</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>417. Reactive Programming - Berbasis aliran data dan perubahan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>418. Rebase - Memindahkan branch ke base baru</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>419. Recursion - Fungsi yang memanggil dirinya sendiri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>420. Refactoring - Memperbaiki struktur kode tanpa mengubah fungsionalitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>421. Referential Transparency - Dapat diganti dengan nilainya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>422. Region - Lokasi geografis cloud resources</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>423. Regression Testing - Testing setelah perubahan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>424. Regularization - Teknik untuk mencegah overfitting</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>425. Reinforcement Learning - Learning dengan reward system</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>426. Release - Versi stabil untuk distribusi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>427. Remote - Repository di server</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>428. Remote Working - Bekerja jarak jauh sebagai programmer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>429. Rekursi (Recursion) - Fungsi yang memanggil dirinya sendiri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>430. Replication - Duplikasi database</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>431. Repository (Repo) - Tempat penyimpanan kode dan riwayat perubahannya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>432. Request - Permintaan ke server</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>433. Response - Tanggapan dari server</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>434. REST - Representational State Transfer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>435. REST API - Arsitektur API yang menggunakan metode HTTP (GET, POST, PUT, DELETE)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>436. RESTful - Mengikuti prinsip REST</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>437. Retrospective - Review peningkatan proses</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>438. Return Value - Nilai yang dikembalikan oleh fungsi setelah dieksekusi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>439. Robustness - Ketahanan sistem terhadap input salah atau kondisi error</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>440. Rollback - Kembali ke versi sebelumnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>441. Rollout - Deployment bertahap</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>442. Row/Record - Entri data dalam tabel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>443. Runtime - Waktu ketika program sedang berjalan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>444. Runtime Error - Kesalahan saat program berjalan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>445. Runway - Waktu sampai uang habis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>446. SaaS - Software as a Service</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>447. SAFe - Scaled Agile Framework</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>448. Salt - Data acak untuk meningkatkan keamanan hash</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>449. Same-Origin Policy - Kebijakan keamanan browser</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>450. Sanity Testing - Testing cepat setelah perubahan kecil</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>451. Scalability - Kemampuan sistem menangani pertumbuhan beban</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>452. Scalability Horizontal vs Vertikal - Menambah server vs memperkuat server</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>453. Scale-up - Startup yang sedang berkembang pesat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>454. Schema - Struktur database</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>455. Scope (Lingkup Variabel) - Lokal vs global, di mana variabel dapat diakses</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>456. Scrum - Framework Agile dengan sprint, daily standup, product owner, scrum master</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>457. Scrum Master - Fasilitator tim Scrum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>458. SDK (Software Development Kit) - Kumpulan alat untuk pengembangan platform tertentu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>459. Security Engineer - Engineer untuk keamanan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>460. Security Testing - Testing keamanan sistem</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>461. Seed - Data awal untuk database</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>462. Semantic - Makna atau arti dari kode yang ditulis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>463. Separation of Concerns - Pemisahan tanggung jawab</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>464. Series A/B/C - Tahapan pendanaan startup</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>465. Server - Komputer yang menyediakan layanan ke client</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>466. Server dan Hosting - Tempat aplikasi web dijalankan dan diakses publik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>467. Serverless - Eksekusi kode tanpa mengelola server</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>468. Service - Abstraksi untuk mengakses pod di Kubernetes</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>469. Service-Level Agreement (SLA)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>470. Service-Level Indicator (SLI)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>471. Service-Level Objective (SLO)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>472. Service Mesh - Infrastructure layer untuk service-to-service</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>473. Service-Oriented Architecture - Berbasis layanan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>474. Sertifikasi Profesi - Sertifikasi resmi untuk kompetensi tertentu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>475. Set - Koleksi data unik tidak berurut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>476. Sharding - Partisi data horizontal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>477. Side Effect - Perubahan di luar fungsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>478. Singleton Pattern - Memastikan sebuah class hanya memiliki satu instance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>479. Site Reliability Engineer - Engineer untuk keandalan sistem</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>480. Smart Contract - Kontrak yang dieksekusi otomatis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>481. Smoke Testing - Testing dasar untuk memastikan fungsi utama</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>482. SOAP - Simple Object Access Protocol</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>483. Software Architecture - Struktur fundamental sistem</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>484. Software Developer - Pengembang perangkat lunak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>485. Software Development Life Cycle (SDLC) - Tahapan pengembangan dari perencanaan hingga pemeliharaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>486. Software Engineer - Insinyur perangkat lunak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>487. SOLID Principles - Prinsip design OOP</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>488. Solidity - Bahasa pemrograman untuk smart contracts</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>489. Solutions Architect - Arsitek solusi teknologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>490. Sprint - Periode pengembangan singkat (1-4 minggu) untuk menyelesaikan fitur tertentu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>491. Sprint Planning - Perencanaan sprint</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>492. Sprint Review - Review hasil sprint</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>493. Spy - Object yang merekam interaksi untuk testing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>494. SQL (Structured Query Language) - Bahasa untuk mengelola database relasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>495. SQL Injection - Serangan dengan menyisipkan kode SQL</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>496. Squash - Menggabungkan beberapa commit menjadi satu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>497. SSL/TLS - Protokol keamanan untuk komunikasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>498. Stack - Struktur data LIFO (Last In First Out)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>499. Stack Overflow - Forum tanya jawab programmer terbesar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>500. Staging Area - Area untuk persiapan commit</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>501. Stand-up - Meeting harian singkat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>502. Stash - Menyimpan perubahan sementara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>503. Statement dan Ekspresi - Unit instruksi dan unit kode yang menghasilkan nilai</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>504. Static Member - Milik class, bukan instance</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>505. Status Code - Kode status HTTP (200, 404, 500)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>506. Stored Procedure - Prosedur yang disimpan di database</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>507. Story Points - Estimasi ukuran user story</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>508. Stress Testing - Testing dengan beban ekstrem</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>509. String - Urutan karakter</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>510. Stub - Implementasi sederhana untuk testing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>511. Supervised Learning - Learning dengan labeled data</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>512. Syntax - Aturan penulisan kode dalam bahasa pemrograman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>513. Syntax Error - Kesalahan penulisan kode, program tidak bisa dijalankan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>514. System Testing - Testing sistem lengkap</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>515. Systems Programmer - Programmer untuk system software</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>516. Table - Kumpulan data dalam baris dan kolom</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>517. Tabel, Record, Field - Struktur dasar database relasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>518. Tag - Penanda versi spesifik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>519. Tail Recursion - Rekursi di akhir fungsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>520. Task - Pekerjaan spesifik dalam user story</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>521. Technical Debt - Akibat keputusan teknis yang kurang optimal untuk kecepatan jangka pendek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>522. Technical Lead - Pimpinan teknis tim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>523. Technical Lead Role</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>524. Tech Team Building</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>525. Terraform - Tool untuk Infrastructure as Code</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>526. Test Case - Skenario pengujian dengan input dan output yang diharapkan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>527. Test Coverage - Persentase kode yang di-test</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>528. Test-Driven Development - Development dengan test terlebih dahulu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>529. Test Engineer - Engineer untuk testing</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>530. Testing Otomatis vs Manual - Pengujian dengan script vs pengujian manual oleh tester</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>531. Test Suite - Kumpulan test cases</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>532. Text Editor vs IDE - Perbedaan fungsionalitas, contoh: VS Code, Sublime, Notepad++</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>533. Timeboxing - Membatasi waktu untuk aktivitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>534. Tipe Data Primitif - Integer, float, string, boolean, char</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>535. Token - Unit terkecil yang bermakna dalam kode</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>536. Token (Aset digital di blockchain)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>537. Tracing - Pelacakan request antar services</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>538. Training - Proses melatih model</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>539. Transaction - Unit kerja database</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>540. Transfer Learning - Menggunakan model terlatih untuk task baru</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>541. Transformer - Arsitektur neural network untuk NLP</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>542. Tree - Struktur data hierarkis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>543. Trigger - Kode yang dijalankan otomatis pada event</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>544. Trunk-Based Development - Workflow dengan branch pendek</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>545. Tuple - Koleksi data terurut yang tidak dapat diubah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>546. UI/UX Designer - Designer untuk user interface dan experience</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>547. Underfitting - Model terlalu sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>548. Unicorn - Startup bernilai >$1 miliar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>549. Unit Testing - Menguji unit terkecil kode (fungsi/metode) secara terpisah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>550. Unsupervised Learning - Learning tanpa labeled data</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>551. Upstream - Original repository</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>552. Usability Testing - Testing kemudahan penggunaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>553. User Story - Deskripsi fitur dari perspektif pengguna</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>554. Variable - Tempat penyimpanan data yang dapat berubah, penamaan, deklarasi, inisialisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>555. Variance - Sensitivitas model terhadap training data</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>556. Vector - Array dinamis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>557. Velocity - Ukuran produktivitas tim</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>558. Venture Capital - Modal ventura</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>559. Version Control System (VCS) - Sistem pelacak perubahan kode sumber</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>560. View - Tabel virtual dari query</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>561. Virtual Machine - Emulasi sistem komputer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>562. VPN - Virtual Private Network</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>563. VPC - Virtual Private Cloud</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>564. Vulnerability - Kelemahan dalam sistem</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>565. Wallet - Dompet digital untuk cryptocurrency</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>566. Web3 - Web terdesentralisasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>567. Web Developer - Developer untuk aplikasi web</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>568. Webhook - HTTP callback untuk notifikasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>569. WebSocket - Protokol komunikasi full-duplex</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>570. Whitespace - Spasi, tab, atau newline dalam kode</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>571. Working Directory - File yang sedang dikerjakan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>572. XSS - Cross-Site Scripting</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>573. YAGNI - You Aren't Gonna Need It</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>574. Zero-day - Vulnerability yang belum diketahui vendor</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+
+    <script>
+        // ==================== CODING & PROGRAMMER ====================
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('search');
+    const topicCards = document.querySelectorAll('div');
+    const searchForm = document.querySelector('form');
+    
+    if (searchForm) {
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            performSearch();
+        });
+    }
+    
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            performSearch();
+        });
+    }
+    
+    function performSearch() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        
+        topicCards.forEach(card => {
+            const h3 = card.querySelector('h3');
+            if (!h3) return;
+            
+            const topicText = h3.textContent.toLowerCase();
+            const link = card.querySelector('a');
+            const button = card.querySelector('button');
+            
+            // Cek apakah link tersedia
+            const hasLink = link && link.getAttribute('href') && link.getAttribute('href') !== '';
+            
+            // Terapkan efek gelap jika tidak ada link
+            if (!hasLink) {
+                card.style.opacity = '0.4';
+                card.style.filter = 'grayscale(100%) brightness(0.4)';
+                card.style.pointerEvents = 'none';
+                card.style.borderColor = '#333';
+                if (button) {
+                    button.style.opacity = '0.2';
+                    button.style.cursor = 'not-allowed';
+                    button.style.borderColor = '#333';
+                }
+            } else {
+                card.style.opacity = '1';
+                card.style.filter = 'none';
+                card.style.pointerEvents = 'auto';
+                card.style.borderColor = 'var(--accent-purple)';
+                if (button) {
+                    button.style.opacity = '1';
+                    button.style.cursor = 'pointer';
+                    button.style.borderColor = 'var(--accent-purple)';
+                }
+            }
+            
+            // Filter dengan pencarian dinamis
+            if (searchTerm === '') {
+                card.style.display = 'flex';
+            } else {
+                // Algoritma pencarian untuk coding (lebih teknis)
+                let score = 0;
+                
+                // Exact match bonus
+                if (topicText.includes(searchTerm)) {
+                    score += 100;
+                }
+                
+                // Term starts with search term
+                const words = topicText.split(/[\s-_,.]+/);
+                words.forEach(word => {
+                    if (word.startsWith(searchTerm) && searchTerm.length > 2) {
+                        score += 30;
+                    }
+                    if (word.includes(searchTerm) && searchTerm.length > 3) {
+                        score += 15;
+                    }
+                });
+                
+                // Acronym matching untuk istilah teknis (e.g., API, CSS, HTML)
+                if (searchTerm.length <= 4 && searchTerm === searchTerm.toUpperCase()) {
+                    const acronymRegex = new RegExp(`\\b${searchTerm.split('').join('.*\\b.*')}`, 'i');
+                    if (acronymRegex.test(topicText)) {
+                        score += 50;
+                    }
+                }
+                
+                // Tampilkan jika skor cukup
+                if (score > 20) {
+                    card.style.display = 'flex';
+                    card.style.animation = 'techGlow 1.2s ease';
+                    
+                    // Highlight dengan efek kode
+                    highlightText(card, searchTerm);
+                    
+                    setTimeout(() => {
+                        card.style.animation = '';
+                    }, 1200);
+                } else {
+                    card.style.display = 'none';
+                }
+            }
+        });
+    }
+    
+    function highlightText(card, term) {
+        const h3 = card.querySelector('h3');
+        if (!h3) return;
+        
+        const originalText = h3.textContent;
+        const regex = new RegExp(`(${term})`, 'gi');
+        const highlightedText = originalText.replace(regex, '<span style="background: linear-gradient(135deg, #9d4edd, #7b2cbf); color: white; font-weight: bold; padding: 2px 6px; border-radius: 4px; font-family: \'Fira Code\', monospace; text-shadow: 0 0 10px rgba(157,78,221,0.8); box-shadow: 0 0 15px #9d4edd;">$1</span>');
+        
+        h3.innerHTML = highlightedText;
+        
+        setTimeout(() => {
+            h3.innerHTML = originalText;
+        }, 3000);
+    }
+    
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes techGlow {
+            0% { transform: scale(1); border-color: var(--accent-purple); }
+            25% { transform: scale(1.02); border-color: #c77dff; box-shadow: 0 0 30px #9d4edd, 0 0 60px #7b2cbf; }
+            50% { transform: scale(1.03); border-color: #9d4edd; box-shadow: 0 0 50px #9d4edd, 0 0 100px #7b2cbf; }
+            75% { transform: scale(1.02); border-color: #c77dff; }
+            100% { transform: scale(1); border-color: var(--accent-purple); }
+        }
+        
+        div {
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            will-change: transform, opacity, filter;
+        }
+        
+        div[style*="opacity: 0.4"] {
+            transform: scale(0.96) rotate(-0.5deg);
+            filter: grayscale(100%) brightness(0.4);
+        }
+    `;
+    document.head.appendChild(style);
+    
+    // Inisialisasi
+    topicCards.forEach(card => {
+        const link = card.querySelector('a');
+        const button = card.querySelector('button');
+        
+        if (!link || !link.getAttribute('href') || link.getAttribute('href') === '') {
+            card.style.opacity = '0.4';
+            card.style.filter = 'grayscale(100%) brightness(0.4)';
+            card.style.pointerEvents = 'none';
+            card.style.borderColor = '#333';
+            if (button) {
+                button.style.opacity = '0.2';
+                button.style.cursor = 'not-allowed';
+                button.style.borderColor = '#333';
+            }
+        }
+    });
+});
+    </script>
+</body>
+</html>

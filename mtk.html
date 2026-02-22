@@ -1,0 +1,3147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Topik - Matematika</title>
+    <!-- tanpa CSS dan JS, hanya HTML struktural -->
+     <style>
+        /* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-black: #0d0b1a;      /* Hitam dengan sentuhan ungu */
+    --secondary-black: #1a1430;     /* Hitam keunguan lebih terang */
+    --accent-purple: #9d4edd;       /* Ungu metalik utama */
+    --accent-purple-dark: #6b2ebf;  /* Ungu lebih gelap */
+    --accent-purple-light: #c77dff; /* Ungu lebih terang */
+    --accent-metallic: #b8a9ff;     /* Ungu metalik */
+    --accent-glow: rgba(157, 78, 221, 0.7); /* Ungu glow */
+    --text-light: #f0eaff;          /* Putih keunguan */
+    --text-dim: #c4b5e6;            /* Ungu muda untuk teks */
+    --card-bg: rgba(13, 11, 26, 0.9); /* Hitam ungu transparan */
+    --card-border: rgba(157, 78, 221, 0.4); /* Ungu transparan */
+    --math-font: 'Cambria', 'Georgia', 'Times New Roman', 'Segoe UI', serif;
+    --code-font: 'Consolas', 'Monaco', 'Courier New', monospace;
+}
+
+body {
+    font-family: var(--math-font);
+    background: linear-gradient(145deg, var(--primary-black) 0%, var(--secondary-black) 100%);
+    color: var(--text-light);
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Efek Aura Ungu Metalik pada Background - Nuansa matematika */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 15% 20%, rgba(157, 78, 221, 0.25) 0%, transparent 35%),
+        radial-gradient(circle at 85% 60%, rgba(107, 46, 191, 0.2) 0%, transparent 40%),
+        radial-gradient(circle at 40% 75%, rgba(184, 169, 255, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 70% 25%, rgba(157, 78, 221, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 90% 85%, rgba(107, 46, 191, 0.12) 0%, transparent 55%);
+    pointer-events: none;
+    z-index: 0;
+    animation: auraPulsePurpleMetal 9s infinite alternate ease-in-out;
+}
+
+/* Animasi aura ungu metalik yang berdenyut */
+@keyframes auraPulsePurpleMetal {
+    0% {
+        opacity: 0.3;
+        filter: blur(4px);
+        background-size: 100% 100%;
+    }
+    50% {
+        opacity: 0.6;
+        filter: blur(8px);
+        background-size: 130% 130%;
+    }
+    100% {
+        opacity: 0.9;
+        filter: blur(12px);
+        background-size: 160% 160%;
+        background-position: 10% 10%;
+    }
+}
+
+/* Efek grid matematika (seperti kertas grafik) */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(184, 169, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(184, 169, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Partikel simbol matematika */
+@keyframes mathParticles {
+    0% {
+        transform: translateY(-100%) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.2;
+    }
+    90% {
+        opacity: 0.2;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ===== TYPOGRAPHY DENGAN GLOW UNGU METALIK ===== */
+h2, h3, label {
+    color: var(--text-light);
+    font-weight: bold;
+    text-shadow: 0 0 5px var(--accent-purple-light), 0 0 10px var(--accent-purple);
+    animation: textGlowPurpleMetal 5s infinite alternate ease-in-out;
+}
+
+h2 {
+    font-size: 2.3rem;
+    margin-bottom: 20px;
+    border-bottom: 3px solid var(--accent-purple);
+    display: inline-block;
+    padding-bottom: 8px;
+    letter-spacing: 2px;
+    position: relative;
+}
+
+h2::after {
+    content: '∑ ∫ π';
+    position: absolute;
+    right: -90px;
+    top: 10px;
+    font-size: 1.5rem;
+    font-family: var(--math-font);
+    opacity: 0.5;
+    color: var(--accent-metallic);
+    animation: mathSymbols 4s infinite alternate;
+}
+
+@keyframes mathSymbols {
+    0% { opacity: 0.3; transform: scale(0.9); }
+    100% { opacity: 0.7; transform: scale(1.1); }
+}
+
+h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    flex: 1;
+    margin-right: 15px;
+    color: var(--text-dim);
+    text-shadow: 0 0 3px rgba(184, 169, 255, 0.4);
+    transition: all 0.4s ease;
+    line-height: 1.5;
+    font-family: var(--math-font);
+}
+
+div:hover h3 {
+    color: var(--text-light);
+    text-shadow: 0 0 10px var(--accent-purple-light), 0 0 20px var(--accent-purple);
+}
+
+label {
+    font-size: 1.2rem;
+}
+
+@keyframes textGlowPurpleMetal {
+    0% {
+        text-shadow: 0 0 5px var(--accent-purple-light), 0 0 10px var(--accent-purple);
+    }
+    50% {
+        text-shadow: 0 0 15px var(--accent-metallic), 0 0 30px var(--accent-purple), 0 0 45px var(--accent-purple-dark);
+    }
+    100% {
+        text-shadow: 0 0 20px #e0b0ff, 0 0 40px var(--accent-purple-light), 0 0 60px var(--accent-metallic);
+    }
+}
+
+/* ===== FORM PENCARIAN DENGAN TEMA MATEMATIKA ===== */
+form {
+    background: rgba(10, 8, 20, 0.95);
+    backdrop-filter: blur(8px);
+    border: 2px solid var(--accent-purple);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 35px;
+    box-shadow: 0 0 30px rgba(157, 78, 221, 0.3), 0 0 60px rgba(107, 46, 191, 0.2);
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+form::before {
+    content: 'f(x) = x²';
+    position: absolute;
+    bottom: 10px;
+    right: 20px;
+    font-size: 1.8rem;
+    font-family: var(--math-font);
+    opacity: 0.1;
+    color: var(--accent-metallic);
+    font-style: italic;
+}
+
+form:hover {
+    box-shadow: 0 0 50px rgba(157, 78, 221, 0.5), 0 0 90px rgba(184, 169, 255, 0.3);
+    border-color: var(--accent-metallic);
+    transform: translateY(-2px);
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--accent-purple-dark);
+    border-radius: 12px;
+    color: var(--text-light);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    margin: 12px 0 18px 0;
+    font-family: var(--math-font);
+}
+
+input[type="text"]:focus {
+    border-color: var(--accent-purple-light);
+    box-shadow: 0 0 20px var(--accent-purple), 0 0 40px rgba(184, 169, 255, 0.4);
+    background: rgba(20, 15, 35, 0.8);
+}
+
+input[type="submit"] {
+    background: transparent;
+    color: white;
+    border: 2px solid var(--accent-purple-light);
+    padding: 12px 35px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 0 15px rgba(157, 78, 221, 0.4);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    font-family: var(--math-font);
+}
+
+input[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(184, 169, 255, 0.5), transparent);
+    transition: left 0.6s ease;
+    z-index: -1;
+}
+
+input[type="submit"]:hover {
+    background: rgba(157, 78, 221, 0.15);
+    box-shadow: 0 0 40px var(--accent-purple-light), 0 0 80px rgba(184, 169, 255, 0.4);
+    transform: scale(1.05);
+    border-color: var(--accent-metallic);
+}
+
+input[type="submit"]:hover::before {
+    left: 100%;
+}
+
+/* ===== DAFTAR TOPIK (CARD STYLE) DENGAN NUANSA MATEMATIKA ===== */
+div {
+    background: var(--card-bg);
+    backdrop-filter: blur(5px);
+    border: 2px solid var(--card-border);
+    border-radius: 24px;
+    padding: 18px 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 15px rgba(157, 78, 221, 0.15);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Simbol-simbol matematika di setiap card */
+div::before {
+    content: '∫';
+    position: absolute;
+    bottom: 8px;
+    right: 15px;
+    font-size: 2.2rem;
+    font-family: var(--math-font);
+    opacity: 0.12;
+    color: var(--accent-metallic);
+    transition: all 0.3s ease;
+    z-index: -1;
+    font-weight: bold;
+}
+
+div:nth-child(even)::before {
+    content: '∑';
+}
+
+div:nth-child(3n)::before {
+    content: '√';
+}
+
+div:nth-child(5n)::before {
+    content: 'π';
+}
+
+div:nth-child(7n)::before {
+    content: '∞';
+}
+
+div:nth-child(11n)::before {
+    content: '∂';
+}
+
+div:nth-child(13n)::before {
+    content: 'Δ';
+}
+
+div:nth-child(17n)::before {
+    content: '∈';
+}
+
+div:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: var(--accent-purple-light);
+    box-shadow: 0 20px 30px -8px black, 0 0 40px var(--accent-purple), 0 0 80px rgba(184, 169, 255, 0.3);
+    background: rgba(15, 12, 30, 0.95);
+}
+
+div:hover::before {
+    opacity: 0.3;
+    transform: scale(1.2) rotate(5deg);
+    color: var(--accent-purple-light);
+}
+
+/* Efek garis ungu metalik berkilau saat hover */
+div::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 26px;
+    background: linear-gradient(115deg, 
+        transparent 20%,
+        var(--accent-purple-light) 40%,
+        var(--accent-metallic) 50%,
+        var(--accent-purple-light) 60%,
+        transparent 80%
+    );
+    background-size: 250% 100%;
+    opacity: 0;
+    z-index: -2;
+    transition: opacity 0.3s ease;
+}
+
+div:hover::after {
+    opacity: 0.5;
+    animation: purpleMetalShimmer 3.5s linear infinite;
+}
+
+@keyframes purpleMetalShimmer {
+    0% {
+        background-position: 100% 0%;
+    }
+    100% {
+        background-position: -150% 0%;
+    }
+}
+
+/* ===== BUTTON DENGAN TEMA UNGU METALIK ===== */
+button {
+    background: transparent;
+    color: white;
+    border: 2px solid var(--accent-purple-light);
+    padding: 10px 26px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    box-shadow: 0 0 15px rgba(157, 78, 221, 0.3);
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    font-family: var(--math-font);
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(184, 169, 255, 0.5), transparent);
+    transition: left 0.5s ease;
+    z-index: -1;
+}
+
+button:hover {
+    background: rgba(157, 78, 221, 0.15);
+    box-shadow: 0 0 35px var(--accent-purple-light), 0 0 70px rgba(184, 169, 255, 0.4);
+    transform: scale(1.08);
+    border-color: var(--accent-metallic);
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+/* ===== SCROLL SMOOTH ===== */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===== CUSTOM SCROLLBAR UNGU METALIK ===== */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--primary-black);
+    border: 1px solid var(--accent-purple-dark);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(145deg, var(--accent-purple), var(--accent-metallic));
+    border-radius: 10px;
+    box-shadow: 0 0 15px var(--accent-purple-light);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(145deg, var(--accent-metallic), var(--accent-purple-light));
+    box-shadow: 0 0 25px var(--accent-purple-light);
+}
+
+/* ===== RESPONSIVE DESIGN SUPER LENGKAP ===== */
+/* Untuk layar kecil (handphone portrait) */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    h2 {
+        font-size: 1.9rem;
+        display: block;
+        text-align: center;
+        width: 100%;
+    }
+    
+    h2::after {
+        display: none;
+    }
+
+    div {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        padding: 16px;
+    }
+
+    h3 {
+        margin-right: 0;
+        margin-bottom: 16px;
+        font-size: 0.95rem;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+
+    input[type="submit"] {
+        width: 100%;
+        padding: 12px 20px;
+    }
+    
+    form {
+        padding: 20px;
+    }
+    
+    div::before {
+        font-size: 1.8rem;
+    }
+}
+
+/* Untuk layar sedang (handphone landscape) */
+@media (min-width: 601px) and (max-width: 768px) and (orientation: landscape) {
+    body {
+        padding: 15px;
+    }
+    
+    div {
+        padding: 12px 18px;
+    }
+
+    h3 {
+        font-size: 0.9rem;
+        margin-right: 12px;
+    }
+
+    button {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Untuk layar sedang (tablet portrait) */
+@media (min-width: 601px) and (max-width: 900px) and (orientation: portrait) {
+    body {
+        padding: 18px;
+    }
+    
+    h2 {
+        font-size: 2rem;
+    }
+    
+    div {
+        padding: 18px 22px;
+    }
+
+    h3 {
+        font-size: 1rem;
+        margin-right: 15px;
+    }
+
+    button {
+        padding: 10px 22px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Untuk tablet landscape / laptop kecil */
+@media (min-width: 901px) and (max-width: 1200px) {
+    div {
+        padding: 16px 22px;
+    }
+
+    h3 {
+        font-size: 0.98rem;
+    }
+}
+
+/* Untuk layar sangat lebar (desktop besar) */
+@media (min-width: 1600px) {
+    body {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 30px;
+    }
+    
+    h2 {
+        font-size: 2.5rem;
+    }
+    
+    h3 {
+        font-size: 1.1rem;
+    }
+    
+    button {
+        padding: 12px 32px;
+        font-size: 1rem;
+    }
+}
+
+/* Untuk mode landscape di HP dengan tinggi terbatas */
+@media (orientation: landscape) and (max-height: 500px) {
+    body {
+        padding: 10px;
+    }
+    
+    h2 {
+        font-size: 1.6rem;
+        margin-bottom: 12px;
+    }
+    
+    div {
+        padding: 8px 15px;
+        margin-bottom: 12px;
+    }
+
+    h3 {
+        font-size: 0.85rem;
+        margin-bottom: 0;
+        line-height: 1.3;
+    }
+
+    button {
+        padding: 5px 12px;
+        font-size: 0.75rem;
+    }
+    
+    form {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    
+    input[type="text"] {
+        padding: 8px 12px;
+        margin: 8px 0 12px 0;
+    }
+    
+    input[type="submit"] {
+        padding: 8px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Untuk perangkat dengan layar sentuh, optimasi hover */
+@media (hover: hover) {
+    div:hover h3 {
+        color: var(--text-light);
+        text-shadow: 0 0 10px var(--accent-purple-light), 0 0 20px var(--accent-purple);
+    }
+    
+    button:hover {
+        transform: scale(1.08);
+    }
+}
+
+/* Untuk perangkat touch (mobile) tanpa hover */
+@media (hover: none) {
+    div:active {
+        transform: translateY(-3px) scale(1.01);
+        border-color: var(--accent-purple-light);
+        box-shadow: 0 15px 25px -8px black, 0 0 30px var(--accent-purple);
+    }
+    
+    button:active {
+        transform: scale(1.05);
+        background: rgba(157, 78, 221, 0.1);
+        box-shadow: 0 0 25px var(--accent-purple-light);
+    }
+    
+    div:active h3 {
+        color: var(--text-light);
+        text-shadow: 0 0 8px var(--accent-purple-light);
+    }
+}
+
+/* Untuk perangkat dengan layar kecil dan resolusi tinggi */
+@media (-webkit-min-device-pixel-ratio: 2) and (max-width: 600px), 
+       (min-resolution: 192dpi) and (max-width: 600px) {
+    body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    
+    h3 {
+        font-weight: 400;
+    }
+}
+
+/* Untuk preferensi dark mode - memastikan konsistensi */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary-black: #0a0720;
+        --secondary-black: #141030;
+    }
+}
+
+/* Untuk preferensi reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ===== UTILITY CLASSES UNTUK AKSESIBILITAS ===== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+     </style>
+</head>
+<body>
+
+     <h2>Matematika</h2>
+    <form action="https://www.google.com/search" method="GET">
+        <label for="search">Cari:</label><br><br>
+        <input type="text" id="search" name="q" placeholder="Masukkan kata kunci"><br>
+        <input type="submit" value="Search">
+    </form>
+    <div>
+        <h3>1. Akar Primitif dan Logaritma Diskret</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>2. Akar-akar Persamaan Polinomial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>3. Algoritma Genetika dan Metaheuristic</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>4. Algoritma Graf Terkenal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>5. Aljabar Boolean dan Rangkaian Logika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>6. Aljabar Himpunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>7. Aljabar Linear</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>8. Analisis Data dan Data Mining</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>9. Analisis Deret Waktu Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>10. Analisis Jaringan Sosial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>11. Analisis Numerik: Mencari Akar dan Interpolasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>12. Analisis Regresi Linear Sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>13. Analisis Residual</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>14. Analisis Varians (ANOVA) Satu Arah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>15. Angka Baku (Z-score) - Posisi data terhadap rata-rata</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>16. Angsuran dan Kredit</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>17. ANOVA Dua Arah (Tanpa Interaksi)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>18. Aplikasi Aljabar Linear</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>19. Aplikasi Geometri Analitik dalam Fisika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>20. Aplikasi Integral: Luas Daerah, Volume Benda Putar, Panjang Busur, Luas Permukaan Benda Putar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>21. Aplikasi dalam Fisika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>22. Aplikasi dalam Teknik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>23. Aplikasi Kalkulus dalam Ekonomi dan Biologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>24. Aplikasi Kalkulus dalam Optimasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>25. Aplikasi Persamaan dalam Geometri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>26. Aplikasi Program Linear - Produksi, biaya minimum, keuntungan maksimum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>27. Aplikasi Trigonometri - Menghitung tinggi, jarak, navigasi, arsitektur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>28. Aplikasi Turunan: Fungsi Naik/Turun, Nilai Stasioner, Maksimum/Minimum, Kemonotonan, Kecekungan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>29. Aplikasi Turunan: Garis Singgung dan Normal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>30. Aproksimasi Fungsi dengan Polinomial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>31. Aproksimasi dengan Limit</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>32. Aritmetika Keuangan Sehari-hari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>33. Aritmetika Modular</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>34. Aritmetika Sosial dalam Ekonomi Kreatif - Analisis keuntungan usaha kecil</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>35. Aritmetika Sosial dengan Aljabar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>36. Aturan Cramer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>37. Aturan Diferensiasi Fungsi Aljabar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>38. Aturan L'Hospital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>39. Aturan Perkalian dan Kejadian Independen</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>40. Aturan Rantai (Chain Rule)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>41. Aturan Sinus dan Cosinus - Pada segitiga sembarang, luas segitiga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>42. Bangun Datar - Sifat-sifat segitiga, segiempat, lingkaran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>43. Bangun Ruang Beraturan (Platonic Solids)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>44. Bangun Ruang dan Unsur-unsurnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>45. Bangun Ruang dalam Kehidupan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>46. Bangun Ruang Sisi Datar - Kubus, balok, prisma, limas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>47. Bangun Ruang Sisi Lengkung - Tabung, kerucut, bola</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>48. Barisan Aritmetika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>49. Barisan dan Deret Aritmetika - Beda (b), rumus suku ke-n (Un), jumlah n suku (Sn)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>50. Barisan dan Deret Geometri - Rasio (r), rumus suku ke-n, jumlah n suku</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>51. Barisan dan Deret Lainnya - Barisan bertingkat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>52. Barisan Geometri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>53. Basis dan Dimensi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>54. Bentuk Kuadrat dan Klasifikasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>55. Bidang Singgung dan Garis Normal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>56. Bilangan Acak Pseudo dan Pembangkitnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>57. Bilangan dan Sistem Bilangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>58. Bilangan Kompleks dalam Aljabar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>59. Bilangan Kompleks dan Bentuk Polar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>60. Bilangan Pecahan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>61. Bilangan Prima dan Komposit</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>62. Bilangan Prima dan Teorema Dasar Aritmetika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>63. Bilangan Prima Khusus dan Masalah Terbuka</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>64. Binomial Newton dan Teorema Multinomial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>65. Bruto, Netto, dan Tara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>66. Bunga dan Investasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>67. Bunga Tunggal dan Pajak - Tabungan, angsuran, PPh, PPN</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>68. Definisi Formal Limit (ε-δ)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>69. Dekomposisi Matriks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>70. Deret Aritmetika - Penerapan (bunga tunggal, tabungan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>71. Deret Fourier (Pengenalan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>72. Deret Geometri - Penerapan (pertumbuhan, peluruhan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>73. Deret Geometri Tak Hingga - Syarat konvergen (|r| < 1), rumus S∞</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>74. Deret Pangkat dan Representasi Fungsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>75. Deret Taylor dan Maclaurin</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>76. Deret Taylor untuk Fungsi Trigonometri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>77. Desain Kombinatorial (Pengenalan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>78. Determinan Matriks - Determinan ordo 2x2 dan 3x3 (metode Sarrus)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>79. Diagram Kotak-Garis (Box-plot)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>80. Diagram Pareto</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>81. Diagram Venn dan Penyajian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>82. Diagonalisasi Matriks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>83. Diferensial Total dan Aproksimasi Linear</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>84. Dilatasi (Perkalian) - Dengan faktor skala k</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>85. Dilatasi dan Kesebangunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>86. Diskon (Rabat), Bruto, Tara, Neto - Perhitungan dalam perdagangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>87. Distribusi Bernoulli dan Binomial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>88. Distribusi Eksponensial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>89. Distribusi Frekuensi dan Grafiknya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>90. Distribusi Gamma dan Chi-Square</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>91. Distribusi Geometrik dan Binomial Negatif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>92. Distribusi Normal (Gaussian)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>93. Distribusi Peluang Diskret</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>94. Distribusi Peluang Kontinu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>95. Distribusi t-Student dan F</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>96. Distribusi Uniform (Seragam) Kontinu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>97. Distribusi Poisson</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>98. Divisi Segmen Garis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>99. Elips dan Sifat-sifatnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>100. Estimasi Interval (Selang Kepercayaan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>101. Estimasi Titik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>102. Etika dan Sosial dalam Matematika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>103. Faktor Persekutuan Terbesar (FPB) dan Algoritma Euclidean</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>104. Faktorisasi Bentuk Aljabar - Faktor persekutuan, selisih kuadrat, kuadrat sempurna</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>105. Finite State Machines (FSM) dan Automata</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>106. FPB dan KPK</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>107. Fungsi (Pemetaan) - Domain, kodomain, range; cara menyatakan fungsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>108. Fungsi dengan Beberapa Variabel (Pengenalan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>109. Fungsi Distribusi Kumulatif (CDF)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>110. Fungsi Eksponen</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>111. Fungsi Gamma dan Beta</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>112. Fungsi Hiperbolik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>113. Fungsi Implisit dan Turunannya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>114. Fungsi Khusus Lainnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>115. Fungsi Kuadrat - Grafik (parabola), sumbu simetri, nilai optimum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>116. Fungsi Kuadrat dan Grafik Parabola</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>117. Fungsi Linear - Bentuk umum, gradien, grafik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>118. Fungsi Linear dan Gradien</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>119. Fungsi Linear sebagai Model</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>120. Fungsi Logaritma</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>121. Fungsi Nilai Mutlak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>122. Fungsi Parameter</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>123. Fungsi Pembangkit (Generating Function)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>124. Fungsi Pembangkit Momen (MGF) (Pengenalan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>125. Fungsi Periodik dan Deret Fourier</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>126. Fungsi Rasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>127. Fungsi Rasional Lanjut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>128. Fungsi Tangga (Floor dan Ceiling)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>129. Fungsi Totient Euler (φ(n))</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>130. Fungsi Transenden</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>131. Fungsi Trigonometri Dasar - sin, cos, tan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>132. Fungsi Trigonometri dalam Kalkulus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>133. Fungsi Trigonometri Hiperbolik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>134. Fungsi Trigonometri Invers Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>135. Fungsi Trigonometri Invers Lanjut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>136. Fungsi Trigonometri untuk Segitiga Sembarang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>137. Geometri Analitik Ruang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>138. Geometri Bola (Spherical Geometry)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>139. Geometri Berhingga (Pengenalan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>140. Geometri Diferensial Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>141. Geometri Fraktal Sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>142. Geometri Fraktal dan Transformasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>143. Geometri Komputasional Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>144. Geometri Komputasional Lanjut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>145. Geometri Konstruksi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>146. Geometri Non-Euclid (Pengenalan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>147. Geometri pada Bidang Koordinat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>148. Geometri Proyektive Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>149. Geometri Ruang Dimensi Tiga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>150. Geometri Segibanyak (Poligon)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>151. Grafik Fungsi Trigonometri Dasar - y = sin x, y = cos x, y = tan x</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>152. Grafik Komputer dan Geometri Komputasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>153. Grup Transformasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>154. Himpunan, Relasi, dan Fungsi Lanjut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>155. Himpunan Bilangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>156. Himpunan dan Operasinya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>157. Hiperbola dan Sifat-sifatnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>158. Hubungan Antar Garis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>159. Hubungan Dua Garis - Sejajar, berpotongan, tegak lurus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>160. Hukum Bilangan Besar dan Teorema Limit Pusat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>161. Indeks dan Inflasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>162. Induksi Matematika dalam Aljabar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>163. Integral - Integral tak tentu sebagai kebalikan turunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>164. Integral sebagai Anti-turunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>165. Integral Fungsi Rasional</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>166. Integral Fungsi Trigonometri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>167. Integral Garis (Line Integral)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>168. Integral Lipat Dua</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>169. Integral Lipat Dua dalam Koordinat Polar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>170. Integral Lipat Tiga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>171. Integral Permukaan (Surface Integral)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>172. Integral Tak Tentu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>173. Integral Tak Wajar (Improper)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>174. Integral Tentu dan Teorema Dasar Kalkulus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>175. Integral untuk Volume dan Luas Permukaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>176. Integrasi Numerik dan Diferensiasi Numerik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>177. Interpolasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>178. Invers Fungsi - Menentukan invers fungsi, hubungan fungsi dan inversnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>179. Invers Matriks - Invers matriks ordo 2x2 dan 3x3</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>180. Irisan Bangun Ruang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>181. Irisan Kerucut sebagai Locus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>182. Isometri dan Klasifikasinya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>183. Jaring-jaring Bangun Ruang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>184. Jarak dan Sudut pada Bidang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>185. Jarak dalam Ruang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>186. Jenis Akar Persamaan Kuadrat - Diskriminan (D), sifat-sifat akar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>187. Jenis Himpunan - Kosong, semesta, bagian, kuasa; berhingga dan tak berhingga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>188. Jenis-jenis Diskontinuitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>189. Jenis-jenis Fungsi - Injektif, surjektif, bijektif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>190. Jaringan Neural dan Pembelajaran Mesin (Matematika Dasar)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>191. Jumlah dan Hasil Kali Akar - Menyusun persamaan kuadrat baru</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>192. Kaidah Pencacahan - Aturan pengisian tempat, faktorial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>193. Kalkulus Vektor Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>194. Kalkulus Variasi (Pengenalan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>195. Kardinalitas dan Himpunan Kuasa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>196. Kardinalitas dan Himpunan Tak Hingga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>197. Kebebasan Linear</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>198. Kedudukan Titik dan Garis terhadap Lingkaran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>199. Kecepatan Efektif Membaca (KEM)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>200. Kekontinuan Fungsi di Suatu Titik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>201. Kekontinuan Fungsi Dua Variabel</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>202. Kekontinuan Seragam dan Teorema Nilai Antara</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>203. Kekongruenan - Syarat dua bangun kongruen</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>204. Keliling dan Luas Bangun Datar - Rumus dan penerapan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>205. Kemencengan (Skewness)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>206. Keruncingan (Kurtosis)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>207. Kesamaan dan Transpos Matriks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>208. Kesebangunan - Syarat dua bangun sebangun, perbandingan sisi dan luas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>209. Kesebangunan Bangun Ruang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>210. Kesebangunan dan Kekongruenan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>211. Keterbagian dan Sifat-sifatnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>212. Ketaksamaan Aljabar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>213. Koefisien Korelasi (r) dan Determinasi (R²)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>214. Kombinasi - Perbedaan dengan permutasi, rumus kombinasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>215. Kombinasi Transformasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>216. Komplemen Suatu Kejadian - P(Aᶜ)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>217. Komposisi Fungsi - Menentukan (f ∘ g)(x) dan (g ∘ f)(x)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>218. Komposisi Transformasi - Gabungan dua atau lebih transformasi, matriks transformasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>219. Komputasi Simbolik dan Sistem Aljabar Komputer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>220. Konsep Dasar Geometri - Titik, garis, bidang, sudut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>221. Konsep Dasar Peluang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>222. Konsep Himpunan - Pengertian, anggota, notasi, menyatakan himpunan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>223. Konsep Limit secara Intuitif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>224. Kongruensi Modulo</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>225. Kontinuitas Fungsi - Syarat fungsi kontinu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>226. Koordinat Kartesius dan Vektor Posisi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>227. Koordinat Polar dan Lingkaran Satuan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>228. Koordinat Polar Lanjutan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>229. Koordinat Kutub (Polar)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>230. Kriptografi Kunci Publik: RSA</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>231. Kriptografi Modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>232. Kuantor - Pernyataan berkuantor universal dan eksistensial, ingkarannya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>233. Kuantor dan Argumen</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>234. Kuas (Power) Titik terhadap Lingkaran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>235. Laba, Rugi, dan Harga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>236. Laju yang Terkait (Related Rates)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>237. Limit Barisan Bilangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>238. Limit di Tak Hingga dan Tak Hingga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>239. Limit Fungsi - Metode substitusi, pemfaktoran, merasionalkan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>240. Limit Fungsi Dua Variabel (Pengenalan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>241. Limit Fungsi Eksponensial dan Logaritma</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>242. Limit Fungsi Trigonometri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>243. Limit dan Kekontinuan Fungsi Lanjut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>244. Limit Sepihak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>245. Limit Tak Hingga dan Limit di Tak Hingga - Bentuk tak tentu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>246. Lingkaran dan Unsur-unsurnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>247. Lingkaran Dalam dan Luar Segitiga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>248. Lingkaran dan Unsur-unsurnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>249. Lingkaran dalam Koordinat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>250. Lokus Titik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>251. Logaritma</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>252. Logika dan Filsafat Matematika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>253. Logika Matematika - Pernyataan, nilai kebenaran, pernyataan majemuk (konjungsi, disjungsi, implikasi, biimplikasi)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>254. Logika Matematika Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>255. Logika Matematika Lanjut dan Metode Pembuktian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>256. Luas dan Keliling Lingkaran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>257. Luas Permukaan Bangun Ruang - Rumus dan perhitungan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>258. Luas Permukaan Bangun Ruang Sisi Datar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>259. Luas Permukaan Bangun Ruang Sisi Lengkung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>260. Manfaat dan Peran Matematika - Dalam kehidupan sehari-hari, sains, teknologi, ekonomi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>261. Matriks dan Sistem Persamaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>262. Matriks: Konsep dan Jenis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>263. Matriks Transformasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>264. Matematika Aktuaria</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>265. Matematika dalam Arsitektur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>266. Matematika dalam Biologi: Bioinformatika dan Genetika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>267. Matematika dalam Biologi: Model Populasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>268. Matematika dalam Ekonomi: Makroekonomi dan Ekonometrika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>269. Matematika dalam Ekonomi: Optimasi dan Mikroekonomi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>270. Matematika dalam Fisika: Kalkulus dan Vektor</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>271. Matematika dalam Fisika: Persamaan Diferensial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>272. Matematika dalam Geografi dan SIG</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>273. Matematika dalam Ilmu Komputer: Algoritma dan Kompleksitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>274. Matematika dalam Keamanan Siber</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>275. Matematika dalam Kehidupan Sehari-hari</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>276. Matematika dalam Kimia: Stoikiometri dan Kinetika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>277. Matematika dalam Kimia: Termodinamika dan Mekanika Kuantum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>278. Matematika dalam Linguistik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>279. Matematika dalam Musik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>280. Matematika dalam Olahraga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>281. Matematika dalam Psikologi dan Pendidikan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>282. Matematika dalam Seni Visual</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>283. Matematika dalam Sejarah</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>284. Matematika Keuangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>285. Matematika Rekreasi dan Teka-teki</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>286. Metode Pembuktian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>287. Metode Penyelesaian Relasi Rekurensi Linear</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>288. Model Matematika - Fungsi kendala dan fungsi tujuan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>289. Modeling dengan Fungsi Trigonometri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>290. Nilai Eigen dan Vektor Eigen</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>291. Nilai Fungsi dan Grafik Fungsi - Menggambar grafik fungsi linear dan kuadrat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>292. Nilai Harapan (Ekspektasi) dan Varians</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>293. Nilai Mutlak</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>294. Nilai Optimum Fungsi Tujuan - Metode uji titik pojok dan garis selidik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>295. Nilai Perbandingan untuk Sudut Istimewa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>296. Nilai Suatu Barang - Harga beli, jual, untung, rugi; persentase</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>297. Nilai Tempat dan Notasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>298. Nilai Waktu Uang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>299. Operasi Aritmetika Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>300. Operasi Bentuk Aljabar - Penjumlahan, pengurangan, perkalian, pembagian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>301. Operasi Himpunan - Irisan, gabungan, selisih, komplemen</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>302. Operasi Matriks - Penjumlahan, pengurangan, perkalian skalar, perkalian matriks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>303. Operasi pada Fungsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>304. Operasi Pecahan dan Desimal</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>305. Operasi Vektor - Penjumlahan, pengurangan, perkalian skalar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>306. Operator Logika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>307. Optimasi Matematika: Linear dan Non-linear</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>308. Parabola dan Sifat-sifatnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>309. Pajak dan Potongan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>310. Pecahan Bentuk Aljabar - Menyederhanakan, operasi hitung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>311. Pecahan dalam Geometri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>312. Peluang Bersyarat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>313. Peluang Kejadian Majemuk - Tidak saling lepas, saling lepas, saling bebas, bersyarat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>314. Peluang Suatu Kejadian - Definisi, kisaran nilai, frekuensi harapan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>315. Pemfaktoran Aljabar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>316. Pemodelan Matematika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>317. Pemodelan Matematika dengan Aljabar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>318. Pencerminan (Refleksi)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>319. Pencerminan (Refleksi) Lanjut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>320. Penerapan Aljabar Linear</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>321. Penerapan Fungsi dalam Ekonomi - Fungsi permintaan, penawaran, keseimbangan pasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>322. Penerapan Geometri Analitik dalam Fisika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>323. Penerapan Matriks - Kriptografi, transformasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>324. Penerapan Peluang dalam Kehidupan - Asuransi, prediksi, permainan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>325. Penerapan Program Linear - Produksi, biaya minimum, keuntungan maksimum</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>326. Penerapan Statistika dalam Penelitian - Analisis data, interpretasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>327. Penerapan Trigonometri - Menghitung tinggi, jarak, navigasi, arsitektur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>328. Penerapan Vektor - Dalam fisika (gaya, kecepatan), navigasi, komputer grafis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>329. Pengenalan Analisis Multivariat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>330. Pengertian Bentuk Aljabar - Variabel, koefisien, konstanta, suku</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>331. Pengertian Fungsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>332. Pengertian Matematika - Definisi, karakteristik (abstrak, deduktif), dan cabang-cabang ilmu matematika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>333. Pengertian Matriks - Ordo, jenis-jenis matriks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>334. Pengertian Statistika - Data, populasi, sampel, jenis data</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>335. Pengertian Transformasi Geometri - Translasi, refleksi, rotasi, dilatasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>336. Pengertian Trigonometri - Perbandingan pada segitiga siku-siku (sin, cos, tan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>337. Pengertian Vektor - Besaran vektor dan skalar, notasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>338. Pengolahan Citra Digital</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>339. Pengukuran Berat/Massa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>340. Pengukuran Debit dan Laju</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>341. Pengukuran Luas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>342. Pengukuran Panjang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>343. Pengukuran Suhu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>344. Pengukuran Volume dan Kapasitas</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>345. Pengukuran Waktu</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>346. Pengukuran Angka Indeks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>347. Penarikan Kesimpulan - Modus ponens, modus tollens, silogisme; keabsahan argumen</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>348. Penyajian Data - Tabel, diagram batang, garis, lingkaran, histogram</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>349. Penyajian Data Kualitatif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>350. Penyajian Data Kuantitatif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>351. Penyajian Data Multivariat Sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>352. Penyelesaian SPL dengan Matriks - Aturan Cramer dan invers matriks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>353. Perbandingan Berbalik Nilai - Penerapan (jumlah pekerja dan waktu)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>354. Perbandingan dalam Segitiga</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>355. Perbandingan dan Skala dalam Aljabar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>356. Perbandingan Senilai - Konsep, penerapan (jarak peta, waktu tempuh)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>357. Perbandingan, Rasio, dan Proporsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>358. Perbandingan Trigonometri pada Segitiga Siku-siku</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>359. Perbandingan Trigonometri Sudut Berelasi - Relasi sudut di kuadran I, II, III, IV</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>360. Perhitungan Limit Fungsi Aljabar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>361. Periode dan Simetri Fungsi Trigonometri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>362. Perkalian Dot (Skalar) - Rumus, sudut antara dua vektor</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>363. Perkalian Cross (Silang) - Aplikasi (luas jajar genjang)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>364. Perkalian Skalar Dua Vektor (Dot Product) - Proyeksi vektor</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>365. Perkalian Vektor (Cross Product) di R³</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>366. Permukaan dan Kurva dalam Ruang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>367. Permukaan Kuadratik (Pengenalan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>368. Permutasi - Dari unsur berbeda, sama, siklis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>369. Persamaan dan Pertidaksamaan Linear</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>370. Persamaan Diferensial Orde 1</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>371. Persamaan Diferensial Linear Orde 2</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>372. Persamaan Diferensial Biasa (ODE): Teknik Penyelesaian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>373. Persamaan Diferensial Parsial (PDE) Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>374. Persamaan Diophantine Linear</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>375. Persamaan Garis Lurus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>376. Persamaan Garis Lurus dalam Berbagai Bentuk</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>377. Persamaan Garis Singgung Lingkaran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>378. Persamaan Kuadrat - Bentuk umum, akar-akar (faktorisasi, rumus ABC)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>379. Persamaan Kuadrat dan Diskriminan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>380. Persamaan Linear Satu Variabel (PLSV) - Bentuk umum, penyelesaian, soal cerita</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>381. Persamaan Parametrik Kurva</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>382. Persamaan Parametrik dengan Trigonometri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>383. Persamaan Pangkat Tinggi Sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>384. Persamaan yang Melibatkan Pecahan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>385. Persentase dan Aplikasinya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>386. Pertidaksamaan Linear Dua Variabel - Daerah penyelesaian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>387. Pertidaksamaan Linear dan Sistemnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>388. Pertidaksamaan Linear Satu Variabel (PtLSV) - Garis bilangan, interval</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>389. Pertidaksamaan Kuadrat - Penyelesaian dengan garis bilangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>390. Pertidaksamaan Nilai Mutlak Lanjut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>391. Pertidaksamaan Trigonometri Lanjut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>392. Pertidaksamaan Trigonometri Sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>393. Pertukaran Kunci Diffie-Hellman</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>394. Pertumbuhan dan Peluruhan - Model matematika untuk kependudukan, bakteri, radioaktif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>395. Pewarnaan Graf</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>396. Pohon dan Spanning Tree</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>397. Pola Bilangan - Menentukan pola barisan bilangan sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>398. Polinomial (Suku Banyak)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>399. Polinomial dan Akar-akarnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>400. Prinsip Inklusi-Eksklusi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>401. Prinsip Pencacahan Dasar (Basic Counting Principles)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>402. Probabilitas dan Distribusi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>403. Program Linear</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>404. Proses Gram-Schmidt</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>405. Quantum Computing: Matematika Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>406. Ragam Bahasa Indonesia</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>407. Rasio dan Proporsi - Menyederhanakan rasio, membagi dalam perbandingan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>408. Refleksi (Pencerminan) - Terhadap sumbu X, Y, garis y=x, y=-x</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>409. Relasi - Cara menyajikan relasi (diagram panah, pasangan berurutan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>410. Relasi dan Fungsi Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>411. Relasi Rekurensi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>412. Representasi Graf dan Jenis-jenis Graf</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>413. Riset Operasi dan Optimasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>414. Rotasi (Perputaran) - Dengan pusat O(0,0) dan titik P(a,b)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>415. Rotasi dengan Matriks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>416. Ruang Baris, Kolom, dan Null</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>417. Ruang Sampel dan Titik Sampel - Cara mendaftar, diagram pohon</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>418. Ruang Vektor (Aksioma)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>419. Ruangan Hasil Kali Dalam</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>420. Rumus Jumlah dan Selisih Dua Sudut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>421. Rumus Penjumlahan menjadi Perkalian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>422. Rumus Perkalian menjadi Penjumlahan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>423. Rumus Sudut Rangkap dan Setengah Sudut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>424. Satuan Kuantitas dan Takaran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>425. Segitiga dan Garis Istimewa</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>426. Sejarah dan Perkembangan Matematika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>427. Sejarah Perkembangan Matematika - Matematika kuno (Mesir, Babilonia), Yunani (Euclid, Pythagoras), hingga era modern</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>428. Selang Kepercayaan untuk Mean (μ)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>429. Selang Kepercayaan untuk Proporsi (p)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>430. Selang Kepercayaan untuk Selisih Dua Mean dan Dua Proporsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>431. Selang Kepercayaan untuk Varians (σ²) dan Simpangan Baku</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>432. Sifat-sifat Limit dan Teorema</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>433. Sifat-sifat Operasi Bilangan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>434. Sifat-sifat Operasi Himpunan - Komutatif, asosiatif, distributif, hukum De Morgan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>435. Sifat-sifat Operasi Matriks - Komutatif, asosiatif, distributif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>436. Sifat-sifat Turunan - Turunan jumlah, selisih, kali, bagi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>437. Simetri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>438. Simetri dan Pola</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>439. Sirkuit Euler dan Hamilton</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>440. Sistem Bilangan - Bilangan asli, cacah, bulat, rasional, irasional, real, dan kompleks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>441. Sistem Koordinat Lainnya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>442. Sistem Pengukuran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>443. Sistem Persamaan dan Pertidaksamaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>444. Sistem Persamaan Linear</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>445. Sistem Persamaan Linear Dua Variabel (SPLDV) - Metode grafik, substitusi, eliminasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>446. Sistem Persamaan Linear Tiga Variabel (SPLTV) - Metode determinan (Cramer)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>447. Sistem Persamaan Linear (SPL) dan Matriks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>448. Sistem Persamaan Non-linear Sederhana</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>449. Sistem Residu dan Aritmetika Modular</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>450. Skala - Menentukan jarak sebenarnya, jarak pada peta</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>451. Skala dan Perbandingan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>452. Solusi Numerik Persamaan Diferensial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>453. Statistika Deskriptif dengan Teknologi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>454. Statistika Inferensia: Estimasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>455. Statistika Nonparametrik Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>456. Stoikiometri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>457. Struktur Data Matematis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>458. Subruang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>459. Sudut dan Hubungannya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>460. Sudut dalam Ruang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>461. Sudut Istimewa - Nilai perbandingan sudut 0°, 30°, 45°, 60°, 90°</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>462. Tabel Kebenaran - Menyusun dan menentukan nilai kebenaran pernyataan majemuk</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>463. Teorema Bayes</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>464. Teorema De Moivre</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>465. Teorema Dasar Kalkulus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>466. Teorema Euler</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>467. Teorema Fundamental untuk Integral Garis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>468. Teorema Green pada Bidang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>469. Teorema Kecil Fermat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>470. Teorema Pythagoras - Bunyi teorema, tripel Pythagoras</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>471. Teorema Pythagoras dan Tripel Pythagoras</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>472. Teorema Sisa China (Chinese Remainder Theorem, CRT)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>473. Teorema Sisa dan Teorema Faktor</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>474. Teorema Stokes</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>475. Teorema Divergensi Gauss</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>476. Teorema-teorema Lingkaran</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>477. Teori Antrian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>478. Teori Bilangan Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>479. Teori Graf: Dasar-dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>480. Teori Graf Terapan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>481. Teori Informasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>482. Teori Kode dan Koreksi Error (Pengenalan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>483. Teori Komputabilitas (Pengenalan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>484. Teori Kompleksitas (Pengenalan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>485. Teori Kendali Optimal (Pengenalan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>486. Teori Keputusan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>487. Teori Permainan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>488. Teori Permainan Kombinatorial</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>489. Teori Ramsey Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>490. Transformasi Affine</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>491. Transformasi Fourier</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>492. Transformasi Fungsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>493. Transformasi Geometri Lanjut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>494. Transformasi dalam Grafik Komputer</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>495. Transformasi Koordinat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>496. Transformasi Laplace</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>497. Transformasi Laplace (Pengenalan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>498. Transformasi Linear</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>499. Transformasi Linear dalam Geometri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>500. Transformasi Linear Lanjut</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>501. Transformasi Non-linear (Pengenalan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>502. Translasi (Pergeseran) - Vektor translasi, bayangan titik dan kurva</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>503. Translasi dan Komposisinya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>504. Transpose dan Trace Matriks</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>505. Trigonometri Bola (Pengenalan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>506. Trigonometri dalam Arsitektur dan Desain</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>507. Trigonometri dalam Astronomi dan Navigasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>508. Trigonometri dalam Fisika: Gelombang dan Optika</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>509. Trigonometri dalam Fisika: Gerak Harmonik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>510. Trigonometri dalam Fisika: Superposisi Gelombang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>511. Trigonometri dalam Komputer Grafik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>512. Trigonometri dalam Musik dan Akustik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>513. Trigonometri dalam Navigasi Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>514. Trigonometri dalam Seni dan Perspektif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>515. Trigonometri dalam Survey dan Pemetaan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>516. Trigonometri dalam Teknik: Analisis Struktur</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>517. Trigonometri dalam Teknik: Rangkaian AC</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>518. Trigonometri dan Aljabar Linear</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>519. Turunan sebagai Laju Perubahan Sesaat</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>520. Turunan Berarah dan Gradien</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>521. Turunan Fungsi (Diferensial) - Definisi, rumus turunan aljabar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>522. Turunan Fungsi Eksponensial dan Logaritma</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>523. Turunan Fungsi Invers</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>524. Turunan Fungsi Trigonometri</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>525. Turunan Fungsi Vektor (Kurva)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>526. Turunan Implisit</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>527. Turunan Parsial (Fungsi Dua Variabel)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>528. Turunan Tingkat Tinggi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>529. Uang dan Nilainya</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>530. Uji Chi-Square untuk Goodness of Fit</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>531. Uji Chi-Square untuk Independensi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>532. Uji Hipotesis: Konsep Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>533. Uji Hipotesis untuk Dua Mean (Sampel Independen dan Berpasangan)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>534. Uji Hipotesis untuk Dua Proporsi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>535. Uji Hipotesis untuk Dua Varians</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>536. Uji Hipotesis untuk Mean Satu Populasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>537. Uji Hipotesis untuk Proporsi Satu Populasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>538. Uji Hipotesis untuk Varians Satu Populasi</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>539. Uji Keprimaan Dasar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>540. Ukuran Letak Data - Kuartil (Q₁, Q₂, Q₃), desil, persentil</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>541. Ukuran Pemusatan Data (Tunggal) - Mean, median, modus</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>542. Ukuran Pemusatan Data (Kelompok) - Mean, median, modus data berkelompok</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>543. Ukuran Penyebaran Data (Tunggal) - Jangkauan, hamparan, simpangan kuartil</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>544. Ukuran Penyebaran Data (Kelompok) - Simpangan rata-rata, ragam, simpangan baku</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>545. Ukuran Penyebaran Relatif</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>546. Ukuran Sudut: Derajat dan Radian</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>547. Variabel Acak (Random Variable)</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>548. Variabel, Konstanta, dan Bentuk Aljabar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>549. Vektor di Bidang dan Ruang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>550. Vektor di R² dan R³ - Vektor posisi, kolom, baris, basis</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>551. Vektor dalam Geometri Analitik</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>552. Vektor dalam Ruang</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>553. Volume Bangun Ruang - Rumus dan perhitungan</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>554. Volume Bangun Ruang Sisi Datar</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+    <div>
+        <h3>555. Volume Bangun Ruang Sisi Lengkung</h3>
+        <a href=""><button>Open</button></a>
+    </div>
+
+    <script>
+    // ==================== MATEMATIKA - PERBAIKAN ====================
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('search');
+    const topicCards = document.querySelectorAll('div:not(.exclude)'); // Hanya div yang berisi topik
+    const searchForm = document.querySelector('form');
+    
+    if (searchForm) {
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            performSearch();
+        });
+    }
+    
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            performSearch();
+        });
+    }
+    
+    function performSearch() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        
+        topicCards.forEach(card => {
+            const h3 = card.querySelector('h3');
+            if (!h3) return;
+            
+            const topicText = h3.textContent.toLowerCase();
+            const link = card.querySelector('a');
+            const button = card.querySelector('button');
+            
+            // Cek apakah link tersedia
+            const hasLink = link && link.getAttribute('href') && link.getAttribute('href') !== '';
+            
+            // Reset style default
+            card.style.opacity = '';
+            card.style.filter = '';
+            card.style.pointerEvents = '';
+            card.style.display = '';
+            
+            // Terapkan efek gelap jika tidak ada link
+            if (!hasLink) {
+                card.style.opacity = '0.5';
+                card.style.filter = 'grayscale(70%)';
+                card.style.pointerEvents = 'none';
+                if (button) {
+                    button.style.opacity = '0.4';
+                    button.style.cursor = 'not-allowed';
+                    button.style.borderColor = '#666';
+                    button.style.color = '#999';
+                }
+            } else {
+                if (button) {
+                    button.style.opacity = '1';
+                    button.style.cursor = 'pointer';
+                    button.style.borderColor = 'var(--accent-purple-light)';
+                    button.style.color = 'white';
+                }
+            }
+            
+            // Filter dengan pencarian
+            if (searchTerm === '') {
+                card.style.display = 'flex';
+            } else {
+                // Sistem skor untuk pencarian
+                let score = 0;
+                
+                // Exact match
+                if (topicText.includes(searchTerm)) {
+                    score += 10;
+                }
+                
+                // Partial match (kata per kata)
+                const searchWords = searchTerm.split(' ');
+                searchWords.forEach(word => {
+                    if (word.length > 2 && topicText.includes(word)) {
+                        score += 5;
+                    }
+                });
+                
+                // Match untuk simbol matematika
+                const mathSymbols = ['√', '∫', '∑', 'π', '∞', '∂', 'Δ', '∈'];
+                mathSymbols.forEach(symbol => {
+                    if (searchTerm.includes(symbol) && topicText.includes(symbol)) {
+                        score += 8;
+                    }
+                });
+                
+                // Match untuk istilah matematika umum
+                const mathTerms = ['aljabar', 'geometri', 'kalkulus', 'statistik', 'peluang', 
+                                  'trigonometri', 'fungsi', 'limit', 'turunan', 'integral',
+                                  'vektor', 'matriks', 'bilangan', 'persamaan'];
+                mathTerms.forEach(term => {
+                    if (searchTerm.includes(term) && topicText.includes(term)) {
+                        score += 6;
+                    }
+                });
+                
+                // Tampilkan jika skor cukup
+                if (score > 5) {
+                    card.style.display = 'flex';
+                    highlightMatch(card, searchTerm);
+                } else {
+                    card.style.display = 'none';
+                }
+            }
+        });
+    }
+    
+    function highlightMatch(card, term) {
+        const h3 = card.querySelector('h3');
+        if (!h3 || term === '') return;
+        
+        const originalText = h3.textContent;
+        const regex = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+        
+        if (regex.test(originalText)) {
+            const highlightedText = originalText.replace(regex, '<span class="math-highlight">$1</span>');
+            h3.innerHTML = highlightedText;
+            
+            // Kembalikan ke teks asli setelah 2 detik
+            setTimeout(() => {
+                h3.innerHTML = originalText;
+            }, 2000);
+        }
+    }
+    
+    // Tambahkan style untuk highlight
+    const style = document.createElement('style');
+    style.textContent = `
+        .math-highlight {
+            background: linear-gradient(145deg, #9d4edd, #6b2ebf);
+            color: white;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-family: 'Cambria', serif;
+            text-shadow: 0 0 10px #c77dff;
+            box-shadow: 0 0 15px #9d4edd;
+            display: inline-block;
+            margin: 0 2px;
+            animation: highlightPulse 0.5s ease;
+        }
+        
+        @keyframes highlightPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes mathGlow {
+            0% { border-color: #9d4edd; }
+            50% { border-color: #c77dff; box-shadow: 0 0 30px #9d4edd; }
+            100% { border-color: #9d4edd; }
+        }
+        
+        div {
+            transition: all 0.3s ease;
+        }
+    `;
+    document.head.appendChild(style);
+    
+    // Navigasi ke halaman lain
+    window.goToPage = function(page) {
+        if (page === 'matematika') {
+            window.location.href = 'matematika.html';
+        } else if (page === 'inggris') {
+            window.location.href = 'inggris.html';
+        } else if (page === 'home') {
+            window.location.href = 'index.html';
+        }
+    };
+    
+    // Inisialisasi untuk mengecek link
+    topicCards.forEach(card => {
+        const link = card.querySelector('a');
+        const button = card.querySelector('button');
+        
+        if (!link || !link.getAttribute('href') || link.getAttribute('href') === '') {
+            card.style.opacity = '0.5';
+            card.style.filter = 'grayscale(70%)';
+            card.style.pointerEvents = 'none';
+            if (button) {
+                button.style.opacity = '0.4';
+                button.style.cursor = 'not-allowed';
+                button.style.borderColor = '#666';
+                button.style.color = '#999';
+            }
+        } else {
+            // Tambahkan event klik untuk link yang valid
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                if (href && href !== '#') {
+                    window.location.href = href;
+                }
+            });
+        }
+    });
+});
+</script>
+</body>
+</html>
